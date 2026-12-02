@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/flatten-array/canonical-data.json
-# File last updated on 2025-03-22
+# File last updated on 2026-12-02
 
 import unittest
 
@@ -35,7 +35,7 @@ class FlattenArrayTest(unittest.TestCase):
         expected = [0, 2, 2, 3, 8, 100, 4, 50, -2]
         self.assertEqual(flatten(inputs), expected)
 
-    def test_6_level_nesting(self):
+    def test_5_level_nesting_with_multiple_nested_arrays(self):
         inputs = [1, [2, [[3]], [4, [[5]]], 6, 7], 8]
         expected = [1, 2, 3, 4, 5, 6, 7, 8]
         self.assertEqual(flatten(inputs), expected)
@@ -59,7 +59,7 @@ class FlattenArrayTest(unittest.TestCase):
         expected = [1, 4]
         self.assertEqual(flatten(inputs), expected)
 
-    def test_6_level_nested_array_with_null_values(self):
+    def test_4_level_nested_array_with_null_values(self):
         inputs = [0, 2, [[2, 3], 8, [[100]], None, [[None]]], -2]
         expected = [0, 2, 2, 3, 8, 100, -2]
         self.assertEqual(flatten(inputs), expected)
