@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/bowling/canonical-data.json
-# File last updated on 2023-07-21
+# File last updated on 2026-12-02
 
 import unittest
 
@@ -138,7 +138,7 @@ class BowlingTest(unittest.TestCase):
         game = self.roll_new_game(rolls)
         self.assertEqual(game.score(), 26)
 
-    def test_the_second_bonus_rolls_after_a_strike_in_the_last_frame_cannot_be_a_strike_if_the_first_one_is_not_a_strike(
+    def test_the_second_bonus_roll_after_a_strike_in_the_last_frame_cannot_be_a_strike_if_the_first_one_is_not_a_strike(
         self,
     ):
         rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 6]
