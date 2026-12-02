@@ -46,7 +46,7 @@ description = "2M before the second month of this year translates to the first w
 description = "11M in the eleventh month translates to the first workday of the eleventh month of next year"
 
 [0d0b8f6a-1915-46f5-a630-1ff06af9da08]
-description = "4M in the ninth month translates to the first workday of the fourth month of next year"
+description = "4M in the eleventh month translates to the first workday of the fourth month of next year"
 
 [06d401e3-8461-438f-afae-8d26aa0289e0]
 description = "Q1 in the first quarter translates to the last workday of the first quarter of this year"
