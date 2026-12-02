@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/pig-latin/canonical-data.json
-# File last updated on 2026-02-19
+# File last updated on 2026-12-02
 
 import unittest
 
@@ -78,4 +78,7 @@ class PigLatinTest(unittest.TestCase):
         self.assertEqual(translate("my"), "ymay")
 
     def test_a_whole_phrase(self):
-        self.assertEqual(translate("quick fast run"), "ickquay astfay unray")
+        self.assertEqual(
+            translate("why do squids enjoy xrays"),
+            "ywhay oday idssquay enjoyay xraysay",
+        )
