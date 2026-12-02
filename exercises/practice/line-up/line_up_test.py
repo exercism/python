@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/line-up/canonical-data.json
-# File last updated on 2026-09-30
+# File last updated on 2026-12-02
 
 import unittest
 
@@ -124,7 +124,7 @@ class LineUpTest(unittest.TestCase):
             "Nayra, you are the 62nd customer we serve today. Thank you!",
         )
 
-    def test_format_non_exceptional_ordinal_numeral_72_ending_in_nd_even_though_it_is_a_multiple_of_12(
+    def test_format_exceptional_ordinal_numeral_72_ending_in_nd_even_though_it_is_a_multiple_of_12(
         self,
     ):
         self.assertEqual(
@@ -140,7 +140,7 @@ class LineUpTest(unittest.TestCase):
             "Boris, you are the 91st customer we serve today. Thank you!",
         )
 
-    def test_format_exceptional_ordinal_numeral_100(self):
+    def test_format_non_exceptional_ordinal_numeral_100(self):
         self.assertEqual(
             line_up("John", 100),
             "John, you are the 100th customer we serve today. Thank you!",

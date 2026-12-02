@@ -70,7 +70,7 @@ description = "format non-exceptional ordinal numeral 72 ending in nd even thoug
 description = "format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13"
 
 [b37c332d-7f68-40e3-8503-e43cbd67a0c4]
-description = "format exceptional ordinal numeral 100"
+description = "format non-exceptional ordinal numeral 100"
 
 [0375f250-ce92-4195-9555-00e28ccc4d99]
 description = "format exceptional ordinal numeral 101"

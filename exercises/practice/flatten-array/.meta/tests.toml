@@ -25,7 +25,7 @@ description = "flattens array with just integers present"
 description = "5 level nesting"
 
 [d572bdba-c127-43ed-bdcd-6222ac83d9f7]
-description = "6 level nesting"
+description = "5 level nesting with multiple nested arrays"
 
 [0705a8e5-dc86-4cec-8909-150c5e54fa9c]
 description = "null values are omitted from the final result"
@@ -47,7 +47,7 @@ description = "consecutive null values in the middle of the array are omitted fr
 reimplements = "382c5242-587e-4577-b8ce-a5fb51e385a1"
 
 [ef1d4790-1b1e-4939-a179-51ace0829dbd]
-description = "6 level nest list with null values"
+description = "4 level nest list with null values"
 include = false
 
 [dc90a09c-5376-449c-a7b3-c2d20d540069]

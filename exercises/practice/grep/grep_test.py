@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/grep/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-02
 
 import io
 import unittest
@@ -150,7 +150,7 @@ class GrepTest(unittest.TestCase):
             "Of Atreus, Agamemnon, King of men.\n",
         )
 
-    # Test grepping multiples files at once
+    # Test grepping multiple files at once
     def test_multiple_files_one_match_no_flags(self, mock_file, mock_open):
         self.assertMultiLineEqual(
             grep(
@@ -182,7 +182,9 @@ class GrepTest(unittest.TestCase):
             "paradise-lost.txt:6:Sing Heav'nly Muse, that on the secret top\n",
         )
 
-    def test_multiple_files_one_match_print_file_names_flag(self, mock_file, mock_open):
+    def test_multiple_files_several_matches_print_file_names_flag(
+        self, mock_file, mock_open
+    ):
         self.assertMultiLineEqual(
             grep(
                 "who", "-l", ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"]
