@@ -3,10 +3,11 @@
 <img align="left" width="90" height="90" src="https://github.com/exercism/website-icons/blob/main/tracks/python.svg">
 <p vertical-align="middle"><h1>Exercism Python Track</h1></p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Discourse topics](https://img.shields.io/discourse/topics?color=8A08E6&label=Connect%20&labelColor=FFDF58&logo=Discourse&logoColor=8A08E6&server=https%3A%2F%2Fforum.exercism.org&style=social)](https://forum.exercism.org)
-&nbsp;&nbsp;[![Exercism_II](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.13%20Powered)](https://exercism.org)
-&nbsp;&nbsp;[![Exercism_III](https://img.shields.io/badge/PAUSED-C73D4E?labelColor=3D454D&label=Contributions)](https://exercism.org/blog/freeing-our-maintainers)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Exercism_II](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.15%20Powered)](https://exercism.org)
+&nbsp;&nbsp;[![Discourse topics](https://img.shields.io/discourse/topics?color=8A08E6&label=Connect%20&labelColor=FFDF58&logo=Discourse&logoColor=8A08E6&server=https%3A%2F%2Fforum.exercism.org&style=social)](https://forum.exercism.org)
 &nbsp; [![Build Status](https://github.com/exercism/python/workflows/Exercises%20check/badge.svg)](https://github.com/exercism/python/actions?query=workflow%3A%22Exercises+check%22)
+&nbsp;&nbsp;[![Exercism_III](https://img.shields.io/badge/PAUSED-ffd141?labelColor=3D454D&label=Contributions)](https://exercism.org/blog/freeing-our-maintainers)
+
 
 <br>
 
@@ -20,25 +21,29 @@
 >    But our maintainers are **not accepting community contributions at this time.**  
 >    If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum](https://forum.exercism.org/).</b></mark>
 >
->    This [community blog post](https://exercism.org/blog/freeing-our-maintainers) contains more details.
+>    We're going to change this in the New Year - so make sure to check back!
 >
 >    </tr>
 >   </table>
 
 <br>
 
-Hi. &nbsp;👋🏽 &nbsp;👋 &nbsp;**We are happy you are here.**&nbsp; 🎉&nbsp;🌟
+&nbsp;👋🏽 &nbsp;👋 &nbsp;**We're happy you're here.**
 
-<br><br>
+<br>
 
-**`exercism/Python`** is one of many programming language tracks on [exercism(dot)org][exercism-website].
-This repo holds all the instructions, tests, code, & support files for Python _exercises_ currently under development or implemented & available for students.
+This repo holds all the content & support files for Python _exercises_ currently under development or implemented & available for students on [exercism(dot)org][exercism-website]. **`exercism/Python`** is one of over 80 programming language tracks available.
 
-🌟 &nbsp;&nbsp;Track exercises support Python `3.10` - `3.13.13`.
-Exceptions to this support are noted where they occur.  
-🌟 &nbsp;&nbsp;Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.13.13`.
+<br>
 
-Exercises are grouped into **concept** exercises which teach the [Python syllabus][python-syllabus], and **practice** exercises, which are unlocked by progressing in the syllabus tree &nbsp;🌴&nbsp;.
+🔹 &nbsp;&nbsp;Track exercises support Python `3.11` - `3.15.2` syntax.
+&nbsp;Exceptions to this support are noted where they occur.  
+🔹 &nbsp;&nbsp;Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.15.2`.
+
+<br>
+
+Exercises are grouped into **concept** exercises which teach the [Python syllabus][python-syllabus], and **practice** exercises, which are unlocked by progressing in the syllabus.
+
 Concept exercises are constrained to a small set of language or syntax features.
 Practice exercises are open-ended, and can be used to practice concepts learned, try out new techniques, and _play_. These two exercise groupings can be found in the track [config.json][config-json], and under the `python/exercises` directory.
 
@@ -50,7 +55,7 @@ Practice exercises are open-ended, and can be used to practice concepts learned,
 </span>
 <span align="left">
 
-🌟🌟&nbsp; Please take a moment to read our [Code of Conduct][exercism-code-of-conduct]&nbsp;🌟🌟&nbsp;  
+<mark>Please take a moment to read our [Code of Conduct][exercism-code-of-conduct]</mark>  
 It might also be helpful to look at [Being a Good Community Member][being-a-good-community-member] & [The words that we use][the-words-that-we-use].
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some defined roles in our community: [Contributors][exercism-contributors] **|** [Mentors][exercism-mentors] **|** [Maintainers][exercism-track-maintainers] **|** [Admins][exercism-admins]
@@ -60,7 +65,7 @@ It might also be helpful to look at [Being a Good Community Member][being-a-good
 <br>
 <img align="left" width="90" height="85" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 
-We&nbsp;💛&nbsp;💙 our community.  
+We 💛 our community.  
 <mark>**But our maintainers are not accepting community contributions at this time.**</mark>  
 Please read this [community blog post][freeing-maintainers] for details.
 
@@ -84,7 +89,7 @@ _Thoughtful suggestions will likely result in faster & more enthusiastic respons
 
 ## Python Software and Documentation
 
-**Copyright © 2001-2026 Python Software Foundation. All rights reserved.**
+**Copyright © 2001-2027 Python Software Foundation. All rights reserved.**
 
 Python software and documentation are licensed under the [PSF License Agreement][psf-license].
 
