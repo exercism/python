@@ -25,7 +25,7 @@
       ".meta/example.py"
     ]
   },
-  "blurb": "Search a file for lines matching a regular expression pattern.",
+  "blurb": "Search files for lines matching a pattern.",
   "source": "Conversation with Nate Foster.",
   "source_url": "https://www.cs.cornell.edu/courses/cs3110/2014sp/hw/0/ps0.pdf"
 }
