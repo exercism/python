@@ -41,7 +41,10 @@ def _custom_dataclass_init(self, *args, **kwargs):
     # Check for missing positional arguments
     missing = [
         f"'{field.name}'" for field in fields(self)
-        if isinstance(field.default, dataclasses.MISSING) and field.name not in used_names
+        if (field.default is dataclasses.MISSING and
+            field.default_factory is dataclasses.MISSING and
+            field.name not in used_names)
+        # if isinstance(field.default, dataclasses.MISSING) and field.name not in used_names
     ]
     if len(missing) == 1:
         raise TypeError(f"__init__() missing 1 required positional argument: {missing[0]}")
