@@ -1,18 +1,11 @@
-from enum import Enum
-from dataclasses import dataclass, asdict, fields
 import dataclasses
-from itertools import chain
 import json
+import tomllib
+from dataclasses import dataclass, asdict, fields
+from enum import Enum
+from itertools import chain
 from pathlib import Path
 from typing import List, Any, Dict, Type
-
-# Tomli was subsumed into Python 3.11.x, but was renamed to to tomllib.
-# This avoids ci failures for Python < 3.11.2.
-try:
-    import tomllib
-except ModuleNotFoundError:
-    import tomli as tomllib
-
 
 
 def _custom_dataclass_init(self, *args, **kwargs):
@@ -48,7 +41,7 @@ def _custom_dataclass_init(self, *args, **kwargs):
     # Check for missing positional arguments
     missing = [
         f"'{field.name}'" for field in fields(self)
-        if isinstance(field.default, dataclasses._MISSING_TYPE) and field.name not in used_names
+        if isinstance(field.default, dataclasses.MISSING) and field.name not in used_names
     ]
     if len(missing) == 1:
         raise TypeError(f"__init__() missing 1 required positional argument: {missing[0]}")
