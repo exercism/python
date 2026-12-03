@@ -1,7 +1,8 @@
-black<=25.1.0
+black~=26.10.1
+flake8~=7.5.0
+markupsafe==3.0.4
+pylint ~=4.1.5
+pytest~=9.2.0
+python-dateutil~=2.9.0
+requests~=2.32.4
 yapf~=0.43.0
-flake8~=7.3.0
-pylint ~=4.0.4
-pytest~=8.4.0
-pytest-subtests~=0.14.2
-tomli>=2.2.1; python_full_version < '3.11.2'
