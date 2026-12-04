@@ -271,25 +271,25 @@ For more details, see the [Using `str.translate()` with `collections.counter()`]
 
 ```python
 from collections import Counter
-import string
+from string import punctuation
 
 def count_words(sentence):
     words = filter(None, (
-        word.strip(string.punctuation)
+        word.strip(punctuation)
         for word in sentence
             .lower()
-            .replace("_"," ")
+            .replace("_", " ")
             .replace(",", " ")
             .split()
     ))
     return Counter(words)
 ```
 
-This approach uses the built-in `filter()` to clean the phrase and [`collections.Counter()`][collections-counter] to count the words.
+This approach uses the built-in [`filter()`][builtin-filter] to clean the input and [`collections.Counter()`][collections-counter] to count the words.
 `filter()` is fed the same general generator expression that uses `str.replace()`, `str.lower()`, and `str.split()` seen in other approaches.
 
 
-For more information, read the [Filter with `collections.Counter()`][approach-filter-with-counter] approach.
+For more information, read the [`filter()` with `collections.Counter()`][approach-filter-with-counter] approach.
 
 
 ## Which approach to use?
@@ -311,12 +311,13 @@ To compare the performance and other tradeoffs of the approaches, take a look at
 [article-performance]: https://exercism.org/tracks/python/exercises/word-count/articles/performance
 
 [assignment-expression]: https://docs.python.org/3/reference/expressions.html#assignment-expressions
+[builtin-filter]: https://docs.python.org/3/builtins/functions.html#filter
 [collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter
 [collections-defaultdict]: https://docs.python.org/3/library/collections.html#collections.defaultdict
+[collections-module]: https://docs.python.org/3/library/collections.html
 [dict-comprehension]: https://www.learnbyexample.org/python-dictionary-comprehension/
 [dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
 [dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
-[collections-module]: https://docs.python.org/3/library/collections.html
 [generator-expression]: https://dbader.org/blog/python-generator-expressions
 [list-comprehension]: https://treyhunner.com/2015/12/python-list-comprehensions-now-in-color/
 [re-findall]: https://docs.python.org/3/library/re.html#re.findall
