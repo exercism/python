@@ -9,7 +9,7 @@ def count_words(phrase):
                    .lower()
                    .split()) # Returns a list, ready for further processing.
 
-    counts = {}
+    counts = {} #<-- note this is a mutable dict.
     
     for word in words:
         word = word.strip(IGNORE)

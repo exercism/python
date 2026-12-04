@@ -38,7 +38,7 @@ This approach shows several different regexes, in combination with several diffe
 
 The first variation uses [`re.finditer()`][re-finditer] to return a lazy iterator that is then fed to [`collections.Counter`][collections-counter].
 
-The second variation uses [`re.findall()`][re-findall] to return a list that is fed to `collections.Counter`.
+The second variation uses [`re.findall()`][re-findall] to return a `list` that is fed to `collections.Counter`.
 
 The final variation uses [`re.sub()`][re-sub] and [`re.split()`][re-split] to return a generator that is fed to `collections.Counter`.
 

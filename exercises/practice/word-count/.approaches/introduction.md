@@ -71,7 +71,7 @@ def count_words(sentence):
     return word_list
 ```
 
-This approach avoids splitting the phrase into a word list by iterating over each _character_ in the sentence to determine if it belongs in a valid word (_only letters and numbers are allowed_).
+This approach avoids splitting the phrase into a word list by iterating over each _code point_ in the sentence to determine if it belongs in a valid word (_only letters and numbers are allowed_).
 As each valid word is built up, it is added to the dictionary.
 
 Using `word_list.get()` allows for setting newly added words to value 1 while incrementing values for words already added to the dictionary.
