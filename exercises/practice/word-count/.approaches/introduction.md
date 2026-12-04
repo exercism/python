@@ -7,16 +7,16 @@ Among them are:
 - Using `str.replace()` for cleaning with:
   - `collections.Counter` or `collections.defaultdict()` for counting
   - `dict.get()` or `dict.setdefault()` for counting
-  - A `list-comprehension` with a `dictionary-comprehension`
+  - A `list comprehension` with a `dictionary comprehension`
 - Employing regex (_the `re` module_) for cleaning:
-  - `re.finditer()` with `collections.counter()`
-  - `re.findall()` with `collections.counter()`
-  - `re.split()` with `collections.counter()`
+  - `re.finditer()` with `collections.Counter()`
+  - `re.findall()` with `collections.Counter()`
+  - `re.split()` with `collections.Counter()`
 - Using `str.translate()` with `collections.Counter` and a `walrus operator`
 - Combining the built-in `filter()` with `collections.Counter`
 
 Various parts of these strategies can also be combined or re-combined.
-For example, `collections.defaultdict()`, `dict.get()`/`dict.setdefault()`, or a `dictionary-comprehension` can be swapped for `collections.Counter()`, or vice-versa in most, if not all of the solutions.
+For example, `collections.defaultdict()`, `dict.get()`/`dict.setdefault()`, or a `dictionary comprehension` can be swapped for `collections.Counter()` or vice-versa in most, if not all, of the solutions.
 Likewise, `str.replace()` can be swapped with regex.
 
 
@@ -35,20 +35,20 @@ This can be thought of in three parts:
 Because strings are immutable in Python, any cleaning action will return a new string.
 
 
-Most idiomatic solutions use either a chain of `str.replace()`, or a regex via the `re` module to clean the phrase.
-`str.srtip()` is also very useful for dropping unwanted characters.
+Most idiomatic solutions use either a chain of [`str.replace()`][str-replace], or a regex via the [`re` module][re-module] to clean the phrase.
+[`str.strip()`][str-strip] is also very useful for dropping unwanted characters.
 
 For efficiency, it is best to either lowercase the phrase prior to cleaning, or just before splitting.
-Otherwise, you risk adding overhead as you call `str.lower()` on individual words.
+Otherwise, you risk adding overhead as you call [`str.lower()`][str-lower] on individual words.
 
-To split, `str.split()` or `findall()`/`finditer()`/`split()` from the `re` module are usually the best strategies.
+To split, [`str.split()`][str-split] or [`findall()`][re-findall]/[`finditer()`][re-finditer]/[`split()`][re-split] from the `re` module are usually the best strategies.
 However, it is entirely possible to complete this exercise without splitting the phrase into a word list.
 
-Counting words most often employs the `Counter()` from `collections`, although `collections.defaultdict()`, `dict.get()` , `dict.setdefault()`, or a `dictionary comprehension` work just as well.
+Counting words most often employs the [`Counter()` class][collections-counter] from the [`collections` module][collections-module], although [`collections.defaultdict()`][collections-defaultdict], [`dict.get()`][dict-get], [`dict.setdefault()`][dict-setdefault], or a [dictionary comprehension][dict-comprehension] work just as well.
 
 
 The temptation here is to go straight to regex, but `str.replace()` and `str.strip()` are surprisingly performant, and also easier to read for those unfamiliar with regex.
-A complex regular expression that involves backtracking can also be much slower than `str.replace()` or `str.translate()`, so regexs should be composed and tested carefully.
+A complex regular expression that involves backtracking can also be much slower than `str.replace()` or [`str.translate()`][str-translate], so regexes should be composed and tested carefully.
 
 
 ## Approach: String Iteration with `dict.get()` or `dict.setdefault()`
@@ -104,8 +104,8 @@ def count_words(phrase):
 ```
 
 This approach replaces unwanted characters and lower-cases the phrase before splitting it into a word list.
-It then loops through the word list and uses `str.strip()` to remove characters from the IGNORE string.
-If there is a word left after the `str.strip()`operation, it is added to the _counts_ dictionary.
+It then loops through the word list and uses [`str.strip()`][str-strip] to remove characters from the IGNORE string.
+If there is a word left after the `str.strip()` operation, it is added to the _counts_ dictionary.
 
 For more information, read the [`str.replace()` with Dictionary][approach-str-replace-with-dict] approach.
 
@@ -137,12 +137,12 @@ def count_words(phrase):
     return {word : cleaned.count(word) for word in cleaned}
 ```
 
-This approach replaces the `for` loop in the previous approach with a `list comprehension`.
-The `dictionary comprehension` then processes the words list, calling `.count(word)` for each word (key) in the words list.
+This approach replaces the `for` loop in the previous approach with a [`list comprehension`][list-comprehension].
+The [`dictionary comprehension`][dict-comprehension] then processes the words list, calling [`.count(word)`][str-count] for each word (key) in the words list.
 
 
 ~~~~exercism/note
-A `generator expression` cannot be used in this scenario due to the use of `count()` in the dictionary comprehension.
+A [generator expression][generator-expression] cannot be used in this scenario due to the use of `count()` in the dictionary comprehension.
 Generator expressions are not indexable, and can only be iterated through once.
 ~~~~
 
@@ -168,12 +168,12 @@ def count_words(phrase):
     return Counter(words)
 ```
 
-This approach uses a `generator expression` to lower-case, clean, strip, and split the input phrase into words.
-The words generator is then consumed by `collections.Counter()`, which counts up the words.
-For convenience, `string.punctuation` and `string.whitespace` are imported to replace ``'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'``.
+This approach uses a [generator expression][generator-expression] to lowercase, clean, strip, and split the input phrase into words.
+The words generator is then consumed by [`collections.Counter()`][collections-counter], which counts up the words.
+For convenience, [`string.punctuation`][string-punctuation] and [`string.whitespace`][string-whitespace] are imported to replace ``'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'``.
 
 
-Alternatively, `collections.defaultdict()` can be used in place of `Counter()`, but requires that the generator be iterated through in an explicit loop:
+Alternatively, [`collections.defaultdict()`][collections-defaultdict] can be used in place of `Counter()`, but requires that the generator be iterated through in an explicit loop:
 
 
 ```python
@@ -235,11 +235,11 @@ def count_words(sentence):
 ```
 
 Regular Expressions have an almost endless variety.
-This approach shows several different regular expression in combination with several different `re` module methods.
+This approach shows several different regular expression in combination with several different [`re` module][re-module] methods.
 
-1. `re.finditer()` to return a lazy iterator that is then fed to `collections.Counter()`.
-2. `re.findall()` to return a list that is fed to `collections.Counter()`
-3. `re.sub()` and `re.split()`to return a generator that is fed to `collections.Counter()`.
+1. [`re.finditer()`][re-finditer] to return a lazy iterator that is then fed to [`collections.Counter()`][collections-counter].
+2. [`re.findall()`][re-findall] to return a list that is fed to `collections.Counter()`
+3. [`re.sub()`][re-sub] and [`re.split()`][re-split] to return a generator that is fed to `collections.Counter()`.
 
 For all the details on these variations, take a look at the [Using the `re` Module][approach-using-the-re-module] approach.
 
@@ -258,11 +258,11 @@ def count_words(phrase):
     return results
 ```
 
-This approach uses the (somewhat unusual) `str.translate()` to filter out unwanted characters.
+This approach uses the (somewhat unusual) [`str.translate()`][str-translate] to filter out unwanted characters.
 `collections.Counter` is then used to count the words.
 
 
-The generator expression uses an assignment operator (_othewise know as the "walrus" operator `:=`_) to ensure that empty strings are excluded from the count.
+The [generator expression][generator-expression] uses [`:=`, the assignment operator][assignment-expression] (_otherwise known as the "walrus" operator_), to ensure that empty strings are excluded from the count.
 
 For more details, see the [Using `str.translate()` with `collections.counter()`][approach-str-translate-with-counter] approach.
 
@@ -285,8 +285,8 @@ def count_words(sentence):
     return Counter(words)
 ```
 
-This approach uses the built-in `filter()` to clean the phrase and `collections.Counter()` to count the words.
-Filter is fed the same general generator expression that uses `str.replace()`, `str.lower()`, and `str.split()` seen in other approaches.
+This approach uses the built-in `filter()` to clean the phrase and [`collections.Counter()`][collections-counter] to count the words.
+`filter()` is fed the same general generator expression that uses `str.replace()`, `str.lower()`, and `str.split()` seen in other approaches.
 
 
 For more information, read the [Filter with `collections.Counter()`][approach-filter-with-counter] approach.
@@ -308,4 +308,27 @@ To compare the performance and other tradeoffs of the approaches, take a look at
 [approach-str-translate-with-counter]: https://exercism.org/tracks/python/exercises/word-count/approaches/str-translate-with-counter
 [approach-string-iteration-with-dict]: https://exercism.org/tracks/python/exercises/word-count/approaches/string-iteration-with-dict
 [approach-using-the-re-module]: https://exercism.org/tracks/python/exercises/word-count/approaches/using-the-re-module
-[article-performance]:https://exercism.org/tracks/python/exercises/word-count/articles/performance
+[article-performance]: https://exercism.org/tracks/python/exercises/word-count/articles/performance
+
+[assignment-expression]: https://docs.python.org/3/reference/expressions.html#assignment-expressions
+[collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter
+[collections-defaultdict]: https://docs.python.org/3/library/collections.html#collections.defaultdict
+[dict-comprehension]: https://www.learnbyexample.org/python-dictionary-comprehension/
+[dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
+[dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
+[collections-module]: https://docs.python.org/3/library/collections.html
+[generator-expression]: https://dbader.org/blog/python-generator-expressions
+[list-comprehension]: https://treyhunner.com/2015/12/python-list-comprehensions-now-in-color/
+[re-findall]: https://docs.python.org/3/library/re.html#re.findall
+[re-finditer]: https://docs.python.org/3/library/re.html#re.finditer
+[re-module]: https://docs.python.org/3/library/re.html
+[re-split]: https://docs.python.org/3/library/re.html#re.split
+[re-sub]: https://docs.python.org/3/library/re.html#re.sub
+[string-punctuation]: https://docs.python.org/3/library/string.html#string.punctuation
+[string-whitespace]: https://docs.python.org/3/library/string.html#string.whitespace
+[str-count]: https://docs.python.org/3/builtins/stdtypes.html#str.count
+[str-lower]: https://docs.python.org/3/builtins/stdtypes.html#str.lower
+[str-replace]: https://docs.python.org/3/builtins/stdtypes.html#str.replace
+[str-split]: https://docs.python.org/3/builtins/stdtypes.html#str.split
+[str-strip]: https://docs.python.org/3/builtins/stdtypes.html#str.strip
+[str-translate]: https://docs.python.org/3/builtins/stdtypes.html#str.translate

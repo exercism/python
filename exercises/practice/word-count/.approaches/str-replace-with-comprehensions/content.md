@@ -25,8 +25,14 @@ def count_words(phrase):
     return {word : cleaned.count(word) for word in cleaned}
 ```
 
-This approach replaces the `for` loop in the previous approach with a `list comprehension`.
+This approach replaces the `for` loop in the previous approach with a [list comprehension][list-comprehension].
 
-The `dictionary comprehension` then processes the words list, calling word.count(word) for each word (key) in the words list.
+The [dictionary comprehension][dict-comprehension] then processes the words list, calling [`.count(word)`][str-count] for each word (key) in the words list.
 
-Note that a `generator expression` cannot be used in this scenario due to the use of `count()` in the dictionary comprehension.
+Note that a [generator expression][generator-expression] cannot be used in this scenario due to the use of `count()` in the dictionary comprehension.
+
+
+[dict-comprehension]: https://www.learnbyexample.org/python-dictionary-comprehension/
+[generator-expression]: https://dbader.org/blog/python-generator-expressions
+[list-comprehension]: https://treyhunner.com/2015/12/python-list-comprehensions-now-in-color/
+[str-count]: https://docs.python.org/3/builtins/stdtypes.html#str.count

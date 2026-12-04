@@ -23,6 +23,9 @@ def count_words(phrase):
 
 This approach replaces unwanted characters and lowercases the phrase before splitting it into a word list.
 
-It then loops through the word list and uses `str.strip()` to remove characters from the `IGNORE` string.
+It then loops through the word list and uses [`str.strip()`][str-strip] to remove characters from the `IGNORE` string.
 
 If there is a word left after the `str.strip()` operation, it is added to the _counts_ dictionary.
+
+
+[str-strip]: https://docs.python.org/3/builtins/stdtypes.html#str.strip

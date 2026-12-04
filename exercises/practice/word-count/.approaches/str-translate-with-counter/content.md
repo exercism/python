@@ -12,8 +12,14 @@ def count_words(phrase):
     return results
 ```
 
-This approach (somewhat unusually) uses `str.translate()` to filter out unwanted characters.
+This approach (somewhat unusually) uses [`str.translate()`][str-translate] to filter out unwanted characters.
 
-`collections.Counter` is then used to count the words.
+[`collections.Counter`][collections-counter] is then used to count the words.
 
-The generator expression uses an assignment operator (_otherwise know as the "walrus" operator `:=`_) to ensure that empty strings are excluded from the count.
+The [generator expression][generator-expression] uses [`:=`, the assignment operator][assignment-expression] (_otherwise known as the "walrus" operator_), to ensure that empty strings are excluded from the count.
+
+
+[assignment-expression]: https://docs.python.org/3/reference/expressions.html#assignment-expressions
+[collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter
+[generator-expression]: https://dbader.org/blog/python-generator-expressions
+[str-translate]: https://docs.python.org/3/builtins/stdtypes.html#str.translate

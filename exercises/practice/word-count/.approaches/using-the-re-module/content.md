@@ -34,10 +34,18 @@ def count_words(sentence):
 
 There are many variations that can be used in a regular expressions.
 
-This approach shows several different regexs, in combination with several different `re` methods.
+This approach shows several different regexes, in combination with several different [`re` module][re-module] methods.
 
-The first variation uses `re.finditer()` to return a lazy iterator that is then fed to `collections.Counter`.
+The first variation uses [`re.finditer()`][re-finditer] to return a lazy iterator that is then fed to [`collections.Counter`][collections-counter].
 
-The second variation uses `re.findall()` to return a list that is fed to `collections.Counter`.
+The second variation uses [`re.findall()`][re-findall] to return a list that is fed to `collections.Counter`.
 
-The final variation uses `re.sub()` and `re.split()` to return a generator that is fed to `collections.Counter`.
+The final variation uses [`re.sub()`][re-sub] and [`re.split()`][re-split] to return a generator that is fed to `collections.Counter`.
+
+
+[collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter
+[re-findall]: https://docs.python.org/3/library/re.html#re.findall
+[re-finditer]: https://docs.python.org/3/library/re.html#re.finditer
+[re-module]: https://docs.python.org/3/library/re.html
+[re-split]: https://docs.python.org/3/library/re.html#re.split
+[re-sub]: https://docs.python.org/3/library/re.html#re.sub
