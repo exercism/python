@@ -1,24 +1,22 @@
 # String Replace with Comprehensions
 
-
-
 ```python
 IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
 
 def count_words(phrase):
     cleaned = (phrase.replace(',', ' ')
                      .replace('_', ' ')
-                     .lower().split()) #Returns a list
-    
-    words = [word.strip(IGNORE) for word in cleaned] #Reprocesses cleaned, dropping unwaned characters.
+                     .lower()
+                     .split()) # Returns a list
+
+    words = [word.strip(IGNORE) for word in cleaned] # Reprocesses cleaned, dropping unwaned characters.
 
     return {word : words.count(word) for word in words}
-  
-  
- ###Alternatively, lines 4 and 9 can be combined###
-  
-  def count_words(phrase):
-    cleaned = [word.strip(IGNORE) for word in 
+
+### Alternatively, lines 4 and 9 can be combined ###
+
+def count_words(phrase):
+    cleaned = [word.strip(IGNORE) for word in
                phrase.replace(',', ' ')
                      .replace('_', ' ')
                      .lower()
@@ -26,8 +24,6 @@ def count_words(phrase):
 
     return {word : cleaned.count(word) for word in cleaned}
 ```
-
-
 
 This approach replaces the `for` loop in the previous approach with a `list comprehension`.
 

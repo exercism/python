@@ -34,8 +34,8 @@
     {
       "uuid": "2afed504-500d-4415-a507-b78311bde777",
       "slug": "using-the-re-module",
-      "title": "Using the Re Module",
-      "blurb": "Python's Re module is both versatile and powerful.",
+      "title": "Using the re Module",
+      "blurb": "Python's re module is both versatile and powerful.",
       "authors": ["bethanyg"]
     },
     {

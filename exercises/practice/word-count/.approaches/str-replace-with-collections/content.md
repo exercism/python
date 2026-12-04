@@ -1,6 +1,5 @@
 # String Replace with Collections
 
-
 ```python
 from string import punctuation, whitespace
 from collections import Counter
@@ -8,12 +7,13 @@ from collections import Counter
 IGNORE = punctuation + whitespace
 
 def count_words(phrase):
-    words = (word.strip(IGNORE) for word in 
-             phrase.replace(',', ' ')
+    words = (word.strip(IGNORE)
+             for word in phrase
+             .replace(',', ' ')
              .replace('_', ' ')
-             .lower()
-             .split() if word)
-             
+             .lower().split()
+             if word)
+
     return Counter(words)
 ```
 
@@ -21,11 +21,10 @@ This approach uses a `generator expression` to lowercase, clean, strip, and spli
 
 Words is then consumed by the `Counter()` from the collections module, which counts up the words.
 
-For convenience, `string.punctuation`  `string.whitespace` are imported to replace '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'.
+For convenience, `string.punctuation` and `string.whitespace` are imported to replace ``'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'``.
 
 
-
-Alternatively, `collections.defaultdict()` can be used, but requires that the words generator  be iterated through in an explicit  loop:
+Alternatively, `collections.defaultdict()` can be used, but requires that the words generator be iterated through in an explicit loop:
 
 ```python
 from string import punctuation, whitespace
@@ -34,7 +33,7 @@ from collections import defaultdict
 IGNORE = punctuation + whitespace
 
 def count_words(phrase):
-    words = (word.strip(IGNORE) for word in 
+    words = (word.strip(IGNORE) for word in
              phrase.replace(',', ' ')
              .replace('_', ' ')
              .lower()
@@ -47,4 +46,3 @@ def count_words(phrase):
 
     return counts
 ```
-

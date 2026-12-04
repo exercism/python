@@ -1,8 +1,6 @@
 def count_words(sentence):
-    words = filter(None, (word.strip(string.punctuation)
-                          for word in sentence.lower()
-                          .replace("_"," ")
-                          .replace(",", " ")
-                          .split()))
-
+    words = filter(None, (
+        word.strip(string.punctuation)
+        for word in sentence.lower().replace("_"," ").replace(",", " ").split()
+    ))
     return Counter(words)
