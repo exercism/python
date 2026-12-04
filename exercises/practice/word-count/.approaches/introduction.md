@@ -140,13 +140,6 @@ def count_words(phrase):
 This approach replaces the `for` loop in the previous approach with a [`list comprehension`][list-comprehension].
 The [`dictionary comprehension`][dict-comprehension] then processes the words list, calling [`.count(word)`][str-count] for each word (key) in the words list.
 
-
-~~~~exercism/note
-A [generator expression][generator-expression] cannot be used in this scenario due to the use of `count()` in the dictionary comprehension.
-Generator expressions are not indexable, and can only be iterated through once.
-~~~~
-
-
 For more information, read the [`str.replace()` with Comprehensions][approach-str-replace-with-comprehensions] approach.
 
 

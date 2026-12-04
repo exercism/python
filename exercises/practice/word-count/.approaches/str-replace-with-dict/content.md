@@ -1,4 +1,4 @@
-# String Replace with Dictionary
+# String Replace with Mutable Dictionary
 
 ```python
 IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
