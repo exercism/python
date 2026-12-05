@@ -3,11 +3,13 @@
 <img align="left" width="90" height="90" src="https://github.com/exercism/website-icons/blob/main/tracks/python.svg">
 <p vertical-align="middle"><h1>Contributing</h1></p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Discourse topics](https://img.shields.io/discourse/topics?color=8A08E6&label=Connect%20&labelColor=FFDF58&logo=Discourse&logoColor=8A08E6&server=https%3A%2F%2Fforum.exercism.org&style=social)](https://forum.exercism.org)
-&nbsp;&nbsp;[![Exercism_II](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.11%20Powered)](https://exercism.org)
-&nbsp;&nbsp;[![Exercism_III](https://img.shields.io/badge/PAUSED-C73D4E?labelColor=3D454D&label=Contributions)](https://exercism.org/blog/freeing-our-maintainers)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Exercism_II](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.15%20Powered)](https://exercism.org)
+&nbsp;&nbsp;[![Discourse topics](https://img.shields.io/discourse/topics?color=8A08E6&label=Connect%20&labelColor=FFDF58&logo=Discourse&logoColor=8A08E6&server=https%3A%2F%2Fforum.exercism.org&style=social)](https://forum.exercism.org)
 &nbsp; [![Build Status](https://github.com/exercism/python/workflows/Exercises%20check/badge.svg)](https://github.com/exercism/python/actions?query=workflow%3A%22Exercises+check%22)
+&nbsp;&nbsp;[![Exercism_III](https://img.shields.io/badge/PAUSED-ffd141?labelColor=3D454D&label=Contributions)](https://exercism.org/blog/freeing-our-maintainers)
 
+
+<br>
 
 > [!IMPORTANT]
 > <h3><mark><b>We are not accepting community contributions at this time.</b></mark></h3>
@@ -15,50 +17,36 @@
 >     <tr>
 >    <img align="left" width="95" height="95" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 >
->    We love our community. We're grateful you are interested in improving the Python track.  
->    But our maintainers are **not accepting community contributions at this time.**  
->    If you would like to discuss possible future changes, <mark><b>please open a [thread on the forum](https://forum.exercism.org/).</b></mark>
+>    We love our community. 
+ We're grateful you are interested in improving the Python track. 
+ But our maintainers are **not accepting community contributions at this time.**  
+>    If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum][forum].</b></mark>
 >
->    This [community blog post](https://exercism.org/blog/freeing-our-maintainers) contains more details.
->
+>    _We're going to change this policy in the New Year - so make sure to check back!_
 >    </tr>
 >   </table>
 
+<br>
+
+## Did you find a bug?
+
+_Our track is always a work in progress!_
+
+While contributions are paused, we ask that you <mark>[**open a thread in our community forum**][forum]</mark> to let us know what you have found/suggest.
+
+- Try to ensure the bug was not already reported by searching for it first.
+- Be sure to include <mark> a **title** and a **clear description**</mark>, as much additional information as possible, and **code samples** (where relevant).
 
 <br>
 
-Hi. &nbsp;👋🏽 &nbsp;👋 &nbsp;**We are happy you are here.**&nbsp; 🎉&nbsp;🌟
-
-**`exercism/Python`** is one of many programming language tracks on [exercism(dot)org][exercism-website].  
-This repo holds all the instructions, tests, code, & support files for Python _exercises_ currently under development or implemented & available for students.
-
-🌟 &nbsp;&nbsp;Track exercises support Python `3.10` - `3.13.5`.
-Exceptions to this support are noted where they occur.  
-🌟 &nbsp;&nbsp;Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.13.5`.
-
-Exercises are grouped into **concept** exercises which teach the [Python syllabus][python-syllabus], and **practice** exercises, which are unlocked by progressing in the syllabus tree &nbsp;🌴&nbsp;.
-Concept exercises are constrained to a small set of language or syntax features.
-Practice exercises are open-ended, and can be used to practice concepts learned, try out new techniques, and _play_. These two exercise groupings can be found in the track [config.json][config-json], and under the `python/exercises` directory.
-
-<br>
-
-## 🐛 **Did you find a bug?**
-
-It is not uncommon to discover typos, confusing directions, or incorrect implementations of certain tests or code examples. Or you might have a great suggestion for a hint to aid students (&nbsp;💙 &nbsp;), see optimizations for exemplar or test code, find missing test cases to add, or want to correct factual and/or logical errors. Or maybe you have a great idea 💡 for an exercise or feature (&nbsp;💙&nbsp;).
-
-_Our track is always a work in progress!_ 🌟🌟  
-While contributions are paused, we ask that you <mark>[**open a thread in our community forum**](https://forum.exercism.org)</mark> to let us know what you have found/suggest.
-
-<br>
-
-## 🚧 **Did you write a patch that fixes a bug?**
+## Do you want to write a patch that fixes a bug?
 
 <mark><b>Our maintainers are not accepting community contributions at this time.</b></mark>  
 <br>
 Until the pause on contributions ends, all PRs from the larger community will be **automatically closed** with a note.  
-We ask that you <mark>[**open a thread in our community forum**](https://forum.exercism.org)</mark> to discuss any potential changes. Changes may or may not be approved, depending on the forum discussion.
+We ask that you <mark>[**open a thread in our community forum**][forum]</mark> to discuss any potential changes. Changes may or may not be approved, depending on the forum discussion.
 
-Please read this [community blog post](https://exercism.org/blog/freeing-our-maintainers) for additional details.
+Please read this [community blog post][freeing-maintainers] for additional details.
 <br>
 
 We're leaving the track contributing docs below for our long-term collaborators and maintainers.
@@ -71,36 +59,41 @@ We're leaving the track contributing docs below for our long-term collaborators 
 <p vertical-align="middle"><h2 id="in-general">In General</h2></p>
 <br>
 
-- Maintainers are happy to review your work and help troubleshoot with you.&nbsp;💛&nbsp;💙&nbsp; If you need help, comment in the Pull Request/issue.&nbsp; 🙋🏽‍♀️ &nbsp;
-  - **Please wait at least 72 hours before pinging or `@`ing reviewers directly.**
+- Maintainers are happy to review and help troubleshoot. If you need help, please comment in the PR/issue.
+  - Helpers may be in a different timezone from you, or busy with other tasks. Please keep that in mind.
+  - Please mark your PR as a **`[draft]`**, if you would like in-progress feedback/discussion.
+  - PR titles & descriptions should make clear **_what_** has changed and **_why_**.
+  - Center your PR on a single exercise, issue, or change. Link to related forum discussions or issues.
   - Requests are reviewed as soon as is practical/possible.
-  - (❗&nbsp;) Keep in mind that reviewers may be in a different timezone&nbsp;⌚&nbsp;, or tied up &nbsp;🧶&nbsp; with other tasks.
-- If you would like in-progress feedback/discussion, please mark your Pull Request as a **`[draft]`**
-- Pull Requests should be focused around a single exercise, issue, or change.
-- Pull Request titles and descriptions should make clear **what** has changed and **why**.
-  - Please link &nbsp;🔗&nbsp; to any related forum discussions or issues the PR addresses.
-- 📛&nbsp;[ Open an issue ][open-an-issue]📛&nbsp; and discuss it with &nbsp;🧰 &nbsp;maintainers _**before**_:
-  - creating a Pull Request making significant or breaking changes.
-  - for changes across multiple exercises, even if they are typos or small.
-  - anything that is going to require doing a lot of work (_on your part or the maintainers part_).
-- Follow coding standards found in [PEP8][pep8] (["For Humans" version here][pep8-for-humans]).
-- All files should have a proper [EOL][eol]. This means one carriage return at the end of the final line of text files.
-- Otherwise, watch out &nbsp;⚠️&nbsp; for trailing spaces, extra blank lines, extra spaces, and spaces in blank lines.
-- Continuous Integration is going to run **a lot** of checks. Pay attention to failures & try to understand and fix them.
+  - <mark>**Please wait at least 72 hours before pinging or `@`ing maintainers directly.**</mark>
+  
+<br>
+    
+- [ Open an issue ][open-an-issue] and discuss your idea with maintainers _**before**_:
+  - creating a PR making significant or breaking changes,
+  - changing multiple exercises, even if it corrects typos or other "small" errors,
+  - any change that is going to require doing a lot of verification work (_on your part or the maintainer's part_).
+
+ <br>
+
+- We (mostly) follow [PEP8][pep8] (["For Humans" version here][pep8-for-humans]).
+    In particular, we (mostly) follow the [Google flavor][google-coding-style] of PEP8, with a loosened 120 characters per line.
+- All files should have a proper [EOF][eol]. This means one newline (`\n`) at the end of the final line in text files.
+- &nbsp;⚠️&nbsp; watch out for trailing spaces, extra blank lines, extra spaces, and spaces _in_ blank lines.
+- CI is going to run **a lot** of checks. Pay attention to failures & try to understand and fix them.
 
 <br>
 
   <details>
-    <summary>⚠️&nbsp;&nbsp;<b><em>Pre-Commit Checklist</em></b>&nbsp;⚠️</summary>
+    <summary><b><em>Pre-PR Checklist</em></b></summary>
     <br>
 
-1.  &nbsp;Run [`configlet-lint`][configlet-lint] if the track [config.json](config-json) has been modified.
+1.  &nbsp;Run [`configlet-lint`][configlet-lint] if the track [config.json][config-json] has been modified.
 2.  &nbsp;Run [Prettier][prettier] on all markdown files.
-3.  &nbsp;(_Optionally_) run [yapf][yapf] ([_config file_][.style.yapf]) to help format your code, and give you a head start on making the linters happy.
 4.  &nbsp;Run [flake8][flake8] ([_config file_][.flake8]) & [pylint][pylint] ([_config file_][pylintrc]) to ensure all Python code files conform to general code style standards.
 5.  &nbsp;Run `test/check-exercises.py [EXERCISE]` to check if your test changes function correctly.
-6.  &nbsp;Run the `example.py` or `exemplar.py` file against the exercise test file to ensure that it passes without error.
-7.  &nbsp;If you modified or created a `hints.md` file for a practice exercise, [regenerate](#generating-practice-exercise-documents) it.
+6.  &nbsp;Use PyTest to run the `example.py` or `exemplar.py` file against the exercise test file to ensure that it passes without error.
+7.  &nbsp;If you modified or created a `hints.md` file for a practice exercise, [regenerate][regenerate] it.
 
   </details>
 <br>
@@ -111,11 +104,13 @@ We're leaving the track contributing docs below for our long-term collaborators 
 
 <br>
 
-Non-code content (_exercise introductions & instructions, hints, concept write-ups, documentation etc._) should be written in [American English][american-english]. We strive to watch [the words we use][the-words-that-we-use].
+Non-code content (_exercise introductions & instructions, hints, concept write-ups, documentation etc._) should be written in [American English][american-english]. 
+We strive to watch [the words we use][the-words-that-we-use].
 
-When a word or phrase usage is contested | ambiguous, we default to what is best understood by our international community of learners, even if it "sounds a little weird" to a "native" American English speaker.
+When a word or phrase usage is contested/ambiguous, we default to what is best understood by our international community of learners, even if it "sounds a little weird" to a "native" American English speaker.
 
-Our documents use [Markdown][markdown-language], with certain [alterations][exercism-markdown-widgets] & [additions][exercism-internal-linking]. Here is our full [Markdown Specification][exercism-markdown-specification]. &nbsp;📐 We format/lint our Markdown with [Prettier][prettier].&nbsp;✨
+Our documents use [Markdown][markdown-language], with certain [alterations][exercism-markdown-widgets] & [additions][exercism-internal-linking]. 
+Here is our full [Markdown Specification][exercism-markdown-specification]. We format/lint our Markdown with [Prettier][prettier].
 
 <br>
 <img align="left" width="70" height="65" src="https://github.com/exercism/website-icons/blob/main/tracks/python.svg">
@@ -123,13 +118,13 @@ Our documents use [Markdown][markdown-language], with certain [alterations][exer
 
 <br>
 
-1.  We follow [PEP8][pep8] (["For Humans" version here][pep8-for-humans]).
-    In particular, we (mostly) follow the [Google flavor][google-coding-style] of PEP8.
-2.  We use [flake8][flake8] to help us format Python code nicely.
+1.  We (mostly) follow [PEP8][pep8] (["For Humans" version here][pep8-for-humans]).
+    In particular, we (mostly) follow the [Google flavor][google-coding-style] of PEP8, with a loosened 120 characters per line.
+3.  We use [flake8][flake8] to help us format Python code nicely.
     Our `flake8` config file is [.flake8][.flake8] in the top level of this repo.
-3.  We use [pylint][pylint] to catch what `flake8` doesn't.
+4.  We use [pylint][pylint] to catch what `flake8` doesn't.
     Our `pylint` config file is [pylintrc][pylintrc] in the top level of this repo.
-4.  We use [yapf][yapf] to auto-format our python files.
+5.  We use [yapf][yapf] to auto-format our python files.
     Our `.style.yapf` config file is [.style.yapf][.style.yapf] in the top level of this repo.
 
 <br>
@@ -138,11 +133,11 @@ Our documents use [Markdown][markdown-language], with certain [alterations][exer
     <summary>General Code Style Summary</summary>
 <br>
 
-- _**spaces**_, never `Tabs`
+- _**Spaces**_, never `tabs`
 - **4 space** indentation
-- **120 character per line limit** (_as opposed to the default limit of 79_)
+- **120 character per line limit**
 - Variable, function, and method names should be `lower_case_with_underscores` (_aka "snake case"_)
-- Classes should be named in `TitleCase` (_aka "camel case"_)
+- Classes should be named in `TitleCase` (_aka "Pascal case"_)
 - **No single letter variable names** outside of a `lambda`. This includes loop variables and comprehensions.
 - Refrain from putting `list`, `tuple`, `set`, or `dict` members on their own lines.
   Fit as many data members as can be easily read on one line, before wrapping to a second.
@@ -153,7 +148,7 @@ Our documents use [Markdown][markdown-language], with certain [alterations][exer
 - Prefer [implicit line joining][implicit-line-joining] for long strings.
 - Prefer enclosing imports in **`()`**, and putting each on their own line when importing multiple methods.
 - Two lines between `Classes`, one line between `functions`. Other vertical whitespace as needed to help readability.
-- Always use an **`EOL`** to end a file.
+- Always use an **`EOL`** (`\n`) to end a file.
 
  </details>
 
@@ -191,10 +186,11 @@ Our documents use [Markdown][markdown-language], with certain [alterations][exer
  </details>
  <br>
 
-If you have any questions or issues, don't hesitate to ask the maintainers -- they're always happy to help&nbsp;💛&nbsp;💙&nbsp;
+If you have any questions or issues, don't hesitate to ask the maintainers -- they're always happy to help.
 
 Some of our code is old and does not (yet) conform to all these standards.  
-_We know it, and trust us, we are working on fixing it._ But if you see &nbsp;👀&nbsp; something, &nbsp;👄&nbsp; say something. It'll motivate us to fix it! 🌈
+_We know it, and trust us, we are working on fixing it._ 
+If you see something, say something - it'll motivate us to fix it - but please refrain from running spell checkers, linters, grammar checkers or other automated tools on the entire content of the repo.
 
  <br>
 
@@ -203,19 +199,20 @@ _We know it, and trust us, we are working on fixing it._ But if you see &nbsp;�
 
 <br>
 
-This track officially supports Python `3.10 - 3.13.5` for students completing exercises.  
-The track `test runner`, `analyzer`, and `representer` run in docker on `python:3.13.5-alpine3.22`.
+This track officially supports Python `3.11 - 3.15.2` for students completing exercises.  
+The track `test runner`, `analyzer`, and `representer` run in docker on `python:3.15.2-alpine3.24`.
 
 Although the majority of test cases are written using `unittest.TestCase`,
 
-- All exercises should be written for compatibility with Python `3.10` - `3.13.5`.
-- Version backward _incompatibility_ (_e.g_ an exercise using features introduced in Python `3.10`+ that would not work in Python `3.10`) should be clearly noted in any exercise hints, links, introductions or other notes.
+- All exercises should be written for compatibility with Python `3.11` - `3.15.2`.
+- Version backward _incompatibility_ (_e.g_ an exercise using features introduced in Python `3.15+` that would not work in Python `3.11`-`3.14`) should be clearly noted in any exercise hints, links, introductions or other notes.
 
 - Here is an example of how the Python documentation handles [version-tagged &nbsp;🏷&nbsp;][version-tagged-language-features] feature introduction.
 
-- _Most_ exercises will work with Python `3.6+`, and _many_ are compatible with Python `2.7+`. Please do not change existing exercises to add new language features without consulting with a maintainer first. We &nbsp;💛&nbsp;💙&nbsp; modern Python, but we _also_ want to avoid student confusion when it comes to which Python versions support brand-new features.
+- _Most_ exercises will work with Python `3.6+`, and _many_ are compatible with Python `2.7+`. Please do not change existing exercises to add new language features without consulting with a maintainer first. We &nbsp;💙&nbsp; modern Python, but we _also_ want to avoid student confusion when it comes to which Python versions support brand-new features.
 
-* All test suites and example solutions must work in all Python versions that we currently support. When in doubt about a feature, please check with maintainers.
+* All test suites and example solutions must work in all Python versions that we currently support, or be clearly annotated where there are exceptions.
+* When in doubt about a feature, please check with maintainers.
 
 <br>
 
@@ -228,24 +225,24 @@ Although the majority of test cases are written using `unittest.TestCase`,
 
 - Each exercise/problem should include a complete test suite, an example/exemplar solution, and a stub file ready for student implementation.
 
-- For specifications, refer to [Concept Exercise Anatomy][concept-exercise-anatomy], or [Practice Exercise Anatomy][practice-exercise-anatomy] depending on which type of exercise you are contributing to.
+- For specifications, refer to [Concept Exercises][concept-exercises], or [Practice Exercises][practice-exercises] depending on which type of exercise you are contributing to.
 
 - **Practice exercise** descriptions and instructions come from a centralized, cross-track [problem specifications][problem-specifications] repository.
 
-  - Any updates or changes need to be proposed/approved in `problem-specifications` first.
-  - If Python-specific changes become necessary, they need to be appended to the canonical instructions by creating a `instructions.append.md` file in this (`exercism/Python`) repository.
+  - <mark>Any updates or changes need to be proposed/approved in `problem-specifications` first.</mark>
+  - If Python-specific changes become necessary, they need to be appended to the canonical instructions by creating a `instructions.append.md` file in this (`exercism/python`) repository.
 
-- Practice Exercise **Test Suits** for most practice exercises are similarly [auto-generated](#auto-generated-files) from data in [problem specifications][problem-specifications].
+- Practice Exercise **test S\suits** for most practice exercises are similarly [auto-generated][auto-generated-files] from data in [problem specifications][problem-specifications].
 
   - Any changes to them need to be proposed/discussed in the `problem-specifications` repository and approved by **3 track maintainers**, since changes could potentially affect many (_or all_) exercism language tracks.
   - If Python-specific test changes become necessary, they can be appended to the exercise `tests.toml` file.
-  - 📛&nbsp;[ **Please file an issue**][open-an-issue]&nbsp;📛 &nbsp;and check with maintainers before adding any Python-specific tests.
+  - [ **Please file an issue**][open-an-issue] and check with maintainers before adding any Python-specific tests.
 
   <br>
   <br>
   <details>
     <summary>
-     ✅&nbsp;&nbsp;&nbsp;Concept Exercise Checklist
+     ✅&nbsp;&nbsp;&nbsp;New Concept Exercise Checklist
    </summary>
    <br>
 
@@ -266,7 +263,7 @@ Although the majority of test cases are written using `unittest.TestCase`,
 
   <details>
    <summary>
-    ✅&nbsp;&nbsp;&nbsp;Practice Exercise Checklist
+    ✅&nbsp;&nbsp;&nbsp;New Practice Exercise Checklist
    </summary>
    <br>
 
@@ -291,9 +288,12 @@ Although the majority of test cases are written using `unittest.TestCase`,
 
 <br>
 
-Our tooling (_runners, analyzers and representers_) runs in isolated containers within the exercism website. Because of this, **exercises cannot rely on third-party or external libraries.** Any library needed for an exercise or exercise tests must be incorporated as part of the tooling build, and noted for students who are using the CLI to solve problems locally.
+Our tooling (_runners, analyzers, and representers_) runs in isolated docker containers. 
+Because of this, **exercises cannot rely on third-party or external libraries.** 
+Any library needed for an exercise or exercise tests must be incorporated as part of the tooling build, and noted for students who are using the CLI to solve problems locally.
 
-If your exercise depends on a third-party library (_aka not part of standard Python_), please consult with maintainers about it. We may or may not be able to accommodate the package.
+If your exercise depends on a third-party library (_i.e. not included in standard CPython_), please consult with maintainers about it. 
+We may or may not be able to accommodate the package.
 
 <br>
 <img id="auto-generated-files" align="left" width="95" height="90" src="https://github.com/exercism/website-icons/blob/main/exercises/forth.svg">
@@ -301,11 +301,16 @@ If your exercise depends on a third-party library (_aka not part of standard Pyt
 
 <br>
 
-[**Practice exercises**][practice-exercise-files] inherit their definitions from the [problem-specifications][problem-specifications] repository in the form of _description files_. Exercise introductions, instructions and (_in the case of **many**, but not **all**_) test files are then machine-generated for each language track.
+[**Practice exercises**][practice-exercise-files] inherit their definitions from the [problem-specifications][problem-specifications] repository in the form of _description files_. 
+Exercise introductions, instructions and (_in the case of **many**, but not **all**_) test files are then machine-generated for each language track.
 
-Changes to practice exercise _specifications_ should be raised/PR'd in [problem-specifications][problem-specifications] and approved by **3 track maintainers**. After an exercise change has gone through that process, related documents and tests for the Python track will need to be [re-generated](#generating-practice-exercise-documents) via [configlet][configlet]. Configlet is also used as part of the track CI, essential track and exercise linting, and other verification tasks.
+Changes to practice exercise _specifications_ should be raised/PR'd in [problem-specifications][problem-specifications] and approved by **3 track maintainers**.
+After an exercise change has gone through that process, related documents and tests for the Python track will need to be [re-generated](#generating-practice-exercise-documents) via [configlet][configlet]. 
+Configlet is also used as part of the track CI, essential track and exercise linting, and other verification tasks.
 
-If a practice exercise has an auto-generated `<exercise_slug>_test.py` file, there will be a `.meta/template.j2` and a `.meta/tests.toml` file in the exercise directory. If an exercise implements Python track-specific tests, there may be a `.meta/additional_tests.json` to define them. These `additional_tests.json` files will automatically be included in test generation.
+If a practice exercise has an auto-generated `<exercise_slug>_test.py` file, there will be a `.meta/template.j2` and a `.meta/tests.toml` file in the exercise directory. 
+If an exercise implements Python track-specific tests, there may be a `.meta/additional_tests.json` to define them. 
+These `additional_tests.json` files will automatically be included in test generation.
 
 _Exercise Structure with Auto-Generated Test Files_
 
@@ -346,15 +351,18 @@ If an unimplemented exercise does not have a `canonical-data.json` file, the tes
 1. Verification of the tests
 2. Example implementation for mentor/student reference
 
-Unlike `concept` exercise, practice exercise `example.py` files are **NOT** intended as as a "best practice" or "standard".  
+Practice exercise `example.py` files (_unlike concept exercise `exemplar.py` files_) are **NOT** intended as as a "best practice" or "standard".  
 They are provided as proof that there is an acceptable and testable answer to the practice exercise.
+Please resist the urge to "optimize" or "update" them unless they are egregiously out-of-date or misleading.
 
 <br>
 <img id="implementing-track-specific-practice-exercises" align="left" width="75" height="75" src="https://github.com/exercism/website-icons/blob/main/exercises/darts.svg">
 <p vertical-align="middle"><h2>Implementing Track-specific Practice Exercises</h2></p>
 <br>
 
-Implementing Track-specific Practice Exercises is similar to implementing a `canonical` exercise that has no `canonical-data.json`. But in addition to the tests, the exercise documents (_instructions, etc._) will also need to be written manually. Carefully follow the structure of generated exercise documents and the [exercism practice exercise specification][practice-exercises].
+Implementing Track-specific Practice Exercises is similar to implementing a `canonical` exercise that has no `canonical-data.json`. 
+But in addition to the tests, the exercise documents (_instructions, etc._) will also need to be written manually. 
+Carefully follow the structure of generated exercise documents and the [exercism practice exercise specification][practice-exercises].
 
 <br>
 
@@ -362,8 +370,8 @@ Implementing Track-specific Practice Exercises is similar to implementing a `can
 <br>
 <b>You will need</b>
 
-1.&nbsp;&nbsp;A local clone of the [problem-specifications] repository.  
-2.&nbsp;&nbsp;[configlet]
+1. A local clone of the [problem-specifications] repository.  
+2. [configlet]
 
 <p><b>For Individual Exercises</b><p><img id="regenerating-individual-exercise-documents" align="left" width="45" height="45" src="https://github.com/exercism/website-icons/blob/main/exercises/doubly-linked-list.svg"></p>
 
@@ -385,10 +393,11 @@ configlet generate <path/to/track> --spec-path path/to/problem/specifications
 [.flake8]: https://github.com/exercism/python/blob/main/.flake8
 [.style.yapf]: https://github.com/exercism/python/blob/main/.style.yapf
 [american-english]: https://github.com/exercism/docs/blob/main/building/markdown/style-guide.md
+[auto-generated-files]: #auto-generated-files
 [card-games-testfile]: https://github.com/exercism/python/blob/main/exercises/concept/card-games/lists_test.py
 [cater-waiter]: https://github.com/exercism/python/tree/main/exercises/concept/cater-waiter
-[concept-exercise-anatomy]: https://github.com/exercism/docs/blob/main/building/tracks/concept-exercises.md
-[config-json]: https://github.com/exercism/javascript/blob/main/config.json
+[concept-exercises]: https://github.com/exercism/docs/blob/main/building/tracks/concept-exercises.md
+[config-json]: https://github.com/exercism/python/blob/main/config.json
 [configlet-lint]: https://github.com/exercism/configlet#configlet-lint
 [configlet]: https://github.com/exercism/docs/blob/main/building/configlet/generating-documents.md
 [distinguishing-test-iterations]: https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests
@@ -399,27 +408,29 @@ configlet generate <path/to/track> --spec-path path/to/problem/specifications
 [exercism-markdown-specification]: https://github.com/exercism/docs/blob/main/building/markdown/markdown.md
 [exercism-markdown-widgets]: https://github.com/exercism/docs/blob/main/building/markdown/widgets.md
 [exercism-website]: https://exercism.org/
-[flake8-noqa]: https://flake8.pycqa.org/en/3.1.1/user/ignoring-errors.html#in-line-ignoring-errors
+[flake8-noqa]: https://flake8.pycqa.org/en/stable/user/violations.html#ignoring-violations-with-flake8)
 [flake8]: http://flake8.pycqa.org/
+[forum]: https://forum.exercism.org/
+[freeing-maintainers]: https://exercism.org/blog/freeing-our-maintainers
 [google-coding-style]: https://google.github.io/styleguide/pyguide.html
 [guidos-gorgeous-lasagna-testfile]: https://github.com/exercism/python/blob/main/exercises/concept/guidos-gorgeous-lasagna/lasagna_test.py
 [implicit-line-joining]: https://google.github.io/styleguide/pyguide.html#32-line-length
-[markdown-language]: https://guides.github.com/pdfs/markdown-cheatsheet-online.pdf
+[markdown-language]: https://enterprise.github.com/downloads/en/markdown-cheatsheet.pdf
 [open-an-issue]: https://github.com/exercism/python/issues/new/choose
 [pep8-for-humans]: https://pep8.org/
-[pep8]: https://www.python.org/dev/peps/pep-0008/
-[practice-exercise-anatomy]: https://github.com/exercism/docs/blob/main/building/tracks/practice-exercises.md
-[practice-exercise-files]: https://github.com/exercism/docs/blob/main/building/tracks/practice-exercises.md#exercise-files
-[practice-exercises]: https://github.com/exercism/docs/blob/main/building/tracks/practice-exercises.md
+[pep8]: https://peps.python.org/pep-0008/
+[practice-exercises]: https://github.com/exercism/docs/tree/main/building/tracks/practice-exercises#practice-exercises
+[practice-exercise-files]: https://github.com/exercism/docs/tree/main/building/tracks/practice-exercises#exercise-files
 [prettier]: https://prettier.io/
 [problem-specifications]: https://github.com/exercism/problem-specifications
-[pylint-disable-check]: https://pylint.pycqa.org/en/latest/user_guide/message-control.html#block-disables
-[pylint]: https://pylint.pycqa.org/en/v2.11.1/user_guide/index.html
+[pylint-disable-check]: https://pylint.readthedocs.io/en/stable/user_guide/messages/message_control.html#block-disables
+[pylint]: https://pylint.readthedocs.io/en/stable/user_guide/installation/index.html
 [pylintrc]: https://github.com/exercism/python/blob/main/pylintrc
-[pytest]: https://docs.pytest.org/en/6.2.x/contents.html
-[pytestmark]: https://docs.pytest.org/en/6.2.x/example/markers.html
+[pytest]: https://docs.pytest.org/en/stable/contents.html
+[pytestmark]: https://docs.pytest.org/en/stable/example/markers.html
 [python-syllabus]: https://exercism.org/tracks/python/concepts
 [python-track-test-generator]: https://github.com/exercism/python/blob/main/docs/GENERATOR.md
+[regenerate]: #generating-practice-exercise-documents
 [subtest]: https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest
 [the-words-that-we-use]: https://github.com/exercism/docs/blob/main/community/good-member/words.md
 [unittest]: https://docs.python.org/3/library/unittest.html#unittest.TestCase
