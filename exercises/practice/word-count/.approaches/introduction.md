@@ -291,7 +291,7 @@ The most performant of these approaches is __ for longer text, and __ for smalle
 
 Overall, using `str.replace()` with a `collections.Counter()` or `dict` might be the most readable to those unfamiliar with regex, and iterating through the string might be more readable to those not familiar with Python.
 
-To compare the performance and other tradeoffs of the approaches, take a look at the [Performance article][article-performance].
+To compare the performance and other tradeoffs of the approaches, take a look at the [performance article][article-performance].
 
 
 [approach-filter-with-counter]: https://exercism.org/tracks/python/exercises/word-count/approaches/filter-with-counter
