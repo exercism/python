@@ -20,7 +20,7 @@
 >    We love our community. 
  We're grateful you are interested in improving the Python track. 
  But our maintainers are **not accepting community contributions at this time.**  
->    If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum][forum].</b></mark>
+>    If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum](https://forum.exercsim.org).</b></mark>
 >
 >    _We're going to change this policy in the New Year - so make sure to check back!_
 >    </tr>
@@ -32,7 +32,7 @@
 
 _Our track is always a work in progress!_
 
-While contributions are paused, we ask that you <mark>[**open a thread in our community forum**][forum]</mark> to let us know what you have found/suggest.
+While contributions are paused, we ask that you <mark>[**open a thread in our community forum**](https://forum.exercsim.org)</mark> to let us know what you have found/suggest.
 
 - Try to ensure the bug was not already reported by searching for it first.
 - Be sure to include <mark> a **title** and a **clear description**</mark>, as much additional information as possible, and **code samples** (where relevant).
@@ -44,7 +44,7 @@ While contributions are paused, we ask that you <mark>[**open a thread in our co
 <mark><b>Our maintainers are not accepting community contributions at this time.</b></mark>  
 <br>
 Until the pause on contributions ends, all PRs from the larger community will be **automatically closed** with a note.  
-We ask that you <mark>[**open a thread in our community forum**][forum]</mark> to discuss any potential changes. Changes may or may not be approved, depending on the forum discussion.
+We ask that you <mark>[**open a thread in our community forum**](https://forum.exercsim.org)</mark> to discuss any potential changes. Changes may or may not be approved, depending on the forum discussion.
 
 Please read this [community blog post][freeing-maintainers] for additional details.
 <br>
@@ -408,7 +408,7 @@ configlet generate <path/to/track> --spec-path path/to/problem/specifications
 [exercism-markdown-specification]: https://github.com/exercism/docs/blob/main/building/markdown/markdown.md
 [exercism-markdown-widgets]: https://github.com/exercism/docs/blob/main/building/markdown/widgets.md
 [exercism-website]: https://exercism.org/
-[flake8-noqa]: https://flake8.pycqa.org/en/stable/user/violations.html#ignoring-violations-with-flake8)
+[flake8-noqa]: https://flake8.pycqa.org/en/stable/user/violations.html#ignoring-violations-with-flake8
 [flake8]: http://flake8.pycqa.org/
 [forum]: https://forum.exercism.org/
 [freeing-maintainers]: https://exercism.org/blog/freeing-our-maintainers
