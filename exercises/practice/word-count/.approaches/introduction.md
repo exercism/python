@@ -55,7 +55,7 @@ A complex regular expression that involves backtracking can also be much slower 
 
 ```python
 def count_words(sentence):
-    sentence = sentence.lower() + '\n' # Lowercase the sentence and add a carriage return to it.
+    sentence = sentence.lower() + '\n' # Lowercase the sentence and add a line feed to it.
     word_list = {}
     new_word = ''
 
