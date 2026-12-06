@@ -6,7 +6,7 @@ Python is (_as [Wikipedia says][wikipython]_), a *general-purpose and high-level
  It is especially good at 'gluing' different systems and programs together.
 
 
-And we think the best way to learn is to _play_ and to _practice_ with coding projects big and small - or with small problems like the ones here on exercism!
+And we think the best way to learn is to _play_ and to _practice_ with coding projects big and small - or with small problems like the ones here on Exercism!
 
 
 Below you will find some additional jumping-off places to start your learning journey, recommended by our community.
@@ -26,28 +26,28 @@ Below you will find some additional jumping-off places to start your learning jo
 - [Python at Free Code Camp][python at free code camp]
 - [Python at Khan Academy][python at kahn academy]
 - [Intro to Python (_python-course.eu_)][python-course.eu]
-- [Googles Python Class][googles python class]
+- [Google's Python Class][googles python class]
 - [Microsoft's Python Learning Path][MS Python]
 - [Introduction to Computer Science and Programming in Python (MIT)][mitocw600]
 - [Harvard CS50P][CS50P]
 
 
 [CS50P]: https://pll.harvard.edu/course/cs50s-introduction-programming-python?delta=0
-[Learn X in Y minutes]: https://learnxinyminutes.com/docs/python3/
-[MS Python]: https://docs.microsoft.com/en-us/learn/paths/python-language/
+[Learn X in Y minutes]: https://learnxinyminutes.com/python/
+[MS Python]: https://learn.microsoft.com/en-us/training/paths/get-started-with-python-fundamentals/
 [PPEG]: https://inventwithpython.com/pythongently/
 [Python Documentation Tutorial]: https://docs.python.org/3/tutorial/index.html
 [Python at Free Code Camp]: https://www.freecodecamp.org/learn/python-v9/
 [Think Python]: https://allendowney.github.io/ThinkPython/
-[automate the boring stuff workbook]: https://automatetheboringstuff.com/#toc
+[automate the boring stuff workbook]: https://inventwithpython.com/automate3workbook/
 [automate the boring stuff]: https://automatetheboringstuff.com/#toc
 [beyond the basics video]: https://www.youtube.com/watch?v=kSrnLbioN6w
 [beyond the basics]: https://inventwithpython.com/beyond/
 [cip self guided]: https://codeinplace.stanford.edu/public/studenthome
 [code in place]: https://codeinplace.stanford.edu/
 [googles python class]: https://developers.google.com/edu/python
-[mitocw600]: https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/
+[mitocw600]: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/
 [python at kahn academy]: https://www.khanacademy.org/computing/intro-to-python-fundamentals
 [python-course.eu]: https://python-course.eu/python-tutorial/
-[python-for-non-programmers]: https://store.lerner.co.il/python-for-non-programmers-live
+[python-for-non-programmers]: https://lernerpython.com/courses/python-for-non-programmers/
 [wikipython]: https://en.wikipedia.org/wiki/Python_(programming_language)
