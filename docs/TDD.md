@@ -132,18 +132,17 @@ def reactor_efficiency(voltage, current, theoretical_max_power):
     generated_power = voltage * current
     percentage_range = (generated_power / theoretical_max_power) * 100
 
-    match percentage_range:
-        case percentage_range if 80 <= percentage_range <= 90: # <-- this is 90, but should be 100
-            return 'green'
-        case percentage_range if 60 <= percentage_range < 80:
-            return 'orange'
-        case percentage_range if 30 <= percentage_range < 60:
-            return 'red'
-        case _:
-            return 'black'
+    if 80 <= percentage_range <= 90: # <-- this is 90, but should be 100
+        return 'green'
+    if 60 <= percentage_range < 80:
+        return 'orange'
+    if 30 <= percentage_range < 60:
+        return 'red'
+
+    return 'black'
 ```
 
-Changing the line `case percentage_range if 80 <= percentage_range <= 90:` to `case percentage_range if 80 <= percentage_range <= 100:`, and rerunning the tests will pass the tests and solve `Task 2`.
+Changing the line `if 80 <= percentage_range <= 90:` to `if 80 <= percentage_range <= 100:`, and rerunning the tests will pass the tests and solve `Task 2`.
 
 
 ## After All the Tests Pass
