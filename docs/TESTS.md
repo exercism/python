@@ -6,7 +6,8 @@ You should also install the following `pytest` plugins:
 
 - [pytest-cache][pytest-cache]
 
-We also recommend using a code linting program ([pylint][pylint] or [ruff][ruff]), which can be a very useful static code analysis tool (_You may or may not also want a type checker like [`mypy`][mypy] or [`ty`][ty], although we recommend **not** using either if you are new to Python and not familiar with typehints._)
+We also recommend using a code linting program ([pylint][pylint] or [ruff][ruff]), which can be a very useful static code analysis tool.
+You may or may not also want a type checker like [`mypy`][mypy] or [`ty`][ty], although we recommend **not** using either if you are new to Python and not familiar with typehints.
 For ease-of-use, the [pytest-pylint][pytest-pylint] plugin for `pytest` will allow you to run `pylint` via `pytest` on the command line, and [pytest-ruff][pytest-ruff] will do the same for `ruff`.
 
 Linter configurations can be a bit much, so this [tutorial from pylint.readthedocs.io][tutorial from pylint.readthedocs.io] can be helpful for getting started, as can this overview of [Code Quality: Tools and Best Practices][Code Quality: Tools and Best Practices] from Real Python.
@@ -186,7 +187,7 @@ We recommend using the following commands to make your debugging easier and (pos
 First change your working directory to the directory of the exercise you want to test:
 
 ```bash
-$(my_venv) cd path/to/exercise
+$(my_venv) cd <path_to_exercise>
 ```
 
 Then, run the tests together with the previously explained arguments `-x` and`--ff`:
@@ -268,7 +269,7 @@ export PATH="$PATH:<python_directory>"
 [psf-installer]: https://www.python.org/downloads/
 [pylint]: https://pylint.pycqa.org/en/stable/user_guide/
 [pytest-cache]: https://pythonhosted.org/pytest-cache/
-[pytest-pdb]: https://docs.pytest.org/en/stable/usage.html#dropping-to-pdb-python-debugger-on-failures
+[pytest-pdb]: https://docs.pytest.org/en/stable/how-to/failures.html#using-python-library-pdb-with-pytest
 [pytest-pylint]: https://github.com/carsongee/pytest-pylint
 [pytest.ini]: https://github.com/exercism/python/blob/main/pytest.ini
 [python command line]: https://docs.python.org/3/using/cmdline.html
