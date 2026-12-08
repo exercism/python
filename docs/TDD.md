@@ -55,7 +55,7 @@ Exercism's Python track utilizes TDD methodology in its exercises.
 Unlike 'classic' TDD, the tests are already written.
 For practice exercises, the tests may be viewed by the student in the UI to gather a more detailed understanding of what is required for a solution to pass:
 
-![exercise_header_with_tests](img/exercise_header_with_tests.png)
+![Exercise header with the 'tests' tab selected](img/exercise_header_with_tests.png)
 
 A solution stub may also be provided to the student.
 
@@ -85,7 +85,7 @@ If we look at the solution code for `is_paired`, we notice that the "[" bracket 
 
 ```python
 def is_paired(input_string):
-    bracket_map = {"]" : "", "}": "{", ")":"("}  #<-- "[" is missing here
+    bracket_map = {"]" : "", "}": "{", ")":"("} # <-- "[" is missing here
     tracking = []
 
     for element in input_string:
@@ -109,7 +109,7 @@ Test failures look something like this:
 ![concept_exercise_test_failure](img/concept_exercise_test_failure.png)
 
 
-Note that the _Task_ the failed test is associated with is highlighted and open.
+Note that the _task_ the failed test is associated with is highlighted and open.
 Underneath, passed and failed tests for the task are listed, with the first failed test opened.
 
 `Task 2 Determine the Power output range` is the task, `MeltdownMitigation` is the exercise, and `reactor efficiency [variation #1]` is the test.
@@ -133,7 +133,7 @@ def reactor_efficiency(voltage, current, theoretical_max_power):
     percentage_range = (generated_power / theoretical_max_power) * 100
 
     match percentage_range:
-        case percentage_range if 80 <= percentage_range <= 90: #<-- this is 90, but should be 100
+        case percentage_range if 80 <= percentage_range <= 90: # <-- this is 90, but should be 100
             return 'green'
         case percentage_range if 60 <= percentage_range < 80:
             return 'orange'
