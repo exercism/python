@@ -270,7 +270,8 @@ _Extension-id: ms-python.python_
 
 The Python extension from Microsoft is the official Microsoft Python extension to VS Code, and a highly recommended installation.
 It has a wide range of features, including environment management, test management, linting, and debugging.
-As of [the latest release][vs code python latest release], installing the MS Python extension will also download [pylance][vs code pylance] (_a popular package for linting and validating Python code_), [Python Debugger][python-debugger], [Python Environments][python-environments] and [jupyter][vs code jupyter] (_for working with Jupyter Notebooks_).
+As of [the latest release][vs code python latest release], installing the MS Python extension will also download [pylance][vs code pylance] (_a popular package for linting and validating Python code_), [Python Debugger][python-debugger], and [Python Environments][python-environments].
+(For working with Jupyter Notebooks, the [Jupyter][vs code jupyter] extension needs to be installed as well.)
 
 - A setup tutorial is available [here][python extension setup tutorial] and the [settings reference][vs code python settings reference] is very helpful.
 - Information on setting up Python versions/working with virtual environments can be found [here][virtual environments in vscode].
@@ -288,6 +289,7 @@ As of [the latest release][vs code python latest release], installing the MS Pyt
 - Information on setting up Python versions can be found in [configuring a Python Interpreter][pycharm interpreter config] and [configuring a virtual environment][pycharm config venv].
 
 #### Pycharm and Pytest
+
   - Steps for setting up pytest with pycharm can be found [here][pycharm pytest docs].
   - Pycharm defaults to using `unittest`, so you must have `pytest` installed into the environment you are using with pycharm (_see the interpreter and environment documents above_), and then point pycharm to it.
   - [Running Tests][pycharm gui running tests] directly from the GUI is really easy, but don't forget to take a good look at the underlying [pytest parameters][extra-arguments-pytest], so that it is set up to your liking.
@@ -387,7 +389,7 @@ You can also [develop plugins][sublime plugin development] of your own for the e
 [anaconda]: https://www.anaconda.com/products/individual
 [astral]: https://astral.sh/about
 [bas nihholt]: https://www.nijho.lt/post/python-environments/
-[conda command ref]: https://docs.conda.io/projects/conda/en/stable/commands.html#conda-vs-pip-vs-virtualenv-commands
+[conda command ref]: https://docs.conda.io/projects/conda/en/stable/commands/index.html#conda-vs-pip-vs-virtualenv-commands
 [conda-cheatsheet]:  https://docs.conda.io/projects/conda/en/stable/user-guide/cheatsheet.html
 [conda-docs]: https://docs.conda.io/projects/conda/en/stable/user-guide/
 [conda]: https://docs.conda.io/projects/conda/en/stable/index.html
@@ -461,7 +463,7 @@ You can also [develop plugins][sublime plugin development] of your own for the e
 [uv documentation]: https://docs.astral.sh/uv/getting-started/
 [uv-working-on-projects]: https://docs.astral.sh/uv/guides/projects/#working-on-projects
 [uv]: https://github.com/astral-sh/uv
-[venv wrapper tutorial]: https://virtualenvwrapper.readthedocs.io/en/stable/plugins.html#plugins
+[venv wrapper tutorial]: https://virtualenvwrapper.readthedocs.io/en/stable/plugins.html#extending-virtualenvwrapper
 [venv]: https://docs.python.org/3/tutorial/venv.html
 [vim cheat sheet]: https://vimsheet.com/
 [vim setup at real python]: https://realpython.com/vim-and-python-a-match-made-in-heaven/
