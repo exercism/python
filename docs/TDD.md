@@ -65,7 +65,7 @@ A solution stub may also be provided to the student.
 When one or more tests fail for a Python solution, the corresponding task(s) or tests will be listed.
 The first failing test area will be expanded and its header will look something like:
 
-![ui_test_failures](img/ui_test_failures.png)
+![The 'results' tab in the online editor, with a '14 tests passed' section collapsed and a '6 tests failed' section expanded. The first failing test's details are expanded.](img/ui_test_failures.png)
 
 `MatchingBrackets` indicates the exercise and `paired square brackets` indicates the failing test.
 Clicking the `⌄` will collapse the test, so we can look at others, but for now we will stick with this test.
@@ -85,7 +85,7 @@ If we look at the solution code for `is_paired`, we notice that the "[" bracket 
 
 ```python
 def is_paired(input_string):
-    bracket_map = {"]" : "", "}": "{", ")":"("} # <-- "[" is missing here
+    bracket_map = {"]": "", "}": "{", ")": "("} # <-- "[" is missing here
     tracking = []
 
     for element in input_string:
@@ -106,7 +106,7 @@ Learning exercises (_also known as concept exercises, or syllabus tree exercises
 Test failures look something like this:
 
 
-![concept_exercise_test_failure](img/concept_exercise_test_failure.png)
+![The 'results' tab in the online editor, with the passed first task collapsed and the failed second task expanded. The details of the first failed test within the second task is expanded.](img/concept_exercise_test_failure.png)
 
 
 Note that the _task_ the failed test is associated with is highlighted and open.
@@ -120,7 +120,7 @@ The `Test Failure` section notes the specific reason why this test failed.
 Note that it is more verbose than the failures in the practice exercises:
 
 
-![concept_test_failure_message](img/concept_test_failure_message.png)
+![AssertionError: 'black' != 'green': Called reactor_efficiency(10, 1000, 10000). The function returned black, but the test expected green as the return value.](img/concept_test_failure_message.png)
 
 Debugging proceeds as it does for practice exercises.
 Here, there is an incorrect value in the `reactor_efficiency` function:
@@ -217,7 +217,7 @@ Neither is recommended for code snippets or functions the way `timeit` is.
 
 [Hoare]: https://en.wikipedia.org/wiki/Tony_Hoare
 [Knuth]: https://en.wikipedia.org/wiki/Donald_Knuth
-[TDD]: https://www.agilealliance.org/glossary/tdd
+[TDD]: https://agilealliance.org/glossary/tdd
 [cprofile]: https://machinelearningplus.com/python/cprofile-how-to-profile-your-python-code/
 [premature]: https://softwareengineering.stackexchange.com/questions/80084/is-premature-optimization-really-the-root-of-all-evil/80092#80092
 [python-library-timeit]: https://blog.pythonlibrary.org/2014/01/30/how-to-time-small-pieces-of-python-code-with-timeit/
@@ -225,4 +225,4 @@ Neither is recommended for code snippets or functions the way `timeit` is.
 [tachyon]: https://docs.python.org/3/library/profiling.sampling.html
 [timeit-python-interface]: https://docs.python.org/3/library/timeit.html#python-interface
 [timeit]: https://docs.python.org/3/library/timeit.html
-[unit tests]: https://www.agilealliance.org/glossary/unit-test
+[unit tests]: https://agilealliance.org/glossary/unit-test
