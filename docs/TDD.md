@@ -1,22 +1,23 @@
 # Test-Driven Development
 
-Test-driven development ([TDD][TDD]) refers to a style of programming where tests are written to guide the implementation of the program design in code.
+Test-driven development ([TDD][TDD]) refers to a style of programming where tests are written to guide the implementation (_coding_) of the program.
 
-One or more tests (particularly [unit tests][unit tests]) are written before coding.
-The tests are intended to cover one aspect of the program's behavior, which may be focused on a single function or method.
-The writing of the tests is a way to transform the program requirements and general architecture into an implementation-specific design.
-The tests are run, and they should fail, because the code hasn't been implemented.
-The code is implemented and the tests are run again.
-If the tests pass, then either implementing the behavior is done or perhaps more necessary tests remain to be created.
-If the tests don't pass, then the code is debugged and the tests are run again.
-The cycle of testing and coding is repeated until all of the necessary tests pass, at which point the implementation for that aspect of the program's behavior is done... for now.
+One or more tests (_particularly [unit tests][unit tests]_) are written first.
+These tests are intended to cover one aspect of the program's behavior, which may be as small as a single function or method.
+Writing the tests is a way to transform program requirements and general architecture into specific code (_an implementation_):
+
+1.  The tests are run, and they should fail - because the code hasn't been implemented.
+2.  Code is written, and the tests are run again.
+3.  If the tests pass, then implementing the behavior is done...for now.
+4.  If the tests _don't_ pass, the code is debugged and the tests are run again.
+5.  More tests are (potentially) written to cover cases not originally thought of.
+6.  The cycle of testing and coding is repeated until all necessary tests are added and pass, at which point the implementation for that aspect of the program's behavior is done...for now.
+
 
 ## Refactoring
 
-[Refactoring][refactoring] is the rewriting of code to improve its design.
-It is not simply rewriting code to fix bugs.
-It is sometimes called "refactoring" to modify code to get it to pass the tests.
-Although modifying the code _may_ include improving the design as a way to pass the tests, simply debugging is not necessarily improving the _design_ of the code, and so is not necessarily _refactoring_.
+Although it is sometimes called ['refactoring'][refactoring] to modify code to get it to pass the tests, this process is only considered 'refactoring' if it _improves the design of the code_.
+Simple debugging without improving the program design is not refactoring.
 
 The following is an example of debugging without refactoring:
 
@@ -51,117 +52,124 @@ def lot_inventory(old_cars, new_cars):
 ## TDD and Python on Exercism
 
 Exercism's Python track utilizes TDD methodology in its exercises.
-Unit tests are already written.
-The tests may be viewed by the student to gather a more detailed understanding of what is required for a solution to pass.
-A solution stub may be provided to the student.
+Unlike 'classic' TDD, the tests are already written.
+For practice exercises, the tests may be viewed by the student in the UI to gather a more detailed understanding of what is required for a solution to pass:
+
+![Exercise header with the 'tests' tab selected](img/exercise_header_with_tests.png)
+
+A solution stub may also be provided to the student.
+
 
 ## Troubleshooting a Failed Test on Exercism in the Web Editor
 
-When one or more tests fail for a Python solution, the corresponding task(s) will not have a green background.
-The first failing task area will be expanded and its header will look something like
+When one or more tests fail for a Python solution, the corresponding task(s) or tests will be listed.
+The first failing test area will be expanded and its header will look something like:
+
+![The 'results' tab in the online editor, with a '14 tests passed' section collapsed and a '6 tests failed' section expanded. The first failing test's details are expanded.](img/ui_test_failures.png)
+
+`MatchingBrackets` indicates the exercise and `paired square brackets` indicates the failing test.
+Clicking the `⌄` will collapse the test, so we can look at others, but for now we will stick with this test.
+
+Input data and expected result data may be shown in the code section (_this is more common with learning exercises_).
+At the bottom, in the `Test Failure` section, the specific reason why this test failed is shown.
+For a practice exercise, it looks something like this:
 
 ```
-Task 1 Extract coordinates -
+AssertionError: False != True
 ```
 
-Clicking on the minus sign will collapse the task, so we can look at other tasks, but for now we will stick with this task.
+In this particular case, it indicates that the returned value of `False` did not equal the expected value of `True`.
+The solution failed to detect that "[]" was a matched pair.
 
-Underneath will be an expanded Test area that will look something like
-
-```
-       Test 1                               ⌄
-FAILED TisburyTreasure > get coordinate
-```
-
-where `Tisbury Treasure` indicates the exercise, and `get_coordinate` indicates the failing function or method.
-
-`Test 1` is usually going to be a kind of template with a code section for setting up the tests.
-It does not have information on the specific test(s) that failed.
-It will say toward the bottom that
-
-```
-One or more variations of this test failed. Details can be found under each [variant#].
-```
-
-Clicking the `⌄` will collapse the test.
-
-Beneath will be a collapsed test that looks something like:
-
-```
-       Test 2                                                    >
-FAILED TisburyTreasure > get coordinate [variation #1] (item=
-       ("Scrimshaw Whale's Tooth", '2A'), result='2A')
-
-```
-
-How it looks will vary depending on the width set for the right-hand pane.
-Clicking the `>` will expand the test.
-Input data and expected result data will likely be shown in a code section.
-The data may be for all of the tests for this task.
-At the bottom, in the `Test Failure` section, is the specific reason why this test failed.
-It may look something like this:
-
-```
-AssertionError: ['2A'] != '2A'
-```
-
-In this particular case, it indicates that the returned value of `['2A']` did not equal the expected value of `'2A'`.
-
-If we look at the code for `get_coordinate` we see it is implemented like so
+If we look at the solution code for `is_paired`, we notice that the "[" bracket is missing from bracket_map:
 
 ```python
-def get_coordinate(record):
-    return [record[1]]
+def is_paired(input_string):
+    bracket_map = {"]": "", "}": "{", ")": "("} # <-- "[" is missing here
+    tracking = []
+
+    for element in input_string:
+        if element in bracket_map.values():
+            tracking.append(element)
+        if element in bracket_map:
+            if not tracking or (tracking.pop() != bracket_map[element]):
+                return False
+    return True if not tracking else False
 ```
 
-If we remove the list brackets (e.g. `return record[1]`) and run the tests again, the tests for Task 1 will pass.
+If we replace the empty string in `bracket_map` with "[" and run the tests again, the tests for `Test 1` will pass.
+If one or more tests remain failing, the above process is repeated with each failed test until all the tests pass.
 
-If one or more tasks remain failing, then the above process is repeated with each one until all tests pass.
+### Learning Exercise Differences
 
-Sometimes, the expected data and returned data are too large to all be placed in the `Test Failure` section.
-It may look something like this:
+Learning exercises (_also known as concept exercises, or syllabus tree exercises_) do not have tests visible in the editor and they group tests by _tasks_.
+Test failures look something like this:
 
+
+![The 'results' tab in the online editor, with the passed first task collapsed and the failed second task expanded. The details of the first failed test within the second task is expanded.](img/concept_exercise_test_failure.png)
+
+
+Note that the _task_ the failed test is associated with is highlighted and open.
+Underneath, passed and failed tests for the task are listed, with the first failed test opened.
+
+`Task 2 Determine the Power output range` is the task, `MeltdownMitigation` is the exercise, and `reactor efficiency [variation #1]` is the test.
+Clicking the `-` will collapse the task, and clicking `⌄` will collapse the test.
+
+Here, the `code run` section lists all the test data for all the test variations, as well as the test code run against the solution.
+The `Test Failure` section notes the specific reason why this test failed.
+Note that it is more verbose than the failures in the practice exercises:
+
+
+![AssertionError: 'black' != 'green': Called reactor_efficiency(10, 1000, 10000). The function returned black, but the test expected green as the return value.](img/concept_test_failure_message.png)
+
+Debugging proceeds as it does for practice exercises.
+Here, there is an incorrect value in the `reactor_efficiency` function:
+
+```python
+def reactor_efficiency(voltage, current, theoretical_max_power):
+    """Assess reactor efficiency zone."""
+    
+    generated_power = voltage * current
+    percentage_range = (generated_power / theoretical_max_power) * 100
+
+    if 80 <= percentage_range <= 90: # <-- this is 90, but should be 100
+        return 'green'
+    if 60 <= percentage_range < 80:
+        return 'orange'
+    if 30 <= percentage_range < 60:
+        return 'red'
+
+    return 'black'
 ```
-AssertionError: '("Sc[67 chars]\')\n\n(\'Brass Spyglass\', \'Abandoned Lighth[952 chars]')\n' != '("Sc[67 chars]\')\n(\'Brass Spyglass\', \'Abandoned Lighthou[928 chars]')\n'
-Diff is 970 characters long. Set self.maxDiff to None to see it.
-```
 
-There may still be enough data to see what the problem is.
-In the case above, there are two line feeds returned (e.g. `\n\n(\'Brass Spyglass`) when only one is expected (e.g. `\n(\'Brass Spyglass`).
+Changing the line `if 80 <= percentage_range <= 90:` to `if 80 <= percentage_range <= 100:`, and rerunning the tests will pass the tests and solve `Task 2`.
+
 
 ## After All the Tests Pass
 
 Congratulations!
 All the tests have passed.
-What next?
+_What next?_
 The solution could be published right away.
 Or, now that the code works, if you would like to refactor it for any reason, you can modify the code and submit another iteration.
-If you think the code could be better, but you don't know how, you can request mentoring for the solution.
-If a mentor is available, they may contact you with ideas for other approaches to a solution.
-When publishing your solution, you can allow comments and other students may take the opportunity to post comments or ask questions.
+If you think the code could be better, but you don't know _how it could be better_, you can request mentoring for your solution.
+If a mentor is available, they may contact you with ideas for other approaches or techniques to use in your solution.
+When publishing your solution, you can allow comments and other students may take the opportunity to post reviews or ask questions.
+
 
 ## Optimizing for Performance
 
-Although "Premature optimization is the root of all evil" (a saying attributed to both Tony Hoare and Donald Knuth), there does come a time when, even though the solution works, it is desired to improve the solution's performance.
+Although ["Premature optimization is the root of all evil"][premature] (_attributed to both [Tony Hoare][Hoare] and [Donald Knuth][knuth]_), there does come a time when, even though the solution _works_, it needs to be more performant.
 One of those times may be when the solution passes some tests but times out for others.
+
 It can be helpful to know exactly how much time a piece of code is taking.
-The [timeit][timeit] module can be used to time the execution of code down to very small durations.
+The [timeit][timeit] module can be used to time code execution down to very small durations.
 The `timeit` function can take up to five arguments: `timeit.timeit(stmt='pass', setup='pass', timer=<default timer>, number=1000000, globals=None)`.
-The `stmt` parameter defines the actual code to be run and timed.
-The `number` parameter determines how many times the `stmt` code will be run.
-The `setup` parameter defines the code that is run only once to prepare for running the `stmt` code.
-The time for the `setup` code to run is included in the overall time.
-The more iterations the `stmt` code is run, the less the `setup` time will count per iteration.
-The `timer` parameter allows for passing in a different `Timer` than the default.
-The default argument for the `timer` parameter is [perf_counter][perf_counter], which should suffice for most cases.
-The default argument for the `number` parameter is `1_000_000`.
-The `globals` parameter specifies a namespace in which to execute the code.
-The default argument for the `globals` parameter is `None`.
+For detailed information on `timeit` see [`timeit`: Python interface][timeit-python-interface] and [Mouse vs Python: How to time small pieces of Python code with timeit][python-library-timeit].
 
 The following is an example of using `timeit` to see how long it takes to determine if a sentence contains all English vowels:
 
 ```python
-
 import timeit
 
 # run one million times
@@ -172,8 +180,7 @@ loops = 1_000_000
 # third (named) argument is for number
 print(timeit.timeit("""has_all_vowels('Another piggy digs up the truffles.')""",
                     """
-
-VOWELS = "AEIOU"
+VOWELS = 'AEIOU'
 
 def has_all_vowels(sentence):
     return all(letter in sentence.casefold() for letter in VOWELS)
@@ -185,7 +192,6 @@ Running the code a million times took an average `4.965089999896008e-07` seconds
 The following example is to see if taking the `casefold` call out of the list comprehension saves any time:
 
 ```python
-
 import timeit
 
 loops = 1_000_000
@@ -193,7 +199,7 @@ loops = 1_000_000
 print(timeit.timeit("""has_all_vowels('Another piggy digs up the truffles.')""",
                     """
 
-VOWELS = "AEIOU"
+VOWELS = 'AEIOU'
 
 def has_all_vowels(sentence):
     sentence = sentence.casefold()
@@ -204,11 +210,18 @@ def has_all_vowels(sentence):
 Running the code a million times took an average `4.923898000270128e-07` seconds per call (about `492` nanoseconds per call.)
 So, taking the `casefold` out of the list comprehension saved about `5` nanoseconds per call, or about `5` milliseconds total for a million calls.
 
-[cProfile][cprofile] can also be used to profile code; however, it is not as granular, since it only goes down to millisecond durations.
+[cProfile][cprofile] and [Tachyon][tachyon] can also be used to profile code; however, cProfile is not as granular, since it only goes down to millisecond durations, and Tachyon is a statistical profiler that only takes periodic snapshots.
 
-[cprofile]: https://www.machinelearningplus.com/python/cprofile-how-to-profile-your-python-code/
-[perf_counter]: https://docs.python.org/3/library/time.html#time.perf_counter
-[refactoring]: https://www.agilealliance.org/glossary/refactoring
-[TDD]: https://www.agilealliance.org/glossary/tdd
+Neither is recommended for code snippets or functions the way `timeit` is.
+
+[Hoare]: https://en.wikipedia.org/wiki/Tony_Hoare
+[Knuth]: https://en.wikipedia.org/wiki/Donald_Knuth
+[TDD]: https://agilealliance.org/glossary/tdd
+[cprofile]: https://machinelearningplus.com/python/cprofile-how-to-profile-your-python-code/
+[premature]: https://softwareengineering.stackexchange.com/questions/80084/is-premature-optimization-really-the-root-of-all-evil/80092#80092
+[python-library-timeit]: https://blog.pythonlibrary.org/2014/01/30/how-to-time-small-pieces-of-python-code-with-timeit/
+[refactoring]: https://agilealliance.org/glossary/refactoring
+[tachyon]: https://docs.python.org/3/library/profiling.sampling.html
+[timeit-python-interface]: https://docs.python.org/3/library/timeit.html#python-interface
 [timeit]: https://docs.python.org/3/library/timeit.html
-[unit tests]: https://www.agilealliance.org/glossary/unit-test
+[unit tests]: https://agilealliance.org/glossary/unit-test
