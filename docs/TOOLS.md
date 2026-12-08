@@ -6,8 +6,10 @@
 This is a collection of tools that are popular in our community.
 It is not intended to be prescriptive nor exhaustive.
 We think these tools do their job well, but there are most certainly other tools that are also good.
-If you have an editor, IDE, tool, or plugin recommendation, we encourage you to add it to this document on GitHub.
+If you have an editor, IDE, tool, or plugin recommendation, we encourage you to add it to this document.
+You can propose changes by opening a thread in our [forum][forum].
 
+[forum]: https://forum.exercism.org
 ~~~~
 
 ---
@@ -31,9 +33,9 @@ If you have an editor, IDE, tool, or plugin recommendation, we encourage you to 
 
 
 Before you start exploring, make sure that you have a recent version of Python installed.
-The Exercism web platform currently supports `Python 3.10 - 3.13.5` (_exercises and tests_) and `Python 3.13.5` (_tooling_).
-Our online test runner currently uses `pytest 8.4.0` and `pytest-subtests 0.14.2`.
-Our online analyzer uses `pylint 4.0.4`.
+The Exercism web platform currently supports `Python 3.11 - 3.15.2` (_exercises and tests_) and `Python 3.15.2` (_tooling_).
+Our online test runner currently uses `pytest 9.2.0`.
+Our online analyzer uses `pylint 4.1.5`.
 Using different versions of `Python`, `pytest`, or `pylint`  locally might give you different results than the website.
 For more information, please refer to [Installing Python locally][Installing Python locally].
 
@@ -66,7 +68,7 @@ This should be a directory **separate from** the code for your project, and one 
 Next, run the `venv` command with the name of a folder where you want to store this particular **environment**.
 Common convention is to call that folder `<project-name-here>_venv`:
 
-**Windows**
+####  Windows
 
 ```powershell
 PS C:\Users\foobar> py -m venv {name_of_virtualenv}
@@ -80,7 +82,7 @@ PS> .\{name_of_virtual_env}\Scripts\activate.bat
 
 <br>
 
-**Linux/MacOS**
+#### Linux/MacOS
 
 ```bash
 $ python3 -m venv {name_of_virtualenv}
@@ -95,7 +97,7 @@ $ source {name_of_virtual_env}/bin/activate
 ```
 
 Once a `venv` is activated, you can run `pip` commands for package installation "inside" the environment.
-Installed packages will be associated with the `venv`s version of Python, and located inside `{name_of_virtual_env}/Lib`.
+Installed packages will be associated with the `venv`'s version of Python, and located inside `{name_of_virtual_env}/lib`.
 
 _Deactivating_ a virtual environment can be done by calling the `deactivate` script, located in the same directory as `activate`.
 
@@ -120,7 +122,7 @@ To create a `conda` environment, type the following, replacing `{name of environ
 This can be followed by any additional packages you wish to install inside the environment:
 
 ```bash
-$ conda create --name {name of environment} python={version} "pytest>6.0" pylint
+$ conda create --name {name of environment} python={version} "pytest>9.0" pylint
 ...
 
 ## Package Plan ##
@@ -129,17 +131,16 @@ $ conda create --name {name of environment} python={version} "pytest>6.0" pylint
 
   added / updated specs:
     - pylint
-    - pytest[version='>6']
-    - python=3.10
+    - pytest[version='>9.0']
+    - python=3.15.2
 
 
 The following packages will be downloaded:
 
     package                    |            build
     ---------------------------|-----------------
-    astroid-2.11.1             |  py310h2ec42d9_0         364 KB  conda-forge
-    dill-0.3.4                 |     pyhd8ed1ab_0          62 KB  conda-forge
-    lazy-object-proxy-1.7.1    |  py310he24745e_0          32 KB  conda-forge
+    astroid-4.4.1             |  py315h2ec42d9_0           364 KB  conda-forge
+    dill-0.4.1                 |     pyhd8ed1ab_0          62 KB  conda-forge
     ....
     additional packages here
     ....
@@ -181,15 +182,15 @@ Solving environment: done
 
   added / updated specs:
     - pylint
-    - pytest[version='>6']
-    - python=3.10
+    - pytest[version='>9.0']
+    - python=3.15.2
 
 
 The following packages will be downloaded:
 
     package                    |            build
     ---------------------------|-----------------
-    astroid-2.11.1             |  py310h5588dad_0         364 KB  conda-forge
+    astroid-4.4.1              |  py315h5588dad_0         364 KB  conda-forge
     attrs-21.4.0               |     pyhd8ed1ab_0          49 KB  conda-forge
     bzip2-1.0.8                |       h8ffe710_4         149 KB  conda-forge
     ...
@@ -217,12 +218,12 @@ Executing transaction: done
 
 ### <a name="uv">UV
 
-Working on Projects with uv: [uv][uv-docs]
+Here is the `uv` documentation on Projects: [Working on Projects with uv][uv-working-on-projects]
 
 `uv` is a Python package + project management tool from [Astral][astral] written in [Rust][rust programming language].
 It was designed to replace `pip`, `venv`, `poetry`, and other Python packaging/dependency management tools.
-Unlike `Conda` or `Mamba`, uv is specialized/tailored to only Python.
- However, uv does support building Python extension modules written in other languages such as Fortran.
+Unlike `Conda` or `Mamba`, `uv` is specialized/tailored to only Python.
+ However, `uv` does support building Python extension modules written in other languages such as Fortran.
 Astral is also the developer of the popular [Ruff][ruff] linter and [TY][ty], a static type checker for Python type hints, both written in Rust.
 
 
@@ -252,7 +253,7 @@ It tries to adhere to the Unix tradition of a single-purpose, unobtrusive tool t
 
 
 ## <a name="editors-and-ides"></a>Editors and IDEs
-______
+-----
 
 <br>
 
@@ -267,9 +268,10 @@ _Extension-id: ms-python.python_
 
 ![Python Extension Header on VS Code](https://raw.githubusercontent.com/exercism/python/main/docs/img/VSCode-EXT-Python-Header.png)
 
-The [Python extension from Microsoft][MS Python extension] is the official Microsoft Python extension to VS Code, and a highly recommended installation.
+The Python extension from Microsoft is the official Microsoft Python extension to VS Code, and a highly recommended installation.
 It has a wide range of features, including environment management, test management, linting, and debugging.
-As of the [latest release][vs code python latest release], installing the MS Python extension will also download [pylance][vs code pylance] (_a popular package for linting and validating Python code_), and [jupyter][vs code jupyter] (_for working with Jupyter Notebooks_).
+As of [the latest release][vs code python latest release], installing the MS Python extension will also download [pylance][vs code pylance] (_a popular package for linting and validating Python code_), [Python Debugger][python-debugger], and [Python Environments][python-environments].
+(For working with Jupyter Notebooks, the [Jupyter][vs code jupyter] extension needs to be installed as well.)
 
 - A setup tutorial is available [here][python extension setup tutorial] and the [settings reference][vs code python settings reference] is very helpful.
 - Information on setting up Python versions/working with virtual environments can be found [here][virtual environments in vscode].
@@ -286,19 +288,15 @@ As of the [latest release][vs code python latest release], installing the MS Pyt
 
 - Information on setting up Python versions can be found in [configuring a Python Interpreter][pycharm interpreter config] and [configuring a virtual environment][pycharm config venv].
 
-<details>
-    <summary>Pycharm and Pytest</summary>
+#### Pycharm and Pytest
 
   - Steps for setting up pytest with pycharm can be found [here][pycharm pytest docs].
   - Pycharm defaults to using `unittest`, so you must have `pytest` installed into the environment you are using with pycharm (_see the interpreter and environment documents above_), and then point pycharm to it.
-  - [Running Tests][pycharm gui running tests] directly from the GUI is really easy, but don't forget to take a good look at the underlying [pytest parameters](TESTS.md#extra-arguments), so that it is set up to your liking.
+  - [Running Tests][pycharm gui running tests] directly from the GUI is really easy, but don't forget to take a good look at the underlying [pytest parameters][extra-arguments-pytest], so that it is set up to your liking.
   - General documentation for running tests and debugging in pycharm can be found [here][pycharm run tests].
-
-</details>
-
-- Additional debugging tools and guidance can be found [here][pycharm debugging tools].
-  -  **warning**:  The `coverage` plugin for `pytest` will break pycharm's debugger.
-     See [run/debug configuration: pytest][pycharm debug configuration] for more information.
+  - Additional debugging tools and guidance can be found [here][pycharm debugging tools].
+    -  **warning**:  The `coverage` plugin for `pytest` will break pycharm's debugger.
+       See [run/debug configuration: pytest][pycharm debug configuration] for more information.
 
 <br>
 
@@ -310,7 +308,6 @@ We recommend a standalone installation to ensure maximum flexibility, and that t
 
 Spyder fully supports `venv` and `conda` environments.
 It includes an integrated [IPython][ipython] interactive terminal, an interactive debugger, and rich support for in-editor graphing and data exploration.
-Additional code completion and linting are provided via [kite][kite].
 Integrations with [Jupyter Notebooks][spyder notebook plugin] and [testing tools][spyder unittest plugin] are provided via community-developed plugins.
 You can also write [plugins of your own][writing spyder plugins], using the Spyder API.
 
@@ -358,7 +355,7 @@ It is available on a wide variety of operating systems and Linux/Unix flavors.
 A great [installation and setup guide][vim setup at real python] is available at Real Python, and handy cheat sheets are available at [vimsheet][vim cheat sheet], [glump][glump vim cheatsheet], and [rtorr][rtorr vim cheat sheet].
 
 
-Even if you decide editing Python code in `vim` is not for you, it is recommended that you familiarise with a basic set of commands.
+Even if you decide editing Python code in `vim` is not for you, it is recommended that you familiarize yourself with a basic set of commands.
 `vim` or `vi` is often a "base" or "default" text editor in Linux and Unix distributions and is the default editor for `git` commit messages (_among other things_) on those systems.
 Chances are good you will find yourself on a *nix system needing to edit a configuration file with only `vi` available, so knowing how to [quit vim][how do I quit vim] is (_at the very least_) good self defense.
 
@@ -368,7 +365,7 @@ Chances are good you will find yourself on a *nix system needing to edit a confi
 
 [Spacemacs][spacemacs] (_[github repo][spacemacs github repo]_) is a free community-driven distribution of Emacs that combines functionality from both Emacs and Vim.
 
-- Official documentation can be found [here][spacemacs official docs]
+- Official documentation can be found [here][spacemacs official docs].
 - This [guide][opensource spacemacs guide] at opensource gives a quick rundown of installation and configuration options.
 - The spacemacs [python layer][spacemacs python layer] adds functionality for testing, linting, environment management, and code formatting.
 
@@ -377,43 +374,41 @@ Chances are good you will find yourself on a *nix system needing to edit a confi
 ### <a name="sublime-text"></a>Sublime text
 
 [Sublime text][sublime text 4] is a paid text editor for coding, made by *Sublime HQ Pty Ltd*.
-It is similar to [VS Code](#visual-studio-code) and [Atom][atom], with many [packages and plugins][sublime package control] for customization.
+It is similar to [VS Code](#visual-studio-code), with many [packages and plugins][sublime package control] for customization.
 You can also [develop plugins][sublime plugin development] of your own for the editor using Python.
 
-- [Purchasing and installing][sublime purchasing and installing] Sublime
-- Sublime [documentation][sublime official docs] and [support documentation][sublime support docs]
-- Sublime [community documentation][sublime community docs]
+- [Purchasing and installing][sublime purchasing and installing] Sublime.
+- Sublime [documentation][sublime official docs] and [support documentation][sublime support docs].
+- Sublime [community documentation][sublime community docs].
 - Full Stack Python has a great guide on [Sublime Text][sublime at fullstack python], with many links to tutorials.
-- Real Python also offers a great guide to [setting up Sublime Text 3][sublime text at real python]
+- Real Python also offers a great guide to [setting up Sublime Text 3][sublime text at real python].
 - The Chromium project also has [setup and usage][sublime chromium setup] instructions.
 
 [Installing Python locally]: https://exercism.org/docs/tracks/Python/installation
-[MS Python extension]: https://marketplace.visualstudio.com/items?itemName=ms-python.python
 [PEP723]: https://packaging.python.org/en/latest/specifications/inline-script-metadata/#inline-script-metadata
 [anaconda]: https://www.anaconda.com/products/individual
 [astral]: https://astral.sh/about
-[atom]: https://atom.io/
 [bas nihholt]: https://www.nijho.lt/post/python-environments/
-[conda command ref]: https://docs.conda.io/projects/conda/en/latest/commands.html#conda-vs-pip-vs-virtualenv-commands
-[conda-cheatsheet]: https://docs.conda.io/projects/conda/en/latest/_downloads/843d9e0198f2a193a3484886fa28163c/conda-cheatsheet.pdf
-[conda-docs]: https://docs.conda.io/projects/conda/en/latest/user-guide/index.html
-[conda]: https://docs.conda.io/projects/conda/en/latest/index.html
-[condaenv]: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+[conda command ref]: https://docs.conda.io/projects/conda/en/stable/commands/index.html#conda-vs-pip-vs-virtualenv-commands
+[conda-cheatsheet]:  https://docs.conda.io/projects/conda/en/stable/user-guide/cheatsheet.html
+[conda-docs]: https://docs.conda.io/projects/conda/en/stable/user-guide/
+[conda]: https://docs.conda.io/projects/conda/en/stable/index.html
+[condaenv]: https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html
 [dev containers]: https://andypickup.com/developing-in-python-with-dev-containers-part-1-setup-f1aeb89cbfed
 [docker in vscode]: https://code.visualstudio.com/docs/containers/overview
 [docker]: https://www.docker.com/blog/containerized-python-development-part-1/
 [emacs at fullstack python]: https://www.fullstackpython.com/emacs.html
 [emacs setup at real python]: https://realpython.com/emacs-the-best-python-editor
-[emacs wiki python programming]: https://www.emacswiki.org/emacs/PythonProgrammingInEmacs#h5o-4
+[emacs wiki python programming]: https://www.emacswiki.org/emacs/PythonProgrammingInEmacs
 [emacs]: https://www.gnu.org/software/emacs/
-[formatting python in vscode]: https://code.visualstudio.com/docs/python/editing#_formatting
+[extra-arguments-pytest]: https://exercism.org/docs/tracks/python/tests#h-extra-arguments
+[formatting python in vscode]: https://code.visualstudio.com/docs/python/formatting
 [glump vim cheatsheet]: https://www.glump.net/_media/howto/desktop/vim-graphical-cheat-sheet-and-tutorial/vi-vim-cheat-sheet-and-tutorial.pdf
-[how do I quit vim]: https://stackoverflow.com/questions/11828270/how-do-i-exit-the-vim-editor
+[how do I quit vim]: https://stackoverflow.com/questions/11828270/how-do-i-exit-vim
 [ipython]: https://ipython.org/
 [jetbrains]: https://www.jetbrains.com/
-[kite]: https://www.kite.com/
 [linting python in vscode]: https://code.visualstudio.com/docs/python/linting
-[miniconda]: https://docs.conda.io/en/latest/miniconda.html
+[miniconda]: https://www.anaconda.com/docs/getting-started/miniconda/system-requirements
 [opensource spacemacs guide]: https://opensource.com/article/19/12/spacemacs
 [poetry]: https://github.com/python-poetry/poetry
 [pycharm config venv]: https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html
@@ -432,6 +427,8 @@ You can also [develop plugins][sublime plugin development] of your own for the e
 [python extension setup tutorial]: https://code.visualstudio.com/docs/python/python-tutorial
 [python testing in vscode]: https://code.visualstudio.com/docs/python/testing
 [python web dev in vscode]: https://code.visualstudio.com/docs/python/tutorial-django
+[python-debugger]: https://marketplace.visualstudio.com/items?itemName=ms-python.debugpy
+[python-environments]: https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs
 [rtorr vim cheat sheet]: https://vim.rtorr.com/
 [ruff]: https://docs.astral.sh/ruff/
 [rust programming language]: https://rust-lang.org/
@@ -441,11 +438,11 @@ You can also [develop plugins][sublime plugin development] of your own for the e
 [spacemacs]: https://www.spacemacs.org/
 [spyder alternate installation]: https://docs.spyder-ide.org/current/installation.html#alternative-methods
 [spyder conda env]: https://docs.spyder-ide.org/current/installation.html#new-conda-environment
-[spyder environments]: https://docs.spyder-ide.org/5/faq.html#using-existing-environment
-[spyder faq]: https://docs.spyder-ide.org/5/faq.html
+[spyder environments]: https://docs.spyder-ide.org/6/faq.html#using-existing-environment
+[spyder faq]: https://docs.spyder-ide.org/6/faq.html
 [spyder first steps]: https://docs.spyder-ide.org/current/videos/first-steps-with-spyder.html
 [spyder notebook plugin]: https://github.com/spyder-ide/spyder-notebook
-[spyder plugins list]: https://docs.spyder-ide.org/5/faq.html#using-plugins
+[spyder plugins list]: https://docs.spyder-ide.org/6/faq.html#using-plugins
 [spyder standalone installers]: https://docs.spyder-ide.org/current/installation.html#standalone-installers
 [spyder troubleshooting guide]: https://github.com/spyder-ide/spyder/wiki/Troubleshooting-Guide-and-FAQ
 [spyder unittest plugin]: https://github.com/spyder-ide/spyder-unittest
@@ -464,15 +461,15 @@ You can also [develop plugins][sublime plugin development] of your own for the e
 [sublime text at real python]: https://realpython.com/setting-up-sublime-text-3-for-full-stack-python-development/
 [ty]: https://docs.astral.sh/ty/
 [uv documentation]: https://docs.astral.sh/uv/getting-started/
-[uv-docs]: https://docs.astral.sh/uv/guides/projects/#working-on-projects
+[uv-working-on-projects]: https://docs.astral.sh/uv/guides/projects/#working-on-projects
 [uv]: https://github.com/astral-sh/uv
-[venv wrapper tutorial]: https://virtualenvwrapper.readthedocs.io/en/latest/plugins.html#plugins
-[venv]: https://docs.python.org/3.9/tutorial/venv.html
+[venv wrapper tutorial]: https://virtualenvwrapper.readthedocs.io/en/stable/plugins.html#extending-virtualenvwrapper
+[venv]: https://docs.python.org/3/tutorial/venv.html
 [vim cheat sheet]: https://vimsheet.com/
 [vim setup at real python]: https://realpython.com/vim-and-python-a-match-made-in-heaven/
-[vimdotorg]: https://www.vim.org/
+[vimdotorg]: https://glump.net/howto/desktop/vim-graphical-cheat-sheet-and-tutorial/vi-vim-cheat-sheet-and-tutorial.pdf
 [virtual environments in vscode]: https://code.visualstudio.com/docs/python/environments
-[virtualenvwrapper]: https://virtualenvwrapper.readthedocs.io/en/latest/
+[virtualenvwrapper]: https://virtualenvwrapper.readthedocs.io/en/stable/
 [vs code docker plugin]: https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker
 [vs code jupyter]: https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter
 [vs code pylance]: https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance
