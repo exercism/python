@@ -5,12 +5,12 @@ You will need to install `pytest` on your development machine if you want to dow
 You should also install the following `pytest` plugins:
 
 - [pytest-cache][pytest-cache]
-- [pytest-subtests][pytest-subtests]
 
-We also recommend using the code linting program [pylint][pylint], as it is part of our automated feedback on the website and can be a very useful static code analysis tool.
-For ease-of-use, the [pytest-pylint][pytest-pylint] plugin for `pytest` will allow you to run `pylint` via `pytest` on the command line.
+We also recommend using a code linting program ([pylint][pylint] or [ruff][ruff]), which can be a very useful static code analysis tool (_You may or may not also want a type checker like [`mypy`][mypy] or [`ty`][ty], although we recommend **not** using either if you are new to Python and not familiar with typehints._)
+For ease-of-use, the [pytest-pylint][pytest-pylint] plugin for `pytest` will allow you to run `pylint` via `pytest` on the command line, and [pytest-ruff][pytest-ruff] will do the same for `ruff`.
 
-Pylint configuration can be a bit much, so this [tutorial from pylint.readthedocs.io][tutorial from pylint.readthedocs.io] can be helpful for getting started, as can this overview of [Code Quality: Tools and Best Practices][Code Quality: Tools and Best Practices] from Real Python.
+Linter configurations can be a bit much, so this [tutorial from pylint.readthedocs.io][tutorial from pylint.readthedocs.io] can be helpful for getting started, as can this overview of [Code Quality: Tools and Best Practices][Code Quality: Tools and Best Practices] from Real Python.
+This [tutorial from Astral][ruff-tutorial] can help you get started with `ruff`.
 
 ## Installing pytest
 
@@ -19,23 +19,23 @@ Pytest can be installed and updated using the built-in Python utility [`pip`][pi
 For additional tips, Brett Cannon has a nice [quick-and-dirty guide on how to install packages for python][quick-and-dirty], along with a great explanation on [why you should use `python -m pip`][python-m-pip].
 For more on Python's command line arguments, see [command line and environment][python command line] in the Python documentation.
 
-**Note:** `Python3` and `py` may or may not be aliases for Python on your system.
-Please adjust the install commands below accordingly.
+**Note:** `python3` and `py` may or may not be aliases for Python on your system.
+Please adjust the commands below accordingly.
 To install `pytest` in a virtual environment, ensure the environment **is activated** prior to executing commands.
 Otherwise, the `pytest` installation will be global.
 
 #### Windows
 
 ```powershell
-PS C:\Users\foobar> py -m pip install pytest pytest-cache pytest-subtests pytest-pylint
-Successfully installed pytest-8.3.3 ...
+PS C:\Users\foobar> py -m pip install pytest pytest-cache pytest-pylint
+Successfully installed pytest-9.2.0 ...
 ```
 
 #### Linux / MacOS
 
 ```bash
-$ python3 -m pip install pytest pytest-cache pytest-subtests pytest-pylint
-Successfully installed pytest-8.3.3 ...
+$ python3 -m pip install pytest pytest-cache pytest-pylint
+Successfully installed pytest-9.2.0 ...
 
 ```
 
@@ -43,7 +43,7 @@ To check if installation was successful:
 
 ```bash
 $ python3 -m pytest --version
-pytest 8.3.3
+pytest 9.2.0
 ```
 
 ## Running the tests
@@ -93,12 +93,12 @@ markers =
 Placing this file in the _root_ or _working_ directory for Exercism exercises will register the marks and stop the warnings.
 More information on pytest marks can be found in the `pytest` documentation on [marking test functions][marking test functions with attributes] and the `pytest` documentation on [working with custom markers][working with custom markers].
 
-_More information on customizing pytest configurations can be found in the pytest documentation on [configuration file formats][configuration file formats]_
+_More information on customizing pytest configurations can be found in the pytest documentation on [configuration file formats][configuration file formats]._
 
 ### Test Failures
 
 When tests fail, `pytest` prints the text of each failed test, along with the expected and actual `return` values of each to the terminal.
-Below is an generic example of a failed test:
+Below is a generic example of a failed test:
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task <exercise_test.py>
@@ -127,11 +127,11 @@ Adding the `-v` (_verbose_) flag will return both environment information and a 
 $(my_venv)  python3 -m pytest -o markers=task -v exercises/<exercise_name>/<test_file_test.py>
 
 ======================================== test session starts ===========================================
-platform darwin -- Python 3.9.0, pytest-6.2.5, -- /usr/local/envs/my_env/bin/python3
+platform macOS -- Python 3.15.2, pytest-9.2.0, -- /usr/local/envs/my_env/bin/python3
 cachedir: .pytest_cache
-metadata: {'Python': '3.9.0', 'Platform': 'macOS-10.14.6-x86_64-i386-64bit', 'Packages': {'pytest': '6.2.1'}, 'Plugins': {'subtests': '0.5.0', 'pylint': '0.18.0'}
+metadata: {'Python': '3.15.2', 'Platform': 'macOS-15.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0'}, 'Plugins': {'pylint': '4.1.5'}
 rootdir: /Users/<user>/exercism/python, configfile: pytest.ini
-plugins: subtests-0.5.0, pylint-0.18.0
+plugins: pylint-4.1.5
 
 collected 5 items
 
@@ -210,12 +210,12 @@ $(my_venv) python3 -m pytest -o markers=task -x --ff --pdb <example_file_test.py
 
 When a test fails, dropping into `PDB` will allow you to step through your code viewing the current scope, as well as checking the value of variables and the signature of different functions.
 More details on the `PDB` module can be found in the [Python documentation on PDB][pdb].
-Additionally, the [pytest docs on PDB][pytest-pdb] and [this guide from Real Python](https://realpython.com/python-debugging-pdb/) are extremely helpful.
+Additionally, the [pytest docs on PDB][pytest-pdb] and [this guide from Real Python][real-python-pdb] are extremely helpful.
 
 ## Extending your IDE
 
-If you'd like to extend your IDE with some tools that will help you with testing and improving your code, check the [tools](./tools) page.
-We explore multiple IDEs, editors and some useful extensions for linting and debugging there.
+If you'd like to extend your IDE with some tools that will help you with testing and improving your code, check the [tools][exercism-tools] page.
+We explore multiple IDEs, editors, and some useful extensions for linting and debugging there.
 
 ## Additional information
 
@@ -237,13 +237,13 @@ The _returned_ directory is where your current active Python version is installe
 #### Windows
 
 Click the `Windows Start` button and lookup _Edit the system environment variables_ and press enter.
-Next press, `Environment Variables...`:
+Next, press `Environment Variables...`:
 
-![Press the blue button, lol](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-SystemProperties.png)
+![Press the Environment Variables button in the lower right of the dialogue box](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-SystemProperties.png)
 
 Then find the `Path` variable in your _User variables_, select it, and click `Edit...`:
 
-![Selecting the path variable](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-EnvironmentVariables.png)
+![Select the path variable and click the edit button at the bottom of the dialogue](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-EnvironmentVariables.png)
 
 Then add a new line, as shown in the picture, replacing `<python_directory>` with your Python installation's directory:
 
@@ -253,27 +253,33 @@ Then add a new line, as shown in the picture, replacing `<python_directory>` wit
 
 The below should work for most Linux and MacOS flavors with a `bash` shell.
 Commands may vary by Linux distro, and whether a `fish` or `zsh` shell is used.
-Replace `<python_directory>` with the output of `python3 -c "import os, sys; print(os.path.dirname(sys.executable))"`
+Replace `<python_directory>` with the output of `python3 -c "import os, sys; print(os.path.dirname(sys.executable))"`.
 
 ```bash
 export PATH="$PATH:<python_directory>"
 ```
 
 [Code Quality: Tools and Best Practices]: https://realpython.com/python-code-quality/
-[Getting Started Guide]: https://docs.pytest.org/en/latest/getting-started.html
-[configuration file formats]: https://docs.pytest.org/en/6.2.x/customize.html#configuration-file-formats
-[marking test functions with attributes]: https://docs.pytest.org/en/6.2.x/mark.html#raising-errors-on-unknown-marks
-[pdb]: https://docs.python.org/3.11/library/pdb.html
+[Getting Started Guide]: https://docs.pytest.org/en/stable/getting-started.html
+[configuration file formats]: https://docs.pytest.org/en/stable/customize.html#configuration-file-formats
+[marking test functions with attributes]: https://docs.pytest.org/en/stable/mark.html#raising-errors-on-unknown-marks
+[pdb]: https://docs.python.org/3/library/pdb.html
 [pip]: https://pip.pypa.io/en/stable/getting-started/
 [psf-installer]: https://www.python.org/downloads/
-[pylint]: https://pylint.pycqa.org/en/latest/user_guide/
-[pytest-cache]: http://pythonhosted.org/pytest-cache/
-[pytest-pdb]: https://docs.pytest.org/en/6.2.x/usage.html#dropping-to-pdb-python-debugger-on-failures
+[pylint]: https://pylint.pycqa.org/en/stable/user_guide/
+[pytest-cache]: https://pythonhosted.org/pytest-cache/
+[pytest-pdb]: https://docs.pytest.org/en/stable/usage.html#dropping-to-pdb-python-debugger-on-failures
 [pytest-pylint]: https://github.com/carsongee/pytest-pylint
-[pytest-subtests]: https://github.com/pytest-dev/pytest-subtests
 [pytest.ini]: https://github.com/exercism/python/blob/main/pytest.ini
 [python command line]: https://docs.python.org/3/using/cmdline.html
 [python-m-pip]: https://snarky.ca/why-you-should-use-python-m-pip/
 [quick-and-dirty]: https://snarky.ca/a-quick-and-dirty-guide-on-how-to-install-packages-for-python/
-[tutorial from pylint.readthedocs.io]: https://pylint.readthedocs.io/en/v2.17.7/tutorial.html
-[working with custom markers]: https://docs.pytest.org/en/6.2.x/example/markers.html#working-with-custom-markers
+[real-python-pdb]: https://realpython.com/python-debugging-pdb/
+[exercism-tools]: https://exercism.org/docs/tracks/python/tools
+[tutorial from pylint.readthedocs.io]: https://pylint.readthedocs.io/en/stable/tutorial.html
+[working with custom markers]: https://docs.pytest.org/en/stable/example/markers.html#working-with-custom-markers
+[ruff]: https://docs.astral.sh/ruff/
+[pytest-ruff]: https://pypi.org/project/pytest-ruff/
+[ruff-tutorial]: https://docs.astral.sh/ruff/tutorial/
+[mypy]: https://mypy-lang.org/
+[ty]: https://docs.astral.sh/ty/
