@@ -4,28 +4,28 @@
       "uuid": "1a929207-2cd2-4e2b-810a-5c4c67fddade",
       "slug": "installation",
       "path": "docs/INSTALLATION.md",
-      "title": "Installing Python locally",
+      "title": "Installing Python Locally",
       "blurb": "Learn how to install Python locally to solve Exercism's exercises on your own machine."
     },
     {
       "uuid": "8508154c-70e2-4f98-8262-20190db15c1f",
       "slug": "learning",
       "path": "docs/LEARNING.md",
-      "title": "How to learn Python",
+      "title": "How to Learn Python",
       "blurb": "An overview of how to get started from scratch with Python."
     },
     {
       "uuid": "8666f259-de7d-4928-ae6f-15ff6fe6bb74",
       "slug": "tests",
       "path": "docs/TESTS.md",
-      "title": "Testing on the Python track",
+      "title": "Testing on the Python Track",
       "blurb": "Learn how to test your Python exercises on Exercism."
     },
     {
       "uuid": "7a2e1a4f-1fa8-4327-b700-5af101fcdc89",
       "slug": "test-driven-development",
       "path": "docs/TDD.md",
-      "title": "Test Driven Development",
+      "title": "Test Driven Development (TDD)",
       "blurb": "An overview of Test Driven Development."
     },
     {
@@ -39,21 +39,21 @@
       "uuid": "3829fdff-47ac-4283-ae47-a5db1dbce956",
       "slug": "traceback-reading",
       "path": "docs/TRACEBACKS.md",
-      "title": "How to read tracebacks",
+      "title": "How to Read Tracebacks",
       "blurb": "An overview of how to read Python tracebacks for debugging."
     },
     {
       "uuid": "73ced51d-76d0-45af-952c-8a6d7b5f3f7a",
       "slug": "resources",
       "path": "docs/RESOURCES.md",
-      "title": "Useful Python resources",
+      "title": "Useful Python Resources",
       "blurb": "A collection of useful resources to help you master Python."
     },
     {
       "uuid": "0dbb029b-ec67-4bbe-9ff7-483bf3a96af1",
       "slug": "tools",
       "path": "docs/TOOLS.md",
-      "title": "Useful tools for local development",
+      "title": "Useful Tools for Local Development",
       "blurb": "Useful tools that can help you with developing Python Exercism code on your own machine."
     }
   ]
