@@ -1,7 +1,7 @@
 # String Replace with Mutable Dictionary
 
 ```python
-IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
+IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 
 def count_words(phrase):
     words = (phrase.replace(',', ' ')
@@ -14,18 +14,44 @@ def count_words(phrase):
     for word in words:
         word = word.strip(IGNORE)
         if word:
-            # counts[word] = counts.setdefault(word, 0) + 1 can be used here instead.
-            # https://stackoverflow.com/questions/7423428/python-dict-get-vs-setdefault
             counts[word] = counts.get(word, 0) + 1
 
     return counts
 ```
 
-This approach replaces unwanted characters and lowercases the phrase before splitting it into a word list.
+This approach begins by replacing commas and underscores with spaces, as then the phrase can be cleanly split into words with [`str.split()`][str-split].
+The phrase is then lowercased and split into a word list for further processing.
 
-It then loops through the word list and uses [`str.strip()`][str-strip] to remove characters from the `IGNORE` string.
+The solution then loops through the word list and uses [`str.strip()`][str-strip] with the `IGNORE` string to remove unwanted punctuation.
+(Using [`string.punctuation`][string-punctuation] instead of `IGNORE` would work as well.)
+Whitespace does not need to be stripped in this step, as `str.split()` with no arguments already splits the input on all sequences of whitespace.
 
-If there is a word left after the `str.strip()` operation, it is added to the _counts_ dictionary.
+If there is a word left after the `str.strip()` operation, one occurrence of that word is recorded in the `counts` dictionary.
+
+Although the above solution uses [`dict.get()`][dict-get] to insert and increment the word counts, [`dict.setdefault()`][dict-setdefault] would work as well:
+
+```python
+counts[word] = counts.setdefault(word, 0) + 1
+```
+
+Although `dict.get()` would likely be preferred for readability here, `dict.setdefault()` should be used instead in performance-critical code, as it is typically faster.
+(However, `dict.setdefault()` can be slower when the default value is expensive to calculate, as it always evaluates the value even when it is not needed.)
+
+Another alternative would be to break the operation up into two statements:
+
+```python
+word_list.setdefault(new_word, 0)
+word_list[new_word] += 1
+```
+
+This works because unlike `dict.get()` that only returns the default value when the key is not present, `dict.setdefault()` also sets the missing key's value in the dictionary to the default value.
+
+For more information on `dict.get()` versus `dict.setdefault()`, see [this Stack Overflow post][stackoverflow-get-vs-setdefault].
 
 
+[dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
+[dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
+[stackoverflow-get-vs-setdefault]: https://stackoverflow.com/questions/7423428/python-dict-get-vs-setdefault
+[string-punctuation]: https://docs.python.org/3/library/string.html#string.punctuation
+[str-split]: https://docs.python.org/3/builtins/stdtypes.html#str.split
 [str-strip]: https://docs.python.org/3/builtins/stdtypes.html#str.strip

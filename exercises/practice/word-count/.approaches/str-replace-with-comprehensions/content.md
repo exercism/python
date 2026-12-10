@@ -1,7 +1,7 @@
 # String Replace with Comprehensions
 
 ```python
-IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
+IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 
 def count_words(phrase):
     cleaned = (phrase.replace(',', ' ')

@@ -16,8 +16,7 @@
       "slug": "str-replace-with-dict",
       "title": "String Replace with Mutable Dictionary",
       "blurb": "Use str.replace and str.strip to filter out punctuation and sum word counts with a dict.",
-      "authors": ["bethanyg"],
-      "contributors": ["yrahcaz7"]
+      "authors": ["bethanyg", "yrahcaz7"]
     },
     {
       "uuid": "3d5d629f-58b6-43c5-9470-30b30b193892",

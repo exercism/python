@@ -83,7 +83,7 @@ For more details, see the [String iteration with Dictionary Methods][approach-st
 ## Approach: `str.replace()` and `dict.get()` or `dict.setdefault()`
 
 ```python
-IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
+IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 
 def count_words(phrase):
     words = (phrase.replace(',', ' ')
@@ -96,16 +96,14 @@ def count_words(phrase):
     for word in words:
         word = word.strip(IGNORE)
         if word:
-            # counts[word] = counts.setdefault(word, 0) + 1 can be used here instead.
-            # https://stackoverflow.com/questions/7423428/python-dict-get-vs-setdefault
             counts[word] = counts.get(word, 0) + 1
 
     return counts
 ```
 
 This approach replaces unwanted characters and lower-cases the phrase before splitting it into a word list.
-It then loops through the word list and uses [`str.strip()`][str-strip] to remove characters from the IGNORE string.
-If there is a word left after the `str.strip()` operation, it is added to the _counts_ dictionary.
+The solution then loops through the word list and uses [`str.strip()`][str-strip] with the `IGNORE` string to remove unwanted punctuation.
+If there is a word left after the `str.strip()` operation, it is added to the `counts` dictionary.
 
 For more information, read the [`str.replace()` with Dictionary][approach-str-replace-with-dict] approach.
 
@@ -113,7 +111,7 @@ For more information, read the [`str.replace()` with Dictionary][approach-str-re
 ## Approach: `str.replace()` and `comprehensions`
 
 ```python
-IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
+IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 
 def count_words(phrase):
     cleaned = (phrase.replace(',', ' ')
@@ -146,13 +144,11 @@ For more information, read the [`str.replace()` with Comprehensions][approach-st
 ## Approach: `str.replace()` and `collections`
 
 ```python
-from string import punctuation, whitespace
+from string import punctuation
 from collections import Counter
 
-IGNORE = punctuation + whitespace
-
 def count_words(phrase):
-    words = (word.strip(IGNORE) for word in
+    words = (word.strip(punctuation) for word in
              phrase.replace(',', ' ')
              .replace('_', ' ')
              .lower()
@@ -163,20 +159,18 @@ def count_words(phrase):
 
 This approach uses a [generator expression][generator-expression] to lowercase, clean, strip, and split the input phrase into words.
 The words generator is then consumed by [`collections.Counter()`][collections-counter], which counts up the words.
-For convenience, [`string.punctuation`][string-punctuation] and [`string.whitespace`][string-whitespace] are imported to replace ``'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c'``.
+For convenience, [`string.punctuation`][string-punctuation] is imported to replace ``'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'``.
 
 
 Alternatively, [`collections.defaultdict()`][collections-defaultdict] can be used in place of `Counter()`, but requires that the generator be iterated through in an explicit loop:
 
 
 ```python
-from string import punctuation, whitespace
+from string import punctuation
 from collections import defaultdict
 
-IGNORE = punctuation + whitespace
-
 def count_words(phrase):
-    words = (word.strip(IGNORE) for word in
+    words = (word.strip(punctuation) for word in
              phrase.replace(',', ' ')
              .replace('_', ' ')
              .lower()
@@ -319,7 +313,6 @@ To compare the performance and other tradeoffs of the approaches, take a look at
 [re-split]: https://docs.python.org/3/library/re.html#re.split
 [re-sub]: https://docs.python.org/3/library/re.html#re.sub
 [string-punctuation]: https://docs.python.org/3/library/string.html#string.punctuation
-[string-whitespace]: https://docs.python.org/3/library/string.html#string.whitespace
 [str-count]: https://docs.python.org/3/builtins/stdtypes.html#str.count
 [str-lower]: https://docs.python.org/3/builtins/stdtypes.html#str.lower
 [str-replace]: https://docs.python.org/3/builtins/stdtypes.html#str.replace
