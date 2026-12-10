@@ -47,22 +47,27 @@ counts[word] += 1
 This works because unlike `dict.get()` that only returns the default value when the key is not present, `dict.setdefault()` also sets the missing key's value in the dictionary to the default value.
 (For more information on `dict.get()` versus `dict.setdefault()`, see [this Stack Overflow post][stackoverflow-get-vs-setdefault].)
 
-Lastly, a simple `if`/`else` could be used as well:
+Lastly, an `if`/`else` construct or a [conditional expression][conditional-expression] could be used as well:
 
 ```python
 if word in counts:
     counts[word] += 1
 else:
     counts[word] = 1
+
+### OR ###
+
+counts[word] = counts[word] + 1 if word in counts else 1
 ```
 
-Although this may outperform the more concise alternatives in some situations, if performance is really that critical, you are likely better of using a [`defaultdict`][collections-defaultdict] (from the [`collections` module][collections-module]).
-See the [`str.replace()` with collections approach][approach-str-replace-with-collections] for more detail.
-
+Although these may outperform the alternatives in some situations, the first version is much less concise and the second is not very readable.
+If performance is really that critical, you are likely better off using a [`defaultdict`][collections-defaultdict] from the [`collections` module][collections-module].
+(See the [`str.replace()` with collections approach][approach-str-replace-with-collections] for more detail.)
 
 [approach-str-replace-with-collections]: https://exercism.org/tracks/python/exercises/word-count/approaches/str-replace-with-collections#h-variation-1
 [collections-defaultdict]: https://docs.python.org/3/library/collections.html#collections.defaultdict
 [collections-module]: https://docs.python.org/3/library/collections.html
+[conditional-expression]: https://docs.python.org/3/reference/expressions.html#conditional-expressions
 [dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
 [dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
 [stackoverflow-get-vs-setdefault]: https://stackoverflow.com/questions/7423428/python-dict-get-vs-setdefault
