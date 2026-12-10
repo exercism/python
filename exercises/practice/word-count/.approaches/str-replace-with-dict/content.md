@@ -40,15 +40,29 @@ Although `dict.get()` would likely be preferred for readability here, `dict.setd
 Another alternative would be to break the operation up into two statements:
 
 ```python
-word_list.setdefault(new_word, 0)
-word_list[new_word] += 1
+counts.setdefault(word, 0)
+counts[word] += 1
 ```
 
 This works because unlike `dict.get()` that only returns the default value when the key is not present, `dict.setdefault()` also sets the missing key's value in the dictionary to the default value.
+(For more information on `dict.get()` versus `dict.setdefault()`, see [this Stack Overflow post][stackoverflow-get-vs-setdefault].)
 
-For more information on `dict.get()` versus `dict.setdefault()`, see [this Stack Overflow post][stackoverflow-get-vs-setdefault].
+Lastly, a simple `if`/`else` could be used as well:
+
+```python
+if word in counts:
+    counts[word] += 1
+else:
+    counts[word] = 1
+```
+
+Although this may outperform the more concise alternatives in some situations, if performance is really that critical, you are likely better of using a [`defaultdict`][collections-defaultdict] (from the [`collections` module][collections-module]).
+See the [`str.replace()` with collections approach][approach-str-replace-with-collections] for more detail.
 
 
+[approach-str-replace-with-collections]: https://exercism.org/tracks/python/exercises/word-count/approaches/str-replace-with-collections#h-variation-1
+[collections-defaultdict]: https://docs.python.org/3/library/collections.html#collections.defaultdict
+[collections-module]: https://docs.python.org/3/library/collections.html
 [dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
 [dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
 [stackoverflow-get-vs-setdefault]: https://stackoverflow.com/questions/7423428/python-dict-get-vs-setdefault
