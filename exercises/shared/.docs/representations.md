@@ -8,7 +8,7 @@ The [Python representer][representer] processes and normalizes student solutions
 
 - Removals:
     - typehints (_including typehints in dataclasses, see Normalizations below_)
-    - `print()` statements
+    - `print()` calls
     - `if __name__ == "__main__"` blocks
     -  comments
     -  docstrings
