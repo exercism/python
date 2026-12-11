@@ -16,7 +16,7 @@ class Hangman:
 
     def guess(self, char):
         if self.status != GameStatus.ONGOING:
-            raise ValueError('The game has already ended.')
+            raise ValueError("You cannot guess after the game is over.")
 
         self.update_remaining_guesses(char)
         self.update_masked_word()
@@ -41,6 +41,7 @@ class Hangman:
             self.status = GameStatus.WIN
         elif self.remaining_guesses < 0:
             self.status = GameStatus.LOSE
+            self.remaining_guesses = 0
         else:
             self.status = GameStatus.ONGOING
 
