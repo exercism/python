@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "bethanyg"
+  ],
+  "files": {
+    "solution": [
+      "save_the_cow.py"
+    ],
+    "test": [
+      "save_the_cow_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Implement a word-guessing game."
+}

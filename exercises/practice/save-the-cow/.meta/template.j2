@@ -1,0 +1,32 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+import unittest
+from save_the_cow import (
+    GameStatus,
+    SaveTheCow
+)
+
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {% for case in cases -%}
+    def test_{{ case["description"] | to_snake }}(self):
+        game = SaveTheCow("{{ case["input"]["word"] }}")
+
+        {%- if case is error_case %}
+        with self.assertRaises(ValueError) as err:
+            for item in {{ case["input"]["guesses"] }}:
+                game.guess(item)
+
+            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(err.exception.args[0], "You cannot guess after the game is over.")
+        {%- else %}
+        for item in {{ case["input"]["guesses"] }}:
+            game.guess(item)
+
+        self.assertEqual(game.remaining_guesses, {{ case["expected"]["remainingFailures"] }})
+        self.assertEqual(game.get_status(), GameStatus.{{ case["expected"]["state"] | upper }})
+        self.assertEqual(game.get_masked_word(), "{{ case["expected"]["maskedWord"] }}")
+        {%- endif %}
+    {% endfor %}
+
