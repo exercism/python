@@ -35,6 +35,20 @@ The rationale behind this is that you use a generator when you do not need all t
 
 This saves memory and processing power, since only the value you are _currently working on_ is calculated.
 
+### Generator expressions
+
+Simple generators can also be written as a [generator expression][generator expression].
+These look like list comprehensions, but use parentheses `()` instead of square brackets `[]`.
+Instead of building a full `list`, a generator expression returns a `generator-iterator`:
+
+```python
+>>> squares_expression = (number ** 2 for number in [1, 2, 3, 4])
+>>> type(squares_expression)
+<class 'generator'>
+>>> list(squares_expression)
+[1, 4, 9, 16]
+```
+
 
 ## Using a generator
 
@@ -163,10 +177,32 @@ Generators are also very helpful when a process or calculation is _complex_, _ex
 
 Now whenever `__next__()` is called on the `infinite_sequence` object, it will return the _previous number_ + 1.
 
+## Lazy iterators in the standard library
 
+Many built-in functions also return lazy [iterators][iterator], including `zip()`, `map()`, `filter()`, `enumerate()`, and `reversed()`.
+So do many functions in the [`itertools`][itertools] module, such as `count()`, `cycle()`, `chain()`, and `islice()`.
+
+These objects are _not_ `generator-iterators`: each is its own iterator type.
+They do, however, behave the same way: values are produced only when requested, and the iterator is consumed as it is used.
+
+```python
+>>> pairs = zip(['A', 'B'], [1, 2])
+>>> type(pairs)
+<class 'zip'>
+>>> next(pairs)
+('A', 1)
+>>> list(pairs)
+[('B', 2)]
+>>> list(pairs)
+[]
+```
+
+
+[generator expression]: https://docs.python.org/3/reference/expressions.html#generator-expressions
 [generator-iterator]: https://docs.python.org/3/glossary.html#term-generator-iterator
 [how-to-iterator]: https://treyhunner.com/2018/06/how-to-make-an-iterator-in-python/#Generators:_the_easy_way_to_make_an_iterator
 [iterables]: https://wiki.python.org/moin/Iterator
 [iterator]: https://docs.python.org/3.11/glossary.html#term-iterator
+[itertools]: https://docs.python.org/3/library/itertools.html
 [lazy iterator]: https://en.wikipedia.org/wiki/Lazy_evaluation
 [yield expression]: https://docs.python.org/3.11/reference/expressions.html#yield-expressions

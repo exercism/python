@@ -14,5 +14,13 @@
   {
     "url": "https://realpython.com/introduction-to-python-generators/",
     "description": "Real python, introduction to generators and yield"
+  },
+  {
+    "url": "https://docs.python.org/3/reference/expressions.html#generator-expressions",
+    "description": "Official Python docs for generator expressions."
+  },
+  {
+    "url": "https://docs.python.org/3/library/itertools.html",
+    "description": "Official Python docs for the itertools module."
   }
 ]
