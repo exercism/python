@@ -2081,26 +2081,6 @@
         "difficulty": 4
       },
       {
-        "slug": "hangman",
-        "name": "Hangman",
-        "uuid": "adad6be5-855d-4d61-b14a-22e468ba5b44",
-        "practices": [],
-        "prerequisites": [
-          "basics",
-          "bools",
-          "conditionals",
-          "classes",
-          "dicts",
-          "lists",
-          "list-methods",
-          "loops",
-          "numbers",
-          "strings",
-          "string-methods"
-        ],
-        "difficulty": 4
-      },
-      {
         "slug": "go-counting",
         "name": "Go Counting",
         "uuid": "8a9a437d-c967-4ea3-8ecb-6a9ad4380c03",
@@ -2652,6 +2632,15 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3,
+        "status": "deprecated"
+      },
+      {
+        "slug": "hangman",
+        "name": "Hangman",
+        "uuid": "adad6be5-855d-4d61-b14a-22e468ba5b44",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
         "status": "deprecated"
       },
       {
