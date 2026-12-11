@@ -10,7 +10,7 @@ When function `first` is called within function `second`, function `first`'s val
 
 The call stack is a collection of frame objects for all currently active functions.
 If function `apple` has called `orange` and `orange` has called `banana`, then the frame objects for all three functions (_`apple`, `orange`, and `banana`_) will be on the call stack.
-Once function`banana` returns, its frame object will be popped off the call stack and only the frame objects for functions `apple` and `orange` will remain.
+Once function `banana` returns, its frame object will be popped off the call stack and only the frame objects for functions `apple` and `orange` will remain.
 
 ## Traceback
 
@@ -253,7 +253,7 @@ def abreviate(to_abbreviate): # <-- Misspelled function name.  The tests are loo
 ```
 
 
-Running the `acronym.py` file on the site without the proper function name would result in the following error (_note the message on in the final line_):
+Running the `acronym.py` file on the site without the proper function name would result in the following error (_note the message on the final line_):
 
 ```text
 We received the following error when we ran your code:
