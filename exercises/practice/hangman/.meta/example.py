@@ -1,12 +1,13 @@
-STATUS_WIN = 'win'
-STATUS_LOSE = 'lose'
-STATUS_ONGOING = 'ongoing'
+from enum import Enum
 
+
+GameStatus =  Enum('GameStatus', [('WIN', 'win'), ('LOSE', 'lose'), ('ONGOING', 'ongoing')])
 
 class Hangman:
+
     def __init__(self, word):
         self.remaining_guesses = 9
-        self.status = STATUS_ONGOING
+        self.status = GameStatus.ONGOING
         self.word = word
         self.masked_word = ''
         self.guesses = []
@@ -14,7 +15,7 @@ class Hangman:
             self.masked_word += '_'
 
     def guess(self, char):
-        if self.status != STATUS_ONGOING:
+        if self.status != GameStatus.ONGOING:
             raise ValueError('The game has already ended.')
 
         self.update_remaining_guesses(char)
@@ -37,11 +38,11 @@ class Hangman:
 
     def update_status(self):
         if self.masked_word == self.word:
-            self.status = STATUS_WIN
+            self.status = GameStatus.WIN
         elif self.remaining_guesses < 0:
-            self.status = STATUS_LOSE
+            self.status = GameStatus.LOSE
         else:
-            self.status = STATUS_ONGOING
+            self.status = GameStatus.ONGOING
 
     def get_masked_word(self):
         return self.masked_word

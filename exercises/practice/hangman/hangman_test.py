@@ -1,97 +1,102 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/hangman/canonical-data.json
+# File last updated on 2026-12-11
+
 import unittest
-
-import hangman
-from hangman import Hangman
+from hangman import GameStatus, Hangman
 
 
-# Tests adapted from csharp//hangman/HangmanTest.cs
+class HangmanTest(unittest.TestCase):
+    def test_initially_9_failures_are_allowed_and_no_letters_are_guessed(self):
+        game = Hangman("loot")
+        for item in []:
+            game.guess(item)
 
-class HangmanTests(unittest.TestCase):
-    def test_initially_9_failures_are_allowed(self):
-        game = Hangman('foo')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
         self.assertEqual(game.remaining_guesses, 9)
-
-    def test_initially_no_letters_are_guessed(self):
-        game = Hangman('foo')
-
-        self.assertEqual(game.get_masked_word(), '___')
+        self.assertEqual(game.get_status(), GameStatus.ONGOING)
+        self.assertEqual(game.get_masked_word(), "____")
 
     def test_after_10_failures_the_game_is_over(self):
-        game = Hangman('foo')
+        game = Hangman("loot")
+        for item in ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]:
+            game.guess(item)
 
-        for i in range(10):
-            game.guess('x')
+        self.assertEqual(game.remaining_guesses, 0)
+        self.assertEqual(game.get_status(), GameStatus.LOSE)
+        self.assertEqual(game.get_masked_word(), "____")
 
-        self.assertEqual(game.get_status(), hangman.STATUS_LOSE)
-        with self.assertRaises(ValueError) as err:
-            game.guess('x')
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "The game has already ended.")
+    def test_losing_with_several_correct_guesses(self):
+        game = Hangman("loot")
+        for item in ["t", "o", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]:
+            game.guess(item)
+
+        self.assertEqual(game.remaining_guesses, 0)
+        self.assertEqual(game.get_status(), GameStatus.LOSE)
+        self.assertEqual(game.get_masked_word(), "_oot")
 
     def test_feeding_a_correct_letter_removes_underscores(self):
-        game = Hangman('foobar')
+        game = Hangman("loot")
+        for item in ["t"]:
+            game.guess(item)
 
-        game.guess('b')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
         self.assertEqual(game.remaining_guesses, 9)
-        self.assertEqual(game.get_masked_word(), '___b__')
-
-        game.guess('o')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
-        self.assertEqual(game.remaining_guesses, 9)
-        self.assertEqual(game.get_masked_word(), '_oob__')
+        self.assertEqual(game.get_status(), GameStatus.ONGOING)
+        self.assertEqual(game.get_masked_word(), "___t")
 
     def test_feeding_a_correct_letter_twice_counts_as_a_failure(self):
-        game = Hangman('foobar')
+        game = Hangman("loot")
+        for item in ["t", "t"]:
+            game.guess(item)
 
-        game.guess('b')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
-        self.assertEqual(game.remaining_guesses, 9)
-        self.assertEqual(game.get_masked_word(), '___b__')
-
-        game.guess('b')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
         self.assertEqual(game.remaining_guesses, 8)
-        self.assertEqual(game.get_masked_word(), '___b__')
+        self.assertEqual(game.get_status(), GameStatus.ONGOING)
+        self.assertEqual(game.get_masked_word(), "___t")
+
+    def test_guessing_a_repeated_letter_reveals_all_instances(self):
+        game = Hangman("loot")
+        for item in ["t", "t", "o"]:
+            game.guess(item)
+
+        self.assertEqual(game.remaining_guesses, 8)
+        self.assertEqual(game.get_status(), GameStatus.ONGOING)
+        self.assertEqual(game.get_masked_word(), "_oot")
 
     def test_getting_all_the_letters_right_makes_for_a_win(self):
-        game = Hangman('hello')
+        game = Hangman("loot")
+        for item in ["t", "t", "o", "l"]:
+            game.guess(item)
 
-        game.guess('b')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
         self.assertEqual(game.remaining_guesses, 8)
-        self.assertEqual(game.get_masked_word(), '_____')
+        self.assertEqual(game.get_status(), GameStatus.WIN)
+        self.assertEqual(game.get_masked_word(), "loot")
 
-        game.guess('e')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
-        self.assertEqual(game.remaining_guesses, 8)
-        self.assertEqual(game.get_masked_word(), '_e___')
+    def test_winning_on_the_last_guess_is_still_a_win(self):
+        game = Hangman("loot")
+        for item in ["a", "b", "c", "d", "e", "f", "g", "h", "i", "t", "o", "l"]:
+            game.guess(item)
 
-        game.guess('l')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
-        self.assertEqual(game.remaining_guesses, 8)
-        self.assertEqual(game.get_masked_word(), '_ell_')
-
-        game.guess('o')
-        self.assertEqual(game.get_status(), hangman.STATUS_ONGOING)
-        self.assertEqual(game.remaining_guesses, 8)
-        self.assertEqual(game.get_masked_word(), '_ello')
-
-        game.guess('h')
-        self.assertEqual(game.get_status(), hangman.STATUS_WIN)
-        self.assertEqual(game.get_masked_word(), 'hello')
-
-        with self.assertRaises(ValueError) as err:
-            game.guess('x')
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "The game has already ended.")
-
-    def test_winning_on_last_guess_still_counts_as_a_win(self):
-        game = Hangman('aaa')
-        for ch in 'bcdefghij':
-            game.guess(ch)
-        game.guess('a')
         self.assertEqual(game.remaining_guesses, 0)
-        self.assertEqual(game.get_status(), hangman.STATUS_WIN)
-        self.assertEqual(game.get_masked_word(), 'aaa')
+        self.assertEqual(game.get_status(), GameStatus.WIN)
+        self.assertEqual(game.get_masked_word(), "loot")
+
+    def test_guessing_after_a_lose_is_error(self):
+        game = Hangman("loot")
+        with self.assertRaises(ValueError) as err:
+            for item in ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]:
+                game.guess(item)
+
+            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(
+                err.exception.args[0], "You cannot guess after the game is over."
+            )
+
+    def test_guessing_after_a_win_is_error(self):
+        game = Hangman("loot")
+        with self.assertRaises(ValueError) as err:
+            for item in ["t", "o", "l", "l"]:
+                game.guess(item)
+
+            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(
+                err.exception.args[0], "You cannot guess after the game is over."
+            )
