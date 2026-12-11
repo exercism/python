@@ -18,7 +18,7 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
                 game.guess(item)
 
             self.assertEqual(type(err.exception), ValueError)
-            self.assertEqual(err.exception.args[0], "You cannot guess after the game is ov  er.")
+            self.assertEqual(err.exception.args[0], "You cannot guess after the game is over.")
         {%- else %}
         for item in {{ case["input"]["guesses"] }}:
             game.guess(item)

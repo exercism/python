@@ -11,7 +11,7 @@ from save_the_cow import (
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
     def test_{{ case["description"] | to_snake }}(self):
-        game = Hangman("{{ case["input"]["word"] }}")
+        game = SaveTheCow("{{ case["input"]["word"] }}")
 
         {%- if case is error_case %}
         with self.assertRaises(ValueError) as err:
