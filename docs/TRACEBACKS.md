@@ -2,15 +2,15 @@
 
 ## Frame Object
 
-When a function is called, a frame object is created to hold the local variables and arguments passed to a function.
+When a function is called, a frame object is created to hold the local variables and arguments passed into that function.
 When the function returns, the frame object is destroyed.
-When function `B` is called within function `A`, function `B`'s values are put into a frame object, which is then placed on top of function `A`'s frame object on the call stack.
+When function `first` is called within function `second`, function `first`'s values are put into a frame object, which is then placed on top of function `second`'s frame object on the call stack.
 
 ## Call Stack
 
-The call stack is a collection of frame objects for the currently active functions.
-If `function_a` has called `function_b` and `function_b` has called `function_c`, then the frame objects for all three functions will be on the call stack.
-Once function`function_c` returns, its frame object will be popped off the call stack and only the frame objects for functions `function_a` and `function_b` will remain.
+The call stack is a collection of frame objects for all currently active functions.
+If function `apple` has called `orange` and `orange` has called `banana`, then the frame objects for all three functions (_`apple`, `orange`, and `banana`_) will be on the call stack.
+Once function`banana` returns, its frame object will be popped off the call stack and only the frame objects for functions `apple` and `orange` will remain.
 
 ## Traceback
 
@@ -37,40 +37,44 @@ Tracebacks are organized with the most recent call last in the chain, so the pla
 By reading upwards from the final line, we can see how the error was reached:
 
 ```python
-# Code with an error
-def saddle_points(matrix):
-    if not matrix:
-        return []
+# Code with an error input into the Python REPL.
+>>> def saddle_points(matrix):              # <-- <python-input-1>
+...     if not matrix:
+...         return []
+...     if any(len(row) != len(matrix[0]) for row in matrix):
+...         raise ValueError("irregular matrix")
+...     else:
+...         row_maxima = {
+...             (index, eindex, element)
+...             for index, row in enumerate(matrix, start=1)
+...             for index, element in       # <-- index should be "eindex"
+...             enumerate(row, start=1)
+...             if max(row) == element
+...         }
+...         column_minima = {
+...             (eindex, index, element)
+...             for index, col in enumerate(zip(*matrix), start=1)
+...             for eindex, element in enumerate(col, start=1)
+...             if min(col) == element
+...         }
+...         return [{'row': item[0], 'column': item[1]} for item in row_maxima & column_minima]
 
-    if any(len(row) != len(matrix[0]) for row in matrix):
-        raise ValueError("irregular matrix")
-    
-    else:
-        row_maxima = {(index, eindex, element) for index, row in
-                       enumerate(matrix, start=1) for index, element in # <-- index should be "eindex"
-                       enumerate(row, start=1) if max(row) == element}
-
-        column_minima = {(eindex, index, element) for index, col in
-                          enumerate(zip(*matrix), start=1) for eindex, element in
-                          enumerate(col, start=1) if min(col) == element}
-
-    return [{'row': item[0], 'column': item[1]} for
-            item in row_maxima & column_minima]
+>>> saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]]) # <-- <python-input-2>
 
 
-# Stack trace of the error
+# Stack trace after calling the function with the error
 Traceback (most recent call last):
-  File "<python-input-6>", line 1, in <module>
-    saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]])
+  File "<python-input-2>", line 1, in <module>
+    saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]]) # <-- This can't run due to the error.
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<python-input-5>", line 9, in saddle_points # <-- place where error happened.
+  File "<python-input-1>", line 9, in saddle_points # <-- place where the error is in the code.
     row_maxima = {(index, eindex, element) for index, row in
                           ^^^^^^
-NameError: name 'eindex' is not defined # <-- type of error
+NameError: name 'eindex' is not defined # <-- type of error (because of the typo, there is no eindex to iterate over).
 ```
 
-Working backwards from the bottom, we see that the call where the exception happened is on line 9 in `saddle_points`.
-We got there by calling `saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]])` on line 1.
+Working backwards from the bottom, we see that the call where the exception happened is on line 9 in the `saddle_points` function.
+We got there by calling `saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]])`, interpreted as "line 1" of `<python-input-2>` - the second `>>>` line (_`<python-input-1>` is the `saddle_points` function definition in the REPL._).
 
 ## Common Exceptions
 
@@ -84,7 +88,7 @@ For example, there may be an open parenthesis without a matching closing parenth
 
 
 <details>
-<summary>Click here for a a code example.</summary>
+<summary>Click here for a code example.</summary>
 
 
 Running this code:
@@ -128,6 +132,7 @@ E   SyntaxError: '(' was never closed # <-- Type of error.
 
 
 ### `AssertionError`
+
 Python raises an `AssertionError` when an [`assert`][assert] statement fails.
 `assert` [should not be used for input validation][uses-and-abuses-of-assert].
 
@@ -161,10 +166,11 @@ AssertionError # <-- The error (raised by the incorrect line).
 
 </details>
 
-For more details on assert, this [assert-tutorial] is pretty helpful.
+For more details on assert, this [assert tutorial][assert-tutorial] is pretty helpful.
 
 
 ### `AttributeError`
+
 An `AttributeError` is raised when code (or a unit test) tries to access the `attribute` of an `objec`t but that `object` has no such `attribute`.
 For example, `AttributeError` would be raised if a unit test expected a Robot `object` to have a direction `attribute`, but when it tried to access `robot.direction`, it did not exist.
 
@@ -230,6 +236,7 @@ E       AttributeError: 'str' object has no attribute 'lowercase'
 
 
 ### `ImportError`
+
 An `ImportError` is raised when code tries to import something, but Python is unable to do so.
 For example, a unit test for `acronym` does `from acronym import abbreviate`, but the `acronym.py` solution file misspells the function name as "abreviate".
 
@@ -246,9 +253,9 @@ def abreviate(to_abbreviate): # <-- Misspelled function name.  The tests are loo
 ```
 
 
-Running the `acronym.py` file on the site without the proper function name would result in the following error (_note the messing in the final line_):
+Running the `acronym.py` file on the site without the proper function name would result in the following error (_note the message on in the final line_):
 
-```python
+```text
 We received the following error when we ran your code:
 
  ImportError while importing test module '.mnt.exercism-iteration.acronym_test.py'.
@@ -261,6 +268,9 @@ Traceback:
     from acronym import (
 E   ImportError: cannot import name 'abbreviate' from 'acronym' (.mnt.exercism-iteration.acronym.py). Did you mean: 'abreviate'?
 ```
+
+
+</details>
 
 
 ### `IndexError`
@@ -299,7 +309,7 @@ Traceback (most recent call last):
   File "<python-input-2>", line 4, in distance
     if strand_a[number] == strand_b[number]:
                            ~~~~~~~~^^^^^^^^
-IndexError: string index out of range #<-- Strand b doesn't have an index 2.
+IndexError: string index out of range # <-- Strand b doesn't have an index 2.
 ```
 
 
@@ -307,6 +317,7 @@ IndexError: string index out of range #<-- Strand b doesn't have an index 2.
 
 
 ### `KeyError`
+
 Similar to `IndexError`, this exception is raised when using a key to look up a dictionary value but the key is not set in the dictionary.
 
 
@@ -344,6 +355,7 @@ KeyError: 'Q' # <-- No 'Q' key found in the translation dict.
 
 
 ### `TypeError`
+
 Typically, a `TypeError` is raised when the wrong type of data is passed to a function or used in an operation.
 For example, passing a `list` to a function that is expecting to operate on a `string`.
 
@@ -381,6 +393,7 @@ TypeError: can only concatenate str (not "int") to str # <-- Concatenation is no
 
 
 ### `ValueError`
+
 A `ValueError` is usually raised when an invalid value is passed to a function.
 
 
@@ -390,7 +403,7 @@ A `ValueError` is usually raised when an invalid value is passed to a function.
 
 Note, "real" [square roots][square-root] only exist for positive numbers and zero.
 Calling `math.sqrt(-1)` will raise `ValueError` since `-1`  and other negative numbers are not valid values for a square root.
-In (_mathematical_) technical terms, `-1` is not [in the domain of Real Numbers][imaginary-numbers].
+In (_mathematical_) technical terms, `sqrt(-1)` is not [in the domain of Real Numbers][imaginary-numbers].
 
 
 ```python
@@ -434,17 +447,17 @@ To troubleshoot, the calculation is broken up so that the value can be inspected
 def halve_and_quadruple(num):
     print(num)           # <-- Verify the number in is what is expected.  Prints 5.
     print(num / 2)       # <-- We'd like this to be an int, but this prints 2.5! We've found our mistake.
-    print((num / 2) * 4) # <-- # This makes sense, since 2.5 x 4 = 10.0.
+    print((num / 2) * 4) # <-- This makes sense, since 2.5 x 4 = 10.0.
     return (num / 2) * 4
 ```
 
-What the `print()` calls reveal is that we used `/` (_[division always returns a float][division-operator]_) when we should have used `//` (_[floor division operator][floor-division-operator]_).
+What the `print()` calls reveal is that we used `/` (_[division always returns a float][division-operator]_) when we should have used `//` (_the [floor division operator][floor-division-operator]_).
 
 
 ## Logging
 
 The [logging module][logging-module] can be used similarly to `print()`, but is much more powerful.
-What is logged can be configured by the logging severity (e.g., 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'.)
+What is logged can be configured by the logging severity (e.g., `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.)
 A call to the `logging.error` function can pass `True` to the `exc_info` parameter, which will additionally log the stack trace out for you.
 By configuring multiple handlers, logging can write to more than one place with the same logging function.
 
@@ -453,7 +466,7 @@ The details are too much to go into in this document, but you can find good tuto
 - [Basics tutorial][basic-logging-tutorial]
 - [Advanced tutorial][advanced-logging-tutorial]
 - [Recipies and strategies][logging-cookbook]
-- [Building a decorator for fun and profit][logging-decorator]
+- [Building a decorator for fun and profit][logging-decorator] (paid article)
 
 Following is a quick example of logging printed output to the console:
 
@@ -483,10 +496,10 @@ For a persistent log, the logger can be configured to write to a file:
 import logging
 
 
-logging.basicConfig(filename='example.log', level=logging.INFO) # <-- Configures the output file name to example.log. The minimum logging level as INFO
+logging.basicConfig(filename='example.log', level=logging.INFO) # <-- Configures the output file name to example.log and the minimum logging level as INFO.
 
 def halve_and_quadruple(num):
-    logging.info(f" num == {num}")# <-- Prints INFO:root: num == 5 to the example.log file.
+    logging.info(f" num == {num}") # <-- Prints INFO:root: num == 5 to the example.log file.
     return (num // 2) * 4
 ```
 
@@ -536,6 +549,7 @@ If we start reading the Traceback at the bottom (_as we should_) we quickly see 
 >>> print(int_division(2, 1))
 2
 >>> print(int_division(2, '0'))
+
 Traceback (most recent call last):
   File <stdin>, line 11, in <module>
     print(int_division(2, '0'))
