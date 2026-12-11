@@ -9,3 +9,9 @@ class SaveTheCow:
 
     def guess(self):
         pass
+
+    def get_masked_word(self):
+        pass
+
+    def get_status(self):
+        pass
