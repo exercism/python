@@ -1,5 +1,7 @@
 {
-  "authors": [],
+  "authors": [
+    "bethanyg"
+  ],
   "files": {
     "solution": [
       "save_the_cow.py"
