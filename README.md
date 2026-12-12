@@ -14,8 +14,8 @@
 > <h3><mark><b>We are not accepting community contributions at this time.</b></mark></h3>
 > <img align="left" width="95" height="95" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 >
-> We love our community. We're grateful you are interested in improving the Python track.  
-> But our maintainers are **not accepting community contributions at this time.**  
+> We love our community. We're grateful you are interested in improving the Python track. \
+> But our maintainers are **not accepting community contributions at this time.** \
 > If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum][exercism-forum].</b></mark>
 >
 > We're going to change this in the New Year - so make sure to check back!
@@ -32,7 +32,7 @@ This repo holds all the content & support files for Python _exercises_ currently
 <br>
 
 - Track exercises support Python `3.11` - `3.15.2` syntax.
-  Exceptions are noted where they occur.  
+  Exceptions are noted where they occur.
 - Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.15.2`.
 
 <br>
@@ -49,7 +49,7 @@ These two exercise groupings can be found in the track [`config.json`][config-js
 <div>
 <img align="left" height="60" width="85" src="https://user-images.githubusercontent.com/5923094/204436863-2ebf34d1-4b16-486b-9e0a-add36f4c09c1.svg">
 
-<mark>Please take a moment to read our [Code of Conduct][exercism-code-of-conduct].</mark>  
+<mark>Please take a moment to read our [Code of Conduct][exercism-code-of-conduct].</mark> \
 It might also be helpful to look at [Being a Good Community Member][being-a-good-community-member] & [The words that we use][the-words-that-we-use].
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some defined roles in our community: [Contributors][exercism-contributors] **|** [Mentors][exercism-mentors] **|** [Maintainers][exercism-track-maintainers] **|** [Admins][exercism-admins]
@@ -59,23 +59,23 @@ It might also be helpful to look at [Being a Good Community Member][being-a-good
 <br>
 <img align="left" width="90" height="85" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 
-We 💛 our community.  
-<mark>**But our maintainers are not accepting community contributions at this time.**</mark>  
+We 💛 our community. \
+<mark>**But our maintainers are not accepting community contributions at this time.**</mark> \
 Please read this [community blog post][freeing-maintainers] for details.
 
 <br>
 <img align="left" width="95" height="90" src="https://github.com/exercism/website-icons/blob/main/exercises/boutique-suggestions.svg">
 
-Here to suggest a new feature or new exercise?? **Hooray!** &nbsp;🎉  
-We'd love if you did that via our [Community Forum][exercism-forum].  
-Please read [Suggesting Exercise Improvements][suggesting-improvements] & [Chesterton's Fence][chestertons-fence].  
+Here to suggest a new feature or new exercise?? **Hooray!** &nbsp;🎉 \
+We'd love if you did that via our [Community Forum][exercism-forum]. \
+Please read [Suggesting Exercise Improvements][suggesting-improvements] & [Chesterton's Fence][chestertons-fence]. \
 _Thoughtful suggestions will likely result in faster & more enthusiastic responses from volunteers._
 
 <br>
 <img align="left" width="85" height="80" src="https://github.com/exercism/website-icons/blob/main/exercises/word-search.svg">
 
-✨ 🦄 _**Want to jump directly into Exercism specifications & detail?**_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Structure][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation]  
+✨ 🦄 _**Want to jump directly into Exercism specifications & detail?**_ \
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Structure][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation] \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Writing Style Guide][exercism-writing-style] **|** [Markdown Specification][exercism-markdown-specification] **|** [Contributing docs on exercism(dot)org][website-contributing-section]
 
 <br>
