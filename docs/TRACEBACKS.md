@@ -2,27 +2,27 @@
 
 ## Frame Object
 
-When a function is called, a frame object is created to hold the local variables and arguments passed to a function.
-When the function is returns, the frame object is destroyed.
-When function `B` is called within function `A`, function `B`'s values are put into a frame object, which is then placed on top of function `A`'s frame object on the call stack.
+When a function is called, a frame object is created to hold the local variables and arguments passed into that function.
+When the function returns, the frame object is destroyed.
+When function `first` is called within function `second`, function `first`'s values are put into a frame object, which is then placed on top of function `second`'s frame object on the call stack.
 
 ## Call Stack
 
-The call stack is a collection of frame objects for the currently active functions.
-If function `A` has called function `B` and function `B` has called function `C`, then the frame objects for all three functions will be on the call stack.
-Once function `C` returns, then its frame object will be popped off the stack and only the frame objects for functions `A` and `B` will remain on the call stack.
+The call stack is a collection of frame objects for all currently active functions.
+If function `apple` has called `orange` and `orange` has called `banana`, then the frame objects for all three functions (_`apple`, `orange`, and `banana`_) will be on the call stack.
+Once function `banana` returns, its frame object will be popped off the call stack and only the frame objects for functions `apple` and `orange` will remain.
 
 ## Traceback
 
-A Traceback is a report of all the frame objects on the stack at a specific time.
-When a Python program encounters an unhandled exception, it will print the exception message and a Traceback.
+A Traceback is a report of all the frame objects on the call stack at a specific time.
+When a Python program encounters an unhandled exception, it will automatically print the exception message and a Traceback.
 The Traceback will show where the exception was raised and what functions were called leading up to it.
 
 ## How to Read a Traceback
 
-`ValueError` is a common exception.
+A `ValueError` is a common exception.
 
-The following is an example of `ValueError` resulting from trying to assign two variables on the left from only one value on the right:
+The following is an example of a `ValueError` resulting from trying to assign two variables on the left from only one value on the right:
 
 ```python
 >>> first, second = [1]
@@ -33,33 +33,55 @@ ValueError: not enough values to unpack (expected 2, got 1)
 
 ```
 
-Tracebacks are organized with the most recent call is last, so the place to start reading the Traceback is with the exception at the bottom.
-By reading upwards from there, we can see how that statement was reached.
-If we place the offending line in a function and then call the function we see a longer trace:
+Tracebacks are organized with the most recent call last in the chain, so the place to start reading is at the bottom.
+By reading upwards from the final line, we can see how the error was reached:
 
 ```python
->>> def my_func():
-...     first, second = [1]
-...
->>> my_func()
-Traceback (most recent call last):
-  File <stdin>, line 5, in <module>
-    my_func()
-  File <stdin>, line 2, in my_func
-    first, second = [1]
-ValueError: not enough values to unpack (expected 2, got 1)
+# Code with an error input into the Python REPL.
+>>> def saddle_points(matrix):              # <-- <python-input-1>
+...     if not matrix:
+...         return []
+...     if any(len(row) != len(matrix[0]) for row in matrix):
+...         raise ValueError("irregular matrix")
+...     else:
+...         row_maxima = {
+...             (index, eindex, element)
+...             for index, row in enumerate(matrix, start=1)
+...             for index, element in       # <-- index should be "eindex"
+...             enumerate(row, start=1)
+...             if max(row) == element
+...         }
+...         column_minima = {
+...             (eindex, index, element)
+...             for index, col in enumerate(zip(*matrix), start=1)
+...             for eindex, element in enumerate(col, start=1)
+...             if min(col) == element
+...         }
+...         return [{'row': item[0], 'column': item[1]} for item in row_maxima & column_minima]
 
+>>> saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]]) # <-- <python-input-2>
+
+
+# Stack trace after calling the function with the error
+Traceback (most recent call last):
+  File "<python-input-2>", line 1, in <module>
+    saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]]) # <-- This can't run due to the error.
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-input-1>", line 9, in saddle_points # <-- place where the error is in the code.
+    row_maxima = {(index, eindex, element) for index, row in
+                          ^^^^^^
+NameError: name 'eindex' is not defined # <-- type of error (because of the typo, there is no eindex to iterate over).
 ```
 
-Working backwards from the bottom, we see that the call where the exception happened is on line 2 in `my_func`.
-We got there by calling `my_func` on line 5.
+Working backwards from the bottom, we see that the call where the exception happened is on line 9 in the `saddle_points` function.
+We got there by calling `saddle_points([[9, 8, 7], [5, 3, 2], [6, 6, 7]])`, interpreted as "line 1" of `<python-input-2>` - the second `>>>` line (_`<python-input-1>` is the `saddle_points` function definition in the REPL._).
 
 ## Common Exceptions
 
 Python defines over 60 [built-in exception classes][exception-hierarchy].
 Here is a brief overview of some of the more common exceptions and what they indicate.
 
-### **SyntaxError**
+### `SyntaxError`
 
 Python raises a `SyntaxError` when it is unable to understand the code due to invalid syntax.
 For example, there may be an open parenthesis without a matching closing parenthesis.
@@ -74,39 +96,45 @@ Running this code:
 ```python
 def distance(strand_a, strand_b):
     if len(strand_a) != len(strand_b):
-        raise ValueError("Strands must be of equal length."  # This is missing the closing parenthesis
+        raise ValueError("Strands must be of equal length." # <-- This line is missing its closing parenthesis.
 ```
 
-will result in a stack trace similar to this (_note the message on the final line_):
+will result in a stack trace similar to this when tests are run on the site (_note the message on the final line_):
 
 ```
-.usr.local.lib.python3.10.site-packages._pytest.python.py:608: in _importtestmodule
-    mod = import_path(self.path, mode=importmode, root=self.config.rootpath)
-.usr.local.lib.python3.10.site-packages._pytest.pathlib.py:533: in import_path
+  .usr.local.lib.python3.15.site-packages._pytest.python.py:528: in importtestmodule
+    mod = import_path(
+.usr.local.lib.python3.15.site-packages._pytest.pathlib.py:640: in import_path
     importlib.import_module(module_name)
-.usr.local.lib.python3.10.importlib.__init__.py:126: in import_module
+.usr.local.lib.python3.15.importlib.__init__.py:88: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1050: in _gcd_import ???
-<frozen importlib._bootstrap>:1027: in _find_and_load ???
-<frozen importlib._bootstrap>:1006: in _find_and_load_unlocked ???
-<frozen importlib._bootstrap>:688: in _load_unlocked ???
-.usr.local.lib.python3.10.site-packages._pytest.assertion.rewrite.py:168: in exec_module
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1389: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1353: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1249: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:857: in _load_unlocked
+    ???
+.usr.local.lib.python3.15.site-packages._pytest.assertion.rewrite.py:185: in exec_module
     exec(co, module.__dict__)
-.mnt.exercism-iteration.hamming_test.py:3: in <module>
-    from hamming import (  
-E     File ".mnt.exercism-iteration.hamming.py", line 10
+.mnt.exercism-iteration.hamming_test.py:7: in <module> # <-- Actual error starts here. The text above is the code blocked by the error.
+    from hamming import (
+E     File ".mnt.exercism-iteration.hamming.py", line 10 # <-- Line where the error happened.
 E       raise ValueError("Strands must be of equal length."
 E                       ^
-E   SyntaxError: '(' was never closed
+E   SyntaxError: '(' was never closed # <-- Type of error.
 ```
 
 
 </details>
 
 
-### **AssertionError**
-Python raises an `AssertionError` when an `assert` statement (see below) fails.
+### `AssertionError`
 
+Python raises an `AssertionError` when an [`assert`][assert] statement fails.
+`assert` [should not be used for input validation][uses-and-abuses-of-assert].
 
 <details>
 <summary>Click here for a code example.</summary>
@@ -116,7 +144,7 @@ Running this code:
 
 ```python
 def distance(strand_a, strand_b):
-    assert len(strand_a) == len(strand_b)
+    assert len(strand_a) == len(strand_b) # <-- This raises an AssertionError. "assert" should not be used like this.
 
 
 distance("ab", "abc")
@@ -125,22 +153,26 @@ distance("ab", "abc")
 will result in a stack trace similar to this (_note the message on the final line_):
 
 ```
-hamming_test.py:3: in <module>
-    from hamming import (
-hamming.py:5: in <module>
+Traceback (most recent call last):
+  File "<python-input-0>", line 5, in <module> # <-- Call that caused the error.
     distance("ab", "abc")
-hamming.py:2: in distance
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "<python-input-0>", line 2, in distance # <-- Line where the error occured
     assert len(strand_a) == len(strand_b)
-E   AssertionError
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError # <-- The error (raised by the incorrect line).
 ```
 
 
 </details>
 
+For more details on assert, this [assert tutorial][assert-tutorial] is pretty helpful.
 
-### **AttributeError**
-An `AttributeError` is raised when code (or a unit test!) tries to access the attribute of an object but that object has no such attribute.
-For example, a unit test expects a `Robot` object to have a `direction` attribute, but when it tried to access `robot.direction`, it does not exist.
+
+### `AttributeError`
+
+An `AttributeError` is raised when code (or a unit test) tries to access the `attribute` of an `objec`t but that `object` has no such `attribute`.
+For example, `AttributeError` would be raised if a unit test expected a Robot `object` to have a direction `attribute`, but when it tried to access `robot.direction`, it did not exist.
 
 This could also indicate a typo, such as using `"Hello".lowercase()` when the correct syntax is `"Hello".lower()`.
 `"Hello".lowercase()` raises `AttributeError: 'str' object has no attribute 'lowercase'`.
@@ -154,27 +186,21 @@ Running this code:
 
 ```python
 class Robot:
-    def __init__():
-        #note that there is no self.direction listed here
-        self.position = (0, 0)
+    def __init__(): # <-- Note that there is no self.direction listed in this method.
+        self.position = (0, 0) 
         self.orientation = 'SW'
 
-    def forward():
-        pass
-        
-
-robby = Robot
+robby = Robot()
 robby.direction
 ```
 
 will result in a stack trace similar to this (_note the message on the final line_):
 
 ```
-robot_simulator_test.py:3: in <module>
-    from robot_simulator import (
-robot_simulator.py:12: in <module>
+Traceback (most recent call last):
+  File "<python-input-1>", line 12, in <module>
     robby.direction
-E   AttributeError: type object 'Robot' has no attribute 'direction'
+AttributeError: type object 'Robot' has no attribute 'direction'
 ```
 
 
@@ -209,83 +235,94 @@ E       AttributeError: 'str' object has no attribute 'lowercase'
 
 
 
-### **ImportError**
+### `ImportError`
+
 An `ImportError` is raised when code tries to import something, but Python is unable to do so.
-For example, a unit test for `Guidos Gorgeous Lasagna` does `from lasagna import bake_time_remaining`, but the `lasgana.py` solution file might not define `bake_time_remaining`.
+For example, a unit test for `acronym` does `from acronym import abbreviate`, but the `acronym.py` solution file misspells the function name as "abreviate".
 
 
 <details>
-<summary>Click here for code example</summary>
-
-
-Running the `lasgana.py` file without the defined function would result in the following error:
+<summary>Click here for a code example</summary>
 
 ```python
+def abreviate(to_abbreviate): # <-- Misspelled function name.  The tests are looking for "abbreviate".
+    phrase = to_abbreviate.replace("_", " ").replace("-", " ").upper().split()
+    acronym = reduce(lambda start, word: start + word[0], phrase, "") 
+    
+    return acronym
+```
+
+
+Running the `acronym.py` file on the site without the proper function name would result in the following error (_note the message on the final line_):
+
+```text
 We received the following error when we ran your code:
 
-  ImportError while importing test module '.mnt.exercism-iteration.lasagna_test.py'.
+ ImportError while importing test module '.mnt.exercism-iteration.acronym_test.py'.
 Hint: make sure your test modules.packages have valid Python names.
-
 Traceback:
-.mnt.exercism-iteration.lasagna_test.py:6: in <module>
-    from lasagna import (EXPECTED_BAKE_TIME,
-E   ImportError: cannot import name 'bake_time_remaining' from 'lasagna' (.mnt.exercism-iteration.lasagna.py)
-
-During handling of the above exception, another exception occurred:
-.usr.local.lib.python3.10.importlib.__init__.py:126: in import_module
+.usr.local.lib.python3.15.importlib.__init__.py:88: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
-.mnt.exercism-iteration.lasagna_test.py:23: in <module>
-    raise ImportError("In your 'lasagna.py' file, we can not find or import the"
-
-E   ImportError: In your 'lasagna.py' file, we can not find or import the function named 'bake_time_remaining()'. Did you mis-name or forget to define it?
-
-### **IndexError**
-
-Python raises an `IndexError` when an invalid index is used to look up a value in a sequence.
-This often indicates the index is not computed properly and is often an off-by-one error.
-
-
-<details>
-<summary>Click here for code example</summary>
-
-
-Consider the following code.
-
-```python
-def distance(strand_a, strand_b):
-    same = 0
-    for i in range(len(strand_a)):
-        if strand_a[i] == strand_b[i]:
-            same += 1
-    return same
-
-
-distance("abc", "ab")  # Note the first strand is longer than the second strand.
-```
-
-Running that code will result in an error similar to this one.
-(_Note the last line._)
-
-```
-hamming_test.py:3: in <module>
-    from hamming import (
-hamming.py:9: in <module>
-    distance("abc", "ab")  # Note the first strand is longer than the second strand.
-hamming.py:4: in distance
-    if strand_a[i] == strand_b[i]:
-E   IndexError: string index out of range
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.mnt.exercism-iteration.acronym_test.py:7: in <module>
+    from acronym import (
+E   ImportError: cannot import name 'abbreviate' from 'acronym' (.mnt.exercism-iteration.acronym.py). Did you mean: 'abreviate'?
 ```
 
 
 </details>
 
 
-### **KeyError**
+### `IndexError`
+
+Python raises an `IndexError` when an invalid index is used to look up a value in a sequence.
+This often indicates that the index is not computed properly and is often an off-by-one error.
+
+
+<details>
+<summary>Click here for a code example</summary>
+
+
+Consider the following code:
+
+```python
+def distance(strand_a, strand_b):
+    same = 0
+    for number in range(len(strand_a)):
+        if strand_a[number] == strand_b[number]:
+            same += 1
+    return same
+
+
+distance("abc", "ab")  # <-- Note the first strand is longer than the second strand.
+```
+
+
+Running that code will result in an error similar to this one (_note the last line_):
+
+
+```
+Traceback (most recent call last):
+  File "<python-input-2>", line 9, in <module>
+    distance("abc", "ab")  # <-- Note the first strand is longer than the second strand.
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "<python-input-2>", line 4, in distance
+    if strand_a[number] == strand_b[number]:
+                           ~~~~~~~~^^^^^^^^
+IndexError: string index out of range # <-- Strand b doesn't have an index 2.
+```
+
+
+</details>
+
+
+### `KeyError`
+
 Similar to `IndexError`, this exception is raised when using a key to look up a dictionary value but the key is not set in the dictionary.
 
 
 <details>
-<summary>Click here for code example</summary>
+<summary>Click here for a code example</summary>
 
 
 Consider the following code.
@@ -296,72 +333,77 @@ def to_rna(dna_letter):
     return translation[dna_letter]
 
 
-print(to_rna("Q"))  # Note, "Q" is not in the translation.
+print(to_rna("Q"))  # <-- Note, "Q" is not in the translation dictionary.
 ```
 
-Running that code will result in an error similar to this one.
-(_Note the last line._)
+
+Running that code will result in an error similar to this one (_note the last line_):
+
 
 ```
-rna_transcription_test.py:3: in <module>
-    from rna_transcription import to_rna
-rna_transcription.py:6: in <module>
-    print(to_rna("Q"))
-rna_transcription.py:3: in to_rna
+Traceback (most recent call last):
+  File "<python-input-3>", line 6, in <module>
+    print(to_rna("Q"))  # <-- Note, "Q" is not in the translation dictionary.
+          ~~~~~~^^^^^
+  File "<python-input-3>", line 3, in to_rna
     return translation[dna_letter]
-E   KeyError: 'Q'
+           ~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'Q' # <-- No 'Q' key found in the translation dict.
 ```
 
 </details>
 
 
-### **TypeError**
+### `TypeError`
+
 Typically, a `TypeError` is raised when the wrong type of data is passed to a function or used in an operation.
+For example, passing a `list` to a function that is expecting to operate on a `string`.
 
 
 
 <details>
-<summary>Click here for code example</summary>
+<summary>Click here for a code example</summary>
 
 
 Consider the following code.
 
 ```python
-def hello(name):  # This function expects a string.
-    return 'Hello, ' + name + '!'
+def hello(name):  # <-- This function expects a string.
+    return 'Hello, ' + name + '!' # <-- It is using string concatenation.
 
 
-print(hello(100))  # 100 is not a string.
+print(hello(100))  # <-- 100 is a number.  You cannot concatenate a string to a number.
 ```
 
-Running that code will result in an error similar to this one.
-(_Note the last line._)
+Running that code will result in an error similar to this one (_note the last line_):
 
 ```
-hello_world_test.py:3: in <module>
-    import hello_world
-hello_world.py:5: in <module>
-    print(hello(100))
-hello_world.py:2: in hello
-    return 'Hello, ' + name + '!'
-E   TypeError: can only concatenate str (not "int") to str
+Traceback (most recent call last):
+  File "<python-input-6>", line 5, in <module>
+    print(hello(100))  # <-- 100 is a number.  You cannot concatenate a string to a number.
+          ~~~~~^^^^^
+  File "<python-input-6>", line 2, in hello
+    return 'Hello, ' + name + '!' # <-- It is using string concatenation.
+           ~~~~~~~~~~^~~~~~
+TypeError: can only concatenate str (not "int") to str # <-- Concatenation is not supported between str and int. 
 ```
 
 
 </details>
 
 
-### **ValueError**
-A `ValueError` is usually raised when an invalid value is passed to function.
+### `ValueError`
+
+A `ValueError` is usually raised when an invalid value is passed to a function.
 
 
 <details>
-<summary>Click here for code example</summary>
+<summary>Click here for a code example</summary>
 
 
-Note, real square roots only exist for positive numbers.
-Calling `math.sqrt(-1)` will raise `ValueError: math domain error` since `-1` is not a valid value for a square root.
-In (mathematical) technical terms, -1 is not in the domain of square roots.
+Note, "real" [square roots][square-root] only exist for positive numbers and zero.
+Calling `math.sqrt(-1)` will raise `ValueError` since `-1`  and other negative numbers are not valid values for a square root.
+In (_mathematical_) technical terms, `sqrt(-1)` is not [in the domain of Real Numbers][imaginary-numbers].
 
 
 ```python
@@ -370,94 +412,99 @@ import math
 math.sqrt(-1)
 ```
 
-Running that code will result in an error similar to this one.
-(_Note the last line._)
+Running that code will result in an error similar to this one  (_note the last line_):
 
 ```
-square_root_test.py:3: in <module>
-    from square_root import (
-square_root.py:3: in <module>
+Traceback (most recent call last):
+  File "<python-input-7>", line 3, in <module>
     math.sqrt(-1)
-E   ValueError: math domain error
+    ~~~~~~~~~^^^^
+ValueError: expected a nonnegative input, got -1.0
 ```
 
 
 </details>
 
 
-## Using the `print` function
+## Using `print()`
 
 Sometimes an error is not being raised, but a value is not what is expected.
 This can be especially perplexing if the value is the result of a chain of calculations.
-In such a situation it can be helpful to look at the value at each step to see which step is the one that isn't behaving as expected.
-The [print][print] function can be used for printing the value to the console.
-The following is an example of a function that doesn't return the value expected:
+When this happens, it can be helpful to look at the value at each step of the chain to find which step isn't behaving as expected.
+[`print()`][print] can be used to output the value to the console.
+The following is an example of a function that doesn't return an expected value:
 
 ```python
-# the intent is to pass an integer to this function and get an integer back
-def halve_and_quadruple(num):
+def halve_and_quadruple(num): # <-- The intent is to pass an integer, and get an integer back.
     return (num / 2) * 4
 ```
 
-When the function is passed `5`, the expected value is `8`, but it it returns `10.0`.
-To troubleshoot, the calculating is broken up so that the value can be inspected at every step.
+When the function above is passed `5`, the expected value is `8`, but instead it returns `10.0`.
+To troubleshoot, the calculation is broken up so that the value can be inspected at every step:
+
 
 ```python
-# the intent is to pass an integer to this function and get an integer back
 def halve_and_quadruple(num):
-    # verify the number in is what is expected
-    # prints 5
-    print(num)
-    # we want the int divided by an integer to be an integer
-    # but this prints 2.5! We've found our mistake.
-    print(num / 2)
-    # this makes sense, since 2.5 x 4 = 10.0
-    print((num / 2) * 4)
+    print(num)           # <-- Verify the number in is what is expected.  Prints 5.
+    print(num / 2)       # <-- We'd like this to be an int, but this prints 2.5! We've found our mistake.
+    print((num / 2) * 4) # <-- This makes sense, since 2.5 x 4 = 10.0.
     return (num / 2) * 4
+```
 
-What the `print` calls revealed is that we used `/` when we should have used `//`, the [floor division operator][floor division operator].
+What the `print()` calls reveal is that we used `/` (_[division always returns a float][division-operator]_) when we should have used `//` (_the [floor division operator][floor-division-operator]_).
+
 
 ## Logging
 
-[Logging][logging] can be used similarly to `print`, but it is more powerful.
-What is logged can be configured by the logging severity (e.g., 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'.)
-A call to the `logging.error` function can pass `True` to the `exc_info` parameter, which will additionally log the stack trace.
+The [logging module][logging-module] can be used similarly to `print()`, but is much more powerful.
+What is logged can be configured by the logging severity (e.g., `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.)
+A call to the `logging.error` function can pass `True` to the `exc_info` parameter, which will additionally log the stack trace out for you.
 By configuring multiple handlers, logging can write to more than one place with the same logging function.
 
-Following is an example of logging printed to the console:
+The details are too much to go into in this document, but you can find good tutorials for the module:
+
+- [Basics tutorial][basic-logging-tutorial]
+- [Advanced tutorial][advanced-logging-tutorial]
+- [Recipies and strategies][logging-cookbook]
+- [Building a decorator for fun and profit][logging-decorator] (paid article)
+
+Following is a quick example of logging printed output to the console:
 
 ```python
+import logging
 
->>> import logging
->>>
->>> # configures minimum logging level as INFO
->>> logging.basicConfig(level=logging.INFO)
->>>
->>> def halve_and_quadruple(num):
-...     # prints INFO:root: num == 5
-...     logging.info(f" num == {num}")
-...     return (num // 2) * 4
-...
->>> print(halve_and_quadruple(5))
+logging.basicConfig(level=logging.INFO) # <-- Configures minimum logging level as INFO.
 
+def halve_and_quadruple(num): 
+    logging.info(f" num == {num}")
+    return (num // 2) * 4
+    
+print(halve_and_quadruple(5))
 ```
 
 The level is configured as `INFO` because the default level is `WARNING`.
-For a persistent log, the logger can be configured to write to a file, like so:
+Running this will result in the following console output:
 
 ```python
->>> import logging
-...
->>> # configures the output file name to example.log, and the minimum logging level as INFO
->>> logging.basicConfig(filename='example.log', level=logging.INFO)
-...
-... def halve_and_quadruple(num):
-...     # prints INFO:root: num == 5 to the example.log file
-...     logging.info(f" num == {num}")
-...     return (num // 2) * 4
-...
->>> print(halve_and_quadruple(5))
+INFO:root: num == 5
+8
 ```
+
+For a persistent log, the logger can be configured to write to a file:
+
+```python
+import logging
+
+
+logging.basicConfig(filename='example.log', level=logging.INFO) # <-- Configures the output file name to example.log and the minimum logging level as INFO.
+
+def halve_and_quadruple(num):
+    logging.info(f" num == {num}") # <-- Prints INFO:root: num == 5 to the example.log file.
+    return (num // 2) * 4
+```
+
+`print(halve_and_quadruple(5))` will then write `INFO:root: num == 5` to the `example.log` file.
+
 
 ## assert
 
@@ -484,10 +531,9 @@ Traceback (most recent call last):
     assert divisor != 0, "divisor must not be 0"
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: divisor must not be 0
-
 ```
 
-If we start reading the Traceback at the bottom (as we should) we quickly see the problem is that `0` should not be passed as the `divisor`.
+If we start reading the Traceback at the bottom (_as we should_) we quickly see the problem is that `0` should not be passed as the `divisor`.
 
 `assert` can also be used to test that a value is of the expected type:
 
@@ -503,6 +549,7 @@ If we start reading the Traceback at the bottom (as we should) we quickly see th
 >>> print(int_division(2, 1))
 2
 >>> print(int_division(2, '0'))
+
 Traceback (most recent call last):
   File <stdin>, line 11, in <module>
     print(int_division(2, '0'))
@@ -513,125 +560,42 @@ Traceback (most recent call last):
 AssertionError: divisor must be a number
 ```
 
-Once a bug is identified, consider replacing the `assert` with error handling.
+Once a bug is identified, the `assert` should be replaced with proper error handling.
 This is because all `assert` statements can be disabled through running Python with the `-O` or `-OO` options, or from setting the `PYTHONOPTIMIZE` environment variable to `1` or `2`.
 Setting `PYTHONOPTIMIZE` to `1` is equivalent to running Python with the `-O` option, which disables assertions.
 Setting `PYTHONOPTIMIZE` to `2` is equivalent to running Python with the `-OO` option, which both disables assertions and removes docstrings from the bytcode.
 Reducing bytecode is one way to make the code run faster.
 
+
 ## Python Debugger
 
-Python has a built in debugger, [pdb][pdb].
-It can be used to step through code and inspect variables.
+Python has a builtin debugger, [pdb][pdb].
+It can be used to step through code line-by-line and inspect variables.
 You can also set breakpoints with it.
-To get started you have to first `import pdb` and then call `pdb.set_trace()` where you want to start debugging:
 
-```python
-import pdb
+For details and tips see:
 
-def add(num1, num2):
-    return num1 + num2
+- [pdb module][pdb]
+- [pdb at Real Python][pdb-real-python]
+- [ipdb: an enhanced pdb][ipdb-betterstack]
+- [pdb and pytest][pdb-pytest-capital-one]
 
-pdb.set_trace()
-sum = add(1,5)
-print(sum)
-```
-
-Running this code will give you a pdb prompt where you can type in commands.
-Write `help` to get a list of commands.
-The most common ones are `step` which steps into a function called at that line.
-`next` steps over a function call and move to the next line. `where` tells you which line you are on.
-Some other useful commands are `whatis <variable>` which tells you the type of a variable and `print(<variable>)` which prints the value of a variable.
-You can also just use `<variable>` to print the value of a variable.
-Another command is `jump <line number>` which jumps to a specific line number.
-
-Here is a small example of how to use the debugger based on the code earlier.
-Note that for this and following examples, MacOS or Linux platforms would have file paths using forward slashes:
-
-```python
->>> python pdb.py
-... > c:\pdb.py(7)<module>()
-... -> sum = add(1,5)
-... (Pdb)
->>> step
-... > c:\pdb.py(3)add()
-... -> def add(num1, num2):
-... (Pdb)
->>> whatis num1
-... <class 'int'>
->>> print(num2)
-... 5
->>> next
-... > c:\pdb.py(4)add()
-... -> return num1 + num2
-... (Pdb)
->>> jump 3
-... > c:\pdb.py(3)add()
-... -> def add(num1, num2):
-... (Pdb)
-```
-
-Breakpoints are set up by `break <filename>:<line number> <condition>` where the condition is an optional condition that has to be true for the breakpoint to be hit.
-You can simply write `break` to get a list of the breakpoints you have set.
-To disable a breakpoint you can write `disable <breakpoint number>`.
-To enable a breakpoint you can write `enable <breakpoint number>`.
-To delete a breakpoint you can write `clear <breakpoint number>`.
-To continue execution you can write `continue` or `c`. To exit the debugger you can write `quit` or `q`.
-
-Here is an example of how to use the above debugger commands based on the code earlier:
-
-```python
->>> python pdb.py
-... > c:\pdb.py(7)<module>()
-... -> sum = add(1,5)
-... (Pdb)
->>> break
-...
->>> break pdb:4
-... Breakpoint 1 at c:\pdb.py:4
->>> break
-... Num Type         Disp Enb   Where
-... 2   breakpoint   keep yes   at c:\pdb.py:4
->>> c # continue
-... > c:\pdn.py(4)add()
-... -> return num1 + num2
->>> disable break 1
-... Disabled breakpoint 1 at c:\pdb.py:4
->>> break
-... Num Type         Disp Enb   Where
-... 1   breakpoint   keep no    at c:\pdb.py:4
-...         breakpoint already hit 1 time
->>> clear break 1
-... Deleted breakpoint 1 at c:\pdb.py:4
->>> break
-...
-```
-
-In Python 3.7+ there is an easier way to create breakpoints.
-Simply writing `breakpoint()` where needed will create one.
-
-```python
-def add(num1, num2):
-    breakpoint()
-    return num1 + num2
-
-breakpoint()
-sum = add(1,5)
-print(sum)
-```
-
-```python
->>> python pdb.py
-... > c:\pdb.py(7)<module>()
-... -> sum = add(1,5)
-... (Pdb)
->>> c # continue
-... > c:\pdb.py(5)add()
-... -> return num1 + num2
-```
-
-[assert]: https://realpython.com/python-assert-statement/
+[advanced-logging-tutorial]: https://docs.python.org/3/howto/logging.html#logging-advanced-tutorial
+[assert-tutorial]: https://dbader.org/blog/python-assert-tutorial
+[assert]: https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement
 [assertionerror]: https://www.geeksforgeeks.org/python-assertion-error/
-[print]: https://www.w3schools.com/python/ref_func_print.asp
-[pdb]: https://www.geeksforgeeks.org/python-debugger-python-pdb/
+[basic-logging-tutorial]: https://docs.python.org/3/howto/logging.html#basic-logging-tutorial
+[division-operator]: https://docs.python.org/3/tutorial/introduction.html#numbers
 [exception-hierarchy]: https://docs.python.org/3/library/exceptions.html#exception-hierarchy
+[floor-division-operator]: https://docs.python.org/3/glossary.html#term-floor-division
+[imaginary-numbers]: https://en.wikipedia.org/wiki/Imaginary_unit#Terminology
+[ipdb-betterstack]: https://betterstack.com/community/guides/scaling-python/python-debugging/
+[logging-cookbook]: https://docs.python.org/3/howto/logging-cookbook.html#logging-cookbook
+[logging-decorator]: https://www.pythonpapers.com/p/python-101-creating-a-logging-decorator
+[logging-module]: https://docs.python.org/3/library/logging.html#module-logging
+[pdb-pytest-capital-one]: https://www.capitalone.com/tech/software-engineering/how-to-use-python-debugger-pdb/
+[pdb-real-python]: https://realpython.com/python-debugging-pdb/
+[pdb]: https://docs.python.org/3/library/pdb.html#module-pdb
+[print]: https://docs.python.org/3/builtins/functions.html#print
+[square-root]: https://en.wikipedia.org/wiki/Square_root
+[uses-and-abuses-of-assert]: https://nocomplexity.com/stop-using-assert/
