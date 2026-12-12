@@ -3,7 +3,6 @@
 # Exercism Python Track
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Python 3.15 Powered | Exercism-Built](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.15%20Powered)][exercism-website]
-&nbsp;&nbsp;[![Discourse topics](https://img.shields.io/discourse/topics?color=8A08E6&label=Connect%20&labelColor=FFDF58&logo=Discourse&logoColor=8A08E6&server=https%3A%2F%2Fforum.exercism.org&style=social)][exercism-forum]
 &nbsp;&nbsp;[![Build Status](https://github.com/exercism/python/workflows/Exercises%20check/badge.svg)](https://github.com/exercism/python/actions?query=workflow%3A%22Exercises+check%22)
 &nbsp;&nbsp;[![Contributions PAUSED](https://img.shields.io/badge/PAUSED-ffd141?labelColor=3D454D&label=Contributions)][freeing-maintainers]
 
@@ -66,7 +65,7 @@ Please read this [community blog post][freeing-maintainers] for details.
 <br>
 <img align="left" width="95" height="90" src="https://github.com/exercism/website-icons/blob/main/exercises/boutique-suggestions.svg">
 
-Here to suggest a new feature or new exercise?? **Hooray!** &nbsp;🎉 \
+Here to suggest a new feature or new exercise? **Hooray!** 🎉 \
 We'd love if you did that via our [Community Forum][exercism-forum]. \
 Please read [Suggesting Exercise Improvements][suggesting-improvements] & [Chesterton's Fence][chestertons-fence]. \
 _Thoughtful suggestions will likely result in faster & more enthusiastic responses from volunteers._
@@ -75,8 +74,8 @@ _Thoughtful suggestions will likely result in faster & more enthusiastic respons
 <img align="left" width="85" height="80" src="https://github.com/exercism/website-icons/blob/main/exercises/word-search.svg">
 
 ✨ 🦄 _**Want to jump directly into Exercism specifications & detail?**_ \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Structure][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation] \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Writing Style Guide][exercism-writing-style] **|** [Markdown Specification][exercism-markdown-specification] **|** [Contributing docs on exercism(dot)org][website-contributing-section]
+[Structure][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation] \
+[Writing Style Guide][exercism-writing-style] **|** [Markdown Specification][exercism-markdown-specification] **|** [Contributing docs on exercism(dot)org][website-contributing-section]
 
 <br>
 <br>
