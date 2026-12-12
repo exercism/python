@@ -31,7 +31,7 @@ This repo holds all the content & support files for Python _exercises_ currently
 <br>
 
 🔹 &nbsp;&nbsp;Track exercises support Python `3.11` - `3.15.2` syntax.
-&nbsp;Exceptions are noted where they occur.  
+&nbsp;Exceptions are noted where they occur. \
 🔹 &nbsp;&nbsp;Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.15.2`.
 
 
