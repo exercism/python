@@ -1,0 +1,15 @@
+{
+  "authors": ["bethanyg"],
+  "files": {
+    "solution": [
+      "micro_blog.py"
+    ],
+    "test": [
+      "micro_blog_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Implement a micro-blog by truncating input strings to 5 characters."
+}
