@@ -25,7 +25,7 @@ import re
 from collections import Counter
 
 def count_words(sentence):
-    conditions = re.compile(r"[\s_,\"]+")
+    conditions = re.compile(r'[\s_,"]+')
     words = (re.sub(r'\A\W+', '', re.sub(r'\W+\Z', '', word))
              for word in conditions.split(sentence.lower()) if word)
 

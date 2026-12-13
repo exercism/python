@@ -108,7 +108,7 @@ If there is a word left after the `str.strip()` operation, it is added to the `c
 For more information, read the [`str.replace()` with Dictionary][approach-str-replace-with-dict] approach.
 
 
-## Approach: `str.replace()` and `comprehensions`
+## Approach: `str.replace()` with Comprehensions
 
 ```python
 IGNORE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
@@ -214,7 +214,7 @@ import re
 from collections import Counter
 
 def count_words(sentence):
-    conditions = re.compile(r"[\s_,\"]+")
+    conditions = re.compile(r'[\s_,"]+')
     words = (re.sub(r'\A\W+', '', re.sub(r'\W+\Z', '', word))
              for word in conditions.split(sentence.lower()) if word)
 
@@ -281,9 +281,9 @@ For more information, read the [`filter()` with `collections.Counter()`][approac
 
 ## Which approach to use?
 
-The most performant of these approaches is __ for longer text, and __ for smaller text. Memory-wise, ___ has the least overhead.
+The most performant of these approaches is [`filter()` with `collections.Counter()`][approach-filter-with-counter] for longer text, and [`str.replace()` with Dictionary][approach-str-replace-with-dict] for smaller text.
 
-Overall, using `str.replace()` with a `collections.Counter()` or `dict` might be the most readable to those unfamiliar with regex, and iterating through the string might be more readable to those not familiar with Python.
+Overall, using `str.replace()` with a `dict` or `collections.Counter()` might be the most readable to those unfamiliar with regex, and iterating through the string might be more readable to those not familiar with Python.
 
 To compare the performance and other tradeoffs of the approaches, take a look at the [performance article][article-performance].
 
