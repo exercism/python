@@ -54,28 +54,28 @@ A complex regular expression that involves backtracking can also be much slower 
 ## Approach: String Iteration with `dict.get()` or `dict.setdefault()`
 
 ```python
-def count_words(sentence):
-    sentence = sentence.lower() + '\n' # Lowercase the sentence and add a line feed to it.
-    word_list = {}
+def count_words(phrase):
+    phrase = phrase.lower() + '\n' # Lowercase the phrase and add a line feed to it.
+    word_counts = {}
     new_word = ''
 
-    for pos, value in enumerate(sentence): # enumerate() hands back both index and value
+    for pos, value in enumerate(phrase): # enumerate() hands back both index and value
         if value.isalpha() or value.isdigit():
             new_word += value
-        elif new_word and value == "'" and sentence[pos + 1].isalpha():
+        elif new_word and value == "'" and phrase[pos + 1].isalpha():
             new_word += value
         elif new_word:
-            word_list[new_word] = word_list.get(new_word, 0) + 1
+            word_counts[new_word] = word_counts.get(new_word, 0) + 1
             new_word = ''
 
-    return word_list
+    return word_counts
 ```
 
-This approach avoids splitting the phrase into a word list by iterating over each _code point_ in the sentence to determine if it belongs in a valid word (_only letters and numbers are allowed_).
+This approach avoids splitting the phrase into a word list by iterating over each _code point_ in the phrase to determine if it belongs in a valid word (_only letters and numbers are allowed_).
 As each valid word is built up, it is added to the dictionary.
 
-Using `word_list.get()` allows for setting newly added words to value 1 while incrementing values for words already added to the dictionary.
-Once added to the dictionary, the variable `new_word` is reset to empty, ready for the next word.
+Using `word_counts.get()` allows for setting newly added words to value 1 while incrementing values for words already added to the dictionary.
+Once added to the dictionary, the variable `new_word` is reset to an empty string, ready for the next word.
 
 For more details, see the [String iteration with Dictionary Methods][approach-string-iteration-with-dict] approach.
 
