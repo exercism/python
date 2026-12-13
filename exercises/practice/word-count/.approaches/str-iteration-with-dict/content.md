@@ -44,6 +44,14 @@ Due to `and` [short-circuiting][short-circuiting], `phrase[pos + 1]` is never ac
 
 Once the loop ends, the accumulated `word_counts` dictionary is returned.
 
+~~~~exercism/note
+Though the above solution uses [`dict.get()`][dict-get] to insert and increment the word counts, either [`dict.setdefault()`][dict-setdefault] or an `if`/`else` construct could be used instead.
+See [this section for more detail][dict-get-vs-dict-setdefault].
+
+[dict-get-vs-dict-setdefault]: https://exercism.org/tracks/python/exercises/word-count/approaches/str-replace-with-dict#h-dictget-vs-dictsetdefault
+[dict-get]: https://docs.python.org/3/builtins/stdtypes.html#dict.get
+[dict-setdefault]: https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault
+~~~~
 
 [builtin-enumerate]: https://docs.python.org/3/builtins/functions.html#enumerate
 [exception-indexerror]: https://docs.python.org/3/builtins/exceptions.html#IndexError

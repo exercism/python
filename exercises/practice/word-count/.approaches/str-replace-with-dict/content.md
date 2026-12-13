@@ -28,6 +28,9 @@ Whitespace does not need to be stripped in this step, as `str.split()` with no a
 
 If there is a word left after the `str.strip()` operation, one occurrence of that word is recorded in the `counts` dictionary.
 
+
+## `dict.get()` vs `dict.setdefault()`
+
 Although the above solution uses [`dict.get()`][dict-get] to insert and increment the word counts, [`dict.setdefault()`][dict-setdefault] would work as well:
 
 ```python
