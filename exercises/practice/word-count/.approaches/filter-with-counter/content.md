@@ -49,7 +49,28 @@ def count_words(sentence):
 
 However, this has extra overhead from calling `strip()` twice and is debatably less readable.
 
+## Variation 2
 
+Alternatively, you could avoid the overhead by using [`:=`, the assignment operator][assignment-expression] (also known as the walrus operator):
+
+```python
+from collections import Counter
+from string import punctuation
+
+def count_words(sentence):
+    return Counter(
+        stripped
+        for word in sentence
+            .lower()
+            .replace("_", " ")
+            .replace(",", " ")
+            .split()
+        if (stripped := word.strip(punctuation))
+    )
+```
+
+
+[assignment-expression]: https://docs.python.org/3/reference/expressions.html#assignment-expressions
 [builtin-filter]: https://docs.python.org/3/builtins/functions.html#filter
 [collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter
 [collections-module]: https://docs.python.org/3/library/collections.html
