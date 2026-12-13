@@ -5,6 +5,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Python 3.15 Powered | Exercism-Built](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.15%20Powered)][exercism-website]
 &nbsp;&nbsp;[![Build Status](https://github.com/exercism/python/workflows/Exercises%20check/badge.svg)](https://github.com/exercism/python/actions?query=workflow%3A%22Exercises+check%22)
 &nbsp;&nbsp;[![Contributions PAUSED](https://img.shields.io/badge/PAUSED-ffd141?labelColor=3D454D&label=Contributions)][freeing-maintainers]
+&nbsp;&nbsp;[![Exercism_Forum](https://img.shields.io/badge/on%20our%20Forum-920bf6?logo=exercism&logoColor=ffffff&labelColor=414952&label=Connect)](https://exercism.org/forum)
 
 
 <br>
