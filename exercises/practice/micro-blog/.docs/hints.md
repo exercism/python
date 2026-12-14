@@ -5,7 +5,8 @@
 **Remember**: There is a [difference between what human readers _interpret_ as 5 characters, and what computers interpret as the elements of a string][how-unicode-actually-works].
 This means that the codepoint-based [string methods][string-methods-in-python], [common sequence operations][sequence-operations-in-python], and [builtin functions][python-builtins] such as `len()`, do not "just work" to measure, segment, or slice certain Unicode strings.
 
-- This exercise expects you are working with Python 3.15.2 or above. [What's new in `Python 3.15.2`][whats-new-in-3.15.2].
+- This exercise expects you are working with Python 3.15.2 or above.
+  See [what's new in `Python 3.15.2`][whats-new-in-3.15.2].
 - Python 3.15.2 introduces [`unicodedata.iter_graphemes()`][iter-graphemes], among other tools for working with Unicode.
 - `unicodedata.iter_graphemes()` **_returns an iterator over the graphemes in a given string_**.
 - An iterator needs to be **_unpacked_** or processed to yield its content.

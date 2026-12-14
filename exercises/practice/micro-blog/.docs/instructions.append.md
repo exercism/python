@@ -22,7 +22,7 @@ For additional information, see:
 
 While it is _possible_ to solve this in earlier versions of Python, it is very  difficult to do so without a third party library.
 
-Should you want to take on the challenge of manual parsing without using 3rd-party libraries or Python `3..15..2`, the following resources might be helpful:
+Should you want to take on the challenge of manual parsing without using 3rd-party libraries or Python `3.15.2`, the following resources might be helpful:
 
 - [Unicode Text Segmentation][unicode-text-segmentation]
 - [Let's Stop Ascribing Meaning to Code Points][no-meaning-codepoints]
