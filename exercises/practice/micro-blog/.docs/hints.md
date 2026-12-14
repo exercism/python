@@ -9,6 +9,7 @@ This means that the codepoint-based [string methods][string-methods-in-python], 
   See [what's new in `Python 3.15.2`][whats-new-in-3.15.2].
 - Python 3.15.2 introduces [`unicodedata.iter_graphemes()`][iter-graphemes], among other tools for working with Unicode.
 - `unicodedata.iter_graphemes()` **_returns an iterator over the graphemes in a given string_**.
+  (Note that the `start` and `end` parameters of the function only specify a substring of the input, not a sub-sequence of the output.)
 - An iterator needs to be **_unpacked_** or processed to yield its content.
 - A grapheme cluster is **not** a string, and cannot be used in `str.join()`, unless you convert it.
 

@@ -2,6 +2,9 @@
   "authors": [
     "bethanyg"
   ],
+  "contributors": [
+    "yrahcaz7"
+  ],
   "files": {
     "solution": [
       "micro_blog.py"
