@@ -28,7 +28,9 @@ At this point, you are starting to get a feel for the data and how it's used in 
 The ID system always assigns the locomotive an ID of **1**, with the remainder of the wagons in the train assigned a randomly chosen ID greater than **1**.
 
 Your friend had to connect two new wagons to the train and forgot to update the system!
-Now, the first two wagons in the train `list` have to be moved to the end, or everything will be out of order.
+Right now, the locomotive (ID 1) is in the _third_ position on the `list`.
+The two new wagons have to be moved to the end of the `list`, or everything will be out of order.
+
 
 To make matters more complicated, your friend just uncovered a second `list` that appears to contain missing wagon IDs.
 All they can remember is that once the new wagons are moved, the IDs from this second `list` should be placed directly after the designated locomotive.
