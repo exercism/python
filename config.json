@@ -2099,6 +2099,21 @@
         "difficulty": 4
       },
       {
+        "slug": "micro-blog",
+        "name": "Microblog",
+        "uuid": "7c40d5ce-0555-4bdc-b05e-9e825e29b7b2",
+        "practices": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "generators",
+          "loops",
+          "strings"
+        ],
+        "difficulty": 4
+      },
+      {
         "slug": "forth",
         "name": "Forth",
         "uuid": "14e1dfe3-a45c-40c1-bf61-2e4f0cca5579",
