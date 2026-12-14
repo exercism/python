@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "uuid": "0abca478-af2f-4676-874f-5c07e813b5d6",
+      "description": "German language long (reimplemented)",
+      "property": "truncate",
+      "input": {
+        "phrase": "Bärteppich"
+      },
+      "expected": "Bärte"
+    },
+    {
+      "uuid": "45d9dfbe-f802-4ce3-b370-1cdb124c3196",
+      "description": "Kannada (Is the book in the bag?)",
+      "property": "truncate",
+      "input": {
+        "phrase": "ಪುತಕ ವುರಲ್ಲಿ ಇದೆಯಾ?"
+      },
+      "expected": "ಪುತಕ ವು"
+    },
+    {
+      "uuid": "bcd7fbbe-53dc-4a54-a0f3-94fd23e1cb93",
+      "description": "Hindi (The milk vendor is strong.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "दुग्धविक्रेता मजबूत है।"
+      },
+      "expected": "दुग्धविक्रेता"
+
+    },
+     {
+      "uuid": "708978d6-4f77-4596-8b5a-8893760f480a",
+      "description": "I am the king of the chickens.",
+      "property": "truncate",
+      "input": {
+        "phrase": "I am the king of the chickens."
+      },
+      "expected": "I am"
+
+    },
+    {
+      "uuid": "eb3a5c9e-8607-4134-b6c7-8a7619997b42",
+      "description": "Urdu (My hovercraft is full of eels.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "میرا ہوور کرافٹ ایلوں سے بھرا ہوا ہے۔"
+      },
+      "expected": "میرا"
+    },
+    {
+      "uuid": "863bdbfe-56e7-46e8-aebb-1ee896f4c9ee",
+      "description": "Hungarian (My hovercraft is full of eels.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "A légpárnás hajóm tele van angolnákkal."
+      },
+      "expected": "A lég"
+    },
+    {
+      "uuid": "0208336d-8556-4a53-ba98-d87fbfbf45f9",
+      "description": "Amharic (My hovercraft is full of snakes.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "የኔ ማንዣበቢያ መኪና በእባቦች ተሞልቷል"
+      },
+      "expected": "የኔ ማን"
+    },
+    {
+      "uuid": "66aee8fc-6fa4-4527-a777-e4251fe180da",
+      "description": "Burmese (My airboat is full of fish.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "ကျွန်တော်ရဲ့ လေစီးယာဉ်မှာ ငါးရှင့်တွေအပြည့်ရှိနေပါတယ်။"
+      },
+      "expected": "ကျွန်တော်ရဲ့"
+    },
+    {
+      "uuid": "7ccd33a7-c836-4f24-a89e-953c5526238a",
+      "description": "Cantonese (My hovercraft is completely filled with eels.",
+      "property": "truncate",
+      "input": {
+        "phrase": "我隻氣墊船裝滿晒鰻"
+      },
+      "expected": "我隻氣墊船"
+    },
+    {
+      "uuid": "7d604191-c3b2-4ccb-8a72-d41fc33250dd",
+      "description": "Japanese (My hovercraft is full of eels.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "私のホバークラフトは鰻でいっぱいです"
+      },
+      "expected": "私のホバー"
+    },
+    {
+      "uuid": "13501296-869d-4412-9c51-0d26dad42a06",
+      "description": "Korean (So long, and thanks for all the fish.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "t안녕히, 그리고 물고기는 고마웠어요"
+      },
+      "expected": "t안녕히,"
+    },
+    {
+      "uuid": "e83f6719-668d-431f-974c-671aae5daa31",
+      "description": "Emoji (Hungarian phrasebook spaceship eel.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "😱🇭🇺📒🛸🐍⁉️️"
+
+      },
+      "expected": "😱🇭🇺📒🛸🐍"
+    },
+    {
+      "uuid": "a9b03e8b-63fe-4c13-b7d1-f1f9b9b09aa0",
+      "description": "Kurdish (Goodbye, and thanks for all the fish.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "خوات لەگەڵ، و سوپاس بۆ هەموو ماسییەکان."
+      },
+      "expected": "خوات"
+    },
+    {
+      "uuid": "bf4d8da2-debd-4b41-8534-db890279e961",
+      "description": "Khmer (I am the king of the chickens.)",
+      "property": "truncate",
+      "input": {
+        "phrase": "ខ្ញុំគឺជាស្តេចនៃសត្វមាន់។"
+      },
+      "expected": "ខ្ញុំគឺជាស្តេច"
+    }
+  ]
+}

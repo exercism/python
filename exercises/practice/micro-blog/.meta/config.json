@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "bethanyg"
+  ],
+  "contributors": [
+    "yrahcaz7"
+  ],
+  "files": {
+    "solution": [
+      "micro_blog.py"
+    ],
+    "test": [
+      "micro_blog_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Given an input string, truncate it to 5 characters."
+}
