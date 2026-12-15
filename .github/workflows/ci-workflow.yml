@@ -68,13 +68,13 @@ jobs:
         PY_VERSION: ${{ matrix.python-version }}
       run: |
         SKIPS=$(jq -r --arg ver "$PY_VERSION" '
-          .[] | select(."python-version" == $ver) | .exercise
+          .[] | .[] | select(."python-version" == $ver) | .exercise
         ' .github/workflows/skip-versions-check-config.json)
         
         for slug in $SKIPS; do
           echo "Skipping $slug on Python $PY_VERSION"
-          [-d "exercises/practice/$slug" ] && mv "exercises/practice/$slug" /tmp/
-          [-d "exercises/concept/$slug" ] && mv "exercises/concept/$slug" /tmp/
+          [ -d "exercises/practice/$slug" ] && mv "exercises/practice/$slug" /tmp/
+          [ -d "exercises/concept/$slug" ] && mv "exercises/concept/$slug" /tmp/
         done
         
         ./bin/test_exercises.py

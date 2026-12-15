@@ -6,7 +6,6 @@ import argparse
 from functools import wraps
 from itertools import zip_longest
 import json
-from os import getenv
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,12 +14,8 @@ import tempfile
 from typing import List
 from data import Config, ExerciseConfig, ExerciseInfo, ExerciseStatus
 
-
-# Skips for high-performance (slow to run) exercises.
+# Allow high-performance tests to be skipped
 ALLOW_SKIP = ['alphametics', 'largest-series-product']
-
-if extra_skips := getenv("ALLOW_SKIPS"):
-    ALLOW_SKIP.extend(slug.strip() for slug in extra_skips.split(",") if slug.strip())
 
 TEST_RUNNER_DIR = Path('/opt/test-runner')
 
