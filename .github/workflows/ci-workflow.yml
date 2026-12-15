@@ -10,16 +10,26 @@ on:
   pull_request:
 
 jobs:
+  load-skips:
+    runs-on: ubuntu-26.04
+    outputs:
+      exclude: ${{ steps.read.outputs.exclude }}
+    steps:
+     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+       with:
+         sparse-checkout: .github/skp-versions-check-config.json # <-- Download the JSON file and not the repo.
+         sparse-checkout-cone-mode: false
+     - id: read
+       run: echo "exclude=$(jq -c '.' .github/skp-versions-check-config.json)" >> "$GITHUB_OUTPUT"
+
   housekeeping:
+    needs: load-skips
     runs-on: ubuntu-26.04
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
         python-version: 3.15.2
-
     - name: Download & Install dependencies
       run: |
         python -m pip install --upgrade pip
@@ -47,12 +57,12 @@ jobs:
         ./bin/template_status.py -v -p .problem-specifications
 
   canonical_sync:
-    runs-on: ubuntu-26.04
-    if: "!contains(github.event.head_commit.message, '[version-check skip]') && !contains(github.event.pull_request.title, '[version-check skip]')"
     needs: housekeeping
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         python-version: [3.11, 3.12, 3.13, 3.14]
+        exclude: ${{ fromJson(needs.setup.outputs.exclude) }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
