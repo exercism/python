@@ -100,7 +100,7 @@ def copy_test_files(exercise: ExerciseInfo, workdir: Path, exercise_config = Non
     for test_file_name in test_files:
         test_file = exercise.path / test_file_name
         test_file_out = workdir / test_file_name
-        copy_file(test_file, test_file_out, strip_skips=(exercise.slug not in ALLOW_SKIPS))
+        copy_file(test_file, test_file_out, strip_skips=(exercise.slug not in ALLOW_SKIP))
 
 
 def copy_exercise_files(exercise: ExerciseInfo, workdir: Path):
