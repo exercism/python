@@ -25,11 +25,6 @@ To customize a `built-in exception`, create a `class` that inherits from that ex
 When raising the custom exception with a message, write the message as an argument to the `exception` type:
 
 ```python
-# When player tries to play, but the game is already over.
-raise ValueError("You cannot guess after the game is over.")
-```
-
-```python
 # subclassing the built-in RuntimeError to create GameOverError
 class GameOverError(RuntimeError):
     """Exception raised when you try to guess but the game is over.
