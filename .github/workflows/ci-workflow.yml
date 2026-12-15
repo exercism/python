@@ -11,9 +11,12 @@ on:
 
 jobs:
   housekeeping:
+    needs: load-skips
     runs-on: ubuntu-26.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Disable sparse checkout # <- Now we need the repo.
+      run: git sparse-checkout disable
 
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -51,6 +54,7 @@ jobs:
     strategy:
       matrix:
         python-version: [3.11, 3.12, 3.13, 3.14]
+        exclude: ${{ fromJson(needs.setup.outputs.exclude) }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
@@ -65,10 +69,14 @@ jobs:
       env:
         PY_VERSION: ${{ matrix.python-version }}
       run: |
-        export ALLOW_SKIPS=$(jq -r --arg ver "$PY_VERSION" '
-        [.[] | select((."python-version" | tostring) == $ver) | .exercise] | join(",")
+        SKIPS=$(jq -r --arg ver "$PY_VERSION" '
+          .[] | select(."python-version" == $ver) | .exercise
         ' .github/skip-versions-check-config.json)
         
-        echo "Running with ALLOW_SKIP additions: $ALLOW_SKIPS."
-
+        for slug in $SKIPS; do
+          echo "Skipping $slug on Python $PY_VERSION"
+          [-d "exercises/practice/$slug" ] && mv "exercises/practice/$slug" /tmp/
+          [-d "exercises/concept/$slug" ] && mv "exercises/concept/$slug" /tmp/
+        done
+        
         ./bin/test_exercises.py
