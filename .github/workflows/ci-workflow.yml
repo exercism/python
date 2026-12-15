@@ -10,26 +10,10 @@ on:
   pull_request:
 
 jobs:
-  load-skips:
-    runs-on: ubuntu-26.04
-    outputs:
-      exclude: ${{ steps.read.outputs.exclude }}
-    steps:
-     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-       with:
-         sparse-checkout: .github/skp-versions-check-config.json # <-- Download the JSON file and not the repo.
-         sparse-checkout-cone-mode: false
-     - id: read
-       run: echo "exclude=$(jq -c '.' .github/skp-versions-check-config.json)" >> "$GITHUB_OUTPUT"
-
   housekeeping:
-    needs: load-skips
     runs-on: ubuntu-26.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: Disable sparse checkout
-      run: git sparse-checkout disable
- 
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -61,12 +45,11 @@ jobs:
         ./bin/template_status.py -v -p .problem-specifications
 
   canonical_sync:
-    needs: housekeeping
+    needs: [loads-skips, housekeeping]
     runs-on: ubuntu-26.04
     strategy:
       matrix:
         python-version: [3.11, 3.12, 3.13, 3.14]
-        exclude: ${{ fromJson(needs.setup.outputs.exclude) }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
@@ -78,5 +61,13 @@ jobs:
       run: pip install pytest~=9.2.0
 
     - name: Check exercises
+      env:
+        PY_VERSION: ${{ matrix.python-version }}
       run: |
+        export ALLOW_SKIPS=$(jq -r --arg ver "$PY_VERSION" '
+        [.[] | select((."python-version" | tostring) == $ver) | .exercise] | join(",")
+        ' .github/skip-versions-check-config.json)
+        
+        echo "Running with ALLOW_SKIP additions: $ALLOW_SKIPS."
+
         ./bin/test_exercises.py

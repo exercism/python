@@ -14,8 +14,12 @@ import tempfile
 from typing import List
 from data import Config, ExerciseConfig, ExerciseInfo, ExerciseStatus
 
-# Allow high-performance tests to be skipped
+
+# Skips for high-performance (slow to run) exercises.
 ALLOW_SKIP = ['alphametics', 'largest-series-product']
+
+if extra_skips := os.getenv("ALLOW_SKIPS"):
+    ALLOW_SKIP.extend(slug.strip() for slug in extra_skips.split(",") if slug.strip())
 
 TEST_RUNNER_DIR = Path('/opt/test-runner')
 
@@ -95,7 +99,7 @@ def copy_test_files(exercise: ExerciseInfo, workdir: Path, exercise_config = Non
     for test_file_name in test_files:
         test_file = exercise.path / test_file_name
         test_file_out = workdir / test_file_name
-        copy_file(test_file, test_file_out, strip_skips=(exercise.slug not in ALLOW_SKIP))
+        copy_file(test_file, test_file_out, strip_skips=(exercise.slug not in ALLOW_SKIPS))
 
 
 def copy_exercise_files(exercise: ExerciseInfo, workdir: Path):
