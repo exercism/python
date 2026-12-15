@@ -69,7 +69,7 @@ jobs:
       run: |
         SKIPS=$(jq -r --arg ver "$PY_VERSION" '
           .[] | select(."python-version" == $ver) | .exercise
-        ' .github/skip-versions-check-config.json)
+        ' .github/workflows/skip-versions-check-config.json)
         
         for slug in $SKIPS; do
           echo "Skipping $slug on Python $PY_VERSION"
