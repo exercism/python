@@ -75,6 +75,10 @@ jobs:
           echo "Skipping $slug on Python $PY_VERSION"
           [ -d "exercises/practice/$slug" ] && mv "exercises/practice/$slug" /tmp/
           [ -d "exercises/concept/$slug" ] && mv "exercises/concept/$slug" /tmp/
+          jq --arg s "$slug" '
+            .exercises.practice |= map(select(.slug != $s)) |
+            .exercises.concept |= map(select(.slug != $s))
+          ' config.json > config.json.tmp && mv config.json.tmp config.json
         done
         
         ./bin/test_exercises.py

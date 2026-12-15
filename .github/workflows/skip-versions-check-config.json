@@ -1,8 +1,8 @@
 {
   "exclude" : [
-    {"exercise": "micro-blog", "python":  "3.11"},
-    {"exercise": "micro-blog", "python":  "3.12"},
-    {"exercise": "micro-blog", "python":  "3.13"},
-    {"exercise": "micro-blog", "python":  "3.14"}
+    {"exercise": "micro-blog", "python-version":  "3.11"},
+    {"exercise": "micro-blog", "python-version":  "3.12"},
+    {"exercise": "micro-blog", "python-version":  "3.13"},
+    {"exercise": "micro-blog", "python-version":  "3.14"}
   ]
 }
