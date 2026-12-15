@@ -4,6 +4,10 @@ from enum import Enum
 GameStatus =  Enum('GameStatus', [('WIN', 'win'), ('LOSE', 'lose'), ('ONGOING', 'ongoing')])
 
 
+class GameOverError(RuntimeError):
+    """Exception raised when you try to guess but the game is over."""
+
+
 class SaveTheCow:
 
     def __init__(self, word):
@@ -17,7 +21,7 @@ class SaveTheCow:
 
     def guess(self, char):
         if self.status != GameStatus.ONGOING:
-            raise ValueError("You cannot guess after the game is over.")
+            raise GameOverError("You cannot guess after the game is over.")
 
         self.update_remaining_guesses(char)
         self.update_masked_word()
