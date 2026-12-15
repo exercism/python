@@ -3,6 +3,7 @@
 
 import unittest
 from save_the_cow import (
+    GameOverError,
     GameStatus,
     SaveTheCow
 )
@@ -14,11 +15,11 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
         game = SaveTheCow("{{ case["input"]["word"] }}")
 
         {%- if case is error_case %}
-        with self.assertRaises(ValueError) as err:
+        with self.assertRaises(GameOverError) as err:
             for item in {{ case["input"]["guesses"] }}:
                 game.guess(item)
 
-            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(type(err.exception), GameOverError)
             self.assertEqual(err.exception.args[0], "You cannot guess after the game is over.")
         {%- else %}
         for item in {{ case["input"]["guesses"] }}:

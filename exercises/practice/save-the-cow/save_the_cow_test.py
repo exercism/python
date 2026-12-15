@@ -1,9 +1,9 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/save-the-cow/canonical-data.json
-# File last updated on 2026-12-11
+# File last updated on 2026-12-15
 
 import unittest
-from save_the_cow import GameStatus, SaveTheCow
+from save_the_cow import GameOverError, GameStatus, SaveTheCow
 
 
 class SaveTheCowTest(unittest.TestCase):
@@ -81,22 +81,22 @@ class SaveTheCowTest(unittest.TestCase):
 
     def test_guessing_after_a_lose_is_error(self):
         game = SaveTheCow("loot")
-        with self.assertRaises(ValueError) as err:
+        with self.assertRaises(GameOverError) as err:
             for item in ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]:
                 game.guess(item)
 
-            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(type(err.exception), GameOverError)
             self.assertEqual(
                 err.exception.args[0], "You cannot guess after the game is over."
             )
 
     def test_guessing_after_a_win_is_error(self):
         game = SaveTheCow("loot")
-        with self.assertRaises(ValueError) as err:
+        with self.assertRaises(GameOverError) as err:
             for item in ["t", "o", "l", "l"]:
                 game.guess(item)
 
-            self.assertEqual(type(err.exception), ValueError)
+            self.assertEqual(type(err.exception), GameOverError)
             self.assertEqual(
                 err.exception.args[0], "You cannot guess after the game is over."
             )
