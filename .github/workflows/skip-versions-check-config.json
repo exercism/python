@@ -3,6 +3,10 @@
     {"exercise": "micro-blog", "python-version":  "3.11"},
     {"exercise": "micro-blog", "python-version":  "3.12"},
     {"exercise": "micro-blog", "python-version":  "3.13"},
-    {"exercise": "micro-blog", "python-version":  "3.14"}
+    {"exercise": "micro-blog", "python-version":  "3.14"},
+    {"exercise": "reverse-string-unicode-style", "python-version":  "3.11"},
+    {"exercise": "reverse-string-unicode-style", "python-version":  "3.12"},
+    {"exercise": "reverse-string-unicode-style", "python-version":  "3.13"},
+    {"exercise": "reverse-string-unicode-style", "python-version":  "3.14"}
   ]
 }
