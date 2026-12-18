@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "description": "trailing ascii whitespace is trimmed",
+      "property": "reverse",
+      "input": {
+        "value": " \t\n子猫"
+      },
+      "expected": "猫子"
+    },
+    {
+      "description": "trailing Unicode whitespace is trimmed",
+      "property": "reverse",
+      "input": {
+        "value": "             　子猫"
+      },
+      "expected": "猫子"
+    },
+    {
+      "description": "leading whitespace is not trimmed",
+      "property": "reverse",
+      "input": {
+        "value": "子猫 \u2002\u2007\u3000"
+      },
+      "expected": "\u3000\u2007\u2002 猫子"
+    }
+  ]
+}
