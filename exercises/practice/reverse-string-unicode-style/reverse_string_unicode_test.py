@@ -1,5 +1,6 @@
 # These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/tree/main/exercises/reverse-string-unicode-style/canonical-data.json
+# https://github.com/exercism/python/tree/main/exercises/practice/reverse-string-unicode-style/.meta/track-only-data.json
+# and https://github.com/exercism/python/tree/main/exercises/practice/reverse-string-unicode-style/.meta/additional_tests.json
 # File last updated on 2026-12-18
 
 import unittest
@@ -81,3 +82,12 @@ class ReverseStringUnicodeStyleTest(unittest.TestCase):
 
     def test_thai_ride_an_elephant_to_catch_grasshoppers(self):
         self.assertEqual(reverse("ขี่ช้างไปจับตั๊กแตน"), "นตแกตั๊บจัปไงาช้ขี่")
+
+    def test_trailing_ascii_whitespace_is_trimmed(self):
+        self.assertEqual(reverse(" \t\n子猫"), "猫子")
+
+    def test_trailing_unicode_whitespace_is_trimmed(self):
+        self.assertEqual(reverse("             　子猫"), "猫子")
+
+    def test_leading_whitespace_is_not_trimmed(self):
+        self.assertEqual(reverse("子猫 \u2002\u2007\u3000"), "\u3000\u2007\u2002 猫子")

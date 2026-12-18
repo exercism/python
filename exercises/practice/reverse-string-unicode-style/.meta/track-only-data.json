@@ -1,0 +1,161 @@
+{
+  "exercise": "reverse-string-unicode-style",
+  "comments": [
+    "If property based testing tools are available, a good property to test is reversing a string twice: reverse(reverse(string)) == string"
+  ],
+  "cases": [
+    {
+      "uuid": "26dfd5e3-550f-4281-93e5-43d967401655",
+      "description": "an empty string",
+      "property": "reverse",
+      "input": {
+        "value": ""
+      },
+      "expected": ""
+    },
+    {
+      "uuid": "f908adc8-2787-41d1-a7d6-8f3b06e04c15",
+      "description": "an ascii only string",
+      "property": "reverse",
+      "input": {
+        "value": "unicorn"
+      },
+      "expected": "nrocinu"
+    },
+    {
+      "uuid": "fac5a8d3-8fd9-467e-838f-c22f616a5f5c",
+      "description": "an ascii only string with spaces and punctuation",
+      "property": "reverse",
+      "input": {
+        "value": "I am king of the chickens!"
+      },
+      "expected": "!snekcihc eht fo gnik ma I"
+    },
+    {
+      "uuid": "4bf946f6-5236-4807-b723-06a68995155e",
+      "description": "French idiom with punctuation",
+      "property": "reverse",
+      "input": {
+        "value": "Ça ne casse pas trois pattes à un canard."
+      },
+      "expected": ".dranac nu à settap siort sap essac en aÇ"
+    },
+        {
+      "uuid": "519e7605-e9a2-4d5b-b544-bfced40e96ce",
+      "description": "Emoji only",
+      "property": "reverse",
+      "input": {
+        "value": "🇧🇬🇬🇪🇺🇸👨‍👩‍👧👩🏻‍💻👨🏾‍💻👍🏼👎🏾👍🏼"
+      },
+      "expected": "👍🏼👎🏾👍🏼👨🏾‍💻👩🏻‍💻👨‍👩‍👧🇺🇸🇬🇪🇧🇬"
+    },
+    {
+      "uuid": "324f574e-9caa-4808-b829-8c830758620c",
+      "description": "English and emoji with punctuation",
+      "property": "reverse",
+      "input": {
+        "value": "Oh, hello 🇬🇪and good-by 🇧🇬."
+      },
+      "expected": ".🇧🇬 yb-doog dna🇬🇪 olleh ,hO"
+    },
+    {
+      "uuid": "15766600-68ed-4041-92b5-ae599697300a",
+      "description": "Kannada (Is the book in the bag?)",
+      "property": "reverse",
+      "input": {
+        "value": "ಪುತಕ ವುರಲ್ಲಿ ಇದೆಯಾ?"
+      },
+      "expected": "?ಯಾದೆಇ ಲಿಲ್ರವು ಕತಪು"
+    },
+    {
+      "uuid": "a800e879-e5e4-4bca-8033-4948f546abdf",
+      "description": "Hindi (The milk vendor is strong.)",
+      "property": "reverse",
+      "input": {
+        "value": "दुग्धविक्रेता मजबूत है।"
+      },
+      "expected": "।है तबूजम ताक्रेविग्धदु"
+    },
+    {
+      "uuid": "63314c5c-40ac-4519-9e31-78558ab73c1d",
+      "description": "Urdu (My hovercraft is full of eels.)",
+      "property": "reverse",
+      "input": {
+        "value": "میرا ہوور کرافٹ ایلوں سے بھرا ہوا ہے۔"
+      },
+      "expected": "۔ےہ اوہ ارھب ےس ںولیا ٹفارک رووہ اریم"
+    },
+    {
+      "uuid": "a649adc7-17d1-4cf4-a229-c0b3add4e760",
+      "description": "Greek (He runs, but never arrives)",
+      "property": "reverse",
+      "input": {
+        "value": "τρἐχει και δεν φτἀνει💨🏃🏽"
+      },
+      "expected": "🏃🏽💨ιενἀτφ νεδ ιακ ιεχἐρτ"
+    },
+    {
+      "uuid": "171c284a-35f9-4d91-a8e8-94ff79604482",
+      "description": "Cantonese (I died laughing)",
+      "property": "reverse",
+      "input": {
+        "value": "笑死我啦！🕱"
+      },
+      "expected": "🕱！啦我死笑"
+    },
+    {
+      "uuid": "6549bdd1-f967-49d0-9cac-ecf3d0833265",
+      "description": "Mandarin (Riding a donkey to find a horse)",
+      "property": "reverse",
+      "input": {
+        "value": "骑驴找马"
+      },
+      "expected": "马找驴骑"
+    },
+    {
+      "uuid": "2f1bb6a0-4ddb-46df-bf4c-16625c6d55b8",
+      "description": "Japanese kaibun (The dace is over)",
+      "property": "reverse",
+      "input": {
+        "value": "ダンスが済んだ"
+      },
+      "expected": "だん済がスンダ"
+    },
+    {
+      "uuid": "ca2edeb9-643f-44bc-9bfa-2d4486faffe3",
+      "description": "Hungarian (My hovercraft is full of eels.)",
+      "property": "reverse",
+      "input": {
+        "value": "A légpárnás hajóm tele van angolnákkal."
+      },
+      "expected": ".lakkánlogna nav elet mójah sánrápgél A"
+    },
+    {
+      "uuid": "4e3872ef-8239-4ccf-b936-395d99dbe661",
+      "description": "Korean hoemun (Everyone is asleep)",
+      "property": "reverse",
+      "input": {
+        "value": "다들잠들다"
+      },
+      "expected": "다들잠들다"
+    },
+    {
+      "uuid": "bce4fd15-a900-4747-a2b1-ec38755dc351",
+      "description": "Burmese (My airboat is full of fish)",
+      "property": "reverse",
+      "input": {
+        "value": "ကျွန်တော်ရဲ့ လေစီးယာဉ်မှာ ငါးရှင့်တွေအပြည့်ရှိနေပါတယ်။"
+      },
+      "expected": "။ယ်တါပနေရှိည့်ပြအတွေင့်ရှးါင ာမှဉ်ာယးစီလေ ရဲ့ာ်တေန်ကျွ"
+    },
+    {
+      "uuid": "fb6d573c-8ee9-40d8-9427-1452ada26d11",
+      "description": "Thai (Ride an elephant to catch grasshoppers",
+      "property": "reverse",
+      "input": {
+        "value": "ขี่ช้างไปจับตั๊กแตน"
+      },
+      "expected": "นตแกตั๊บจัปไงาช้ขี่"
+    }
+  ]
+}
