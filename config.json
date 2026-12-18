@@ -2114,6 +2114,21 @@
         "difficulty": 4
       },
       {
+        "slug": "reverse-string-unicode-style",
+        "name": "Reverse String Unicode Style",
+        "uuid": "fdd6d553-7e32-4af2-9269-fa1d94fb3422",
+        "practices": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "generators",
+          "loops",
+          "strings"
+        ],
+        "difficulty": 4
+      },
+      {
         "slug": "forth",
         "name": "Forth",
         "uuid": "14e1dfe3-a45c-40c1-bf61-2e4f0cca5579",

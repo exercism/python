@@ -1,0 +1,18 @@
+{
+  "authors": [
+    "bethanyg"
+  ],
+  "contributors": [],
+  "files": {
+    "solution": [
+      "reverse_string_unicode.py"
+    ],
+    "test": [
+      "reverse_string_unicode_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Reverse a given Unicode string or phrase."
+}
