@@ -2,7 +2,9 @@
   "authors": [
     "bethanyg"
   ],
-  "contributors": [],
+  "contributors": [
+    "yrahcaz7"
+  ],
   "files": {
     "solution": [
       "reverse_string_unicode.py"
