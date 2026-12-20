@@ -2097,6 +2097,14 @@
         "difficulty": 4
       },
       {
+        "slug": "save-the-cow",
+        "name": "Save the Cow",
+        "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "micro-blog",
         "name": "Microblog",
         "uuid": "7c40d5ce-0555-4bdc-b05e-9e825e29b7b2",
@@ -2400,6 +2408,14 @@
           "classes",
           "loops"
         ],
+        "difficulty": 6
+      },
+      {
+        "slug": "baffling-birthdays",
+        "name": "Baffling Birthdays",
+        "uuid": "ae896424-6ed7-4a50-a0d4-620ba2c919ab",
+        "practices": [],
+        "prerequisites": [],
         "difficulty": 6
       },
       {
@@ -2769,14 +2785,6 @@
         "prerequisites": [],
         "difficulty": 3,
         "status": "deprecated"
-      },
-      {
-        "slug": "save-the-cow",
-        "name": "Save the Cow",
-        "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
-        "practices": [],
-        "prerequisites": [],
-        "difficulty": 1
       }
     ],
     "foregone": [
