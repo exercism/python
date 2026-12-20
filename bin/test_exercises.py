@@ -125,13 +125,14 @@ def run_with_test_runner(exercise, workdir, quiet: bool = False) -> int:
         kwargs['stdout'] = subprocess.DEVNULL
         kwargs['stderr'] = subprocess.DEVNULL
 
-    if not (TEST_RUNNER_DIR / 'bin' / 'run.sy').is_file():
+    if not (TEST_RUNNER_DIR / 'bin' / 'run.sh').is_file():
         raise RuntimeError( '--runner test-runner must run inside the python-test-runner image; '
                             'expected /opt/test-runner/bin/run.sh. '
                             'Use the CI docker run command or use --runner pytest on the host.'
                             )
-        kwargs['cwd'] = str(TEST_RUNNER_DIR)
-        args = ['./bin/run.sh', exercise.slug, workdir, workdir]
+
+    kwargs['cwd'] = str(TEST_RUNNER_DIR)
+    args = ['./bin/run.sh', exercise.slug, workdir, workdir]
 
     subprocess.run(args, **kwargs)
     results_file = workdir / 'results.json'
