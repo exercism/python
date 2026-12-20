@@ -1,18 +1,16 @@
-#!/usr/bin/env python3.7
+#!/usr/bin/env python3
 import argparse
 from argparse import Namespace
 from enum import IntEnum, auto
 from fnmatch import fnmatch
 import logging
 from pathlib import Path
-import shlex
 from subprocess import check_call, DEVNULL, CalledProcessError
 import sys
 from typing import List, Iterator
 
 from data import Config, ExerciseInfo, ExerciseStatus
-from generate_tests import clone_if_missing
-from githelp import Repo
+from githelp import clone_if_missing, Repo
 from test_exercises import check_assignment
 
 DEFAULT_SPEC_LOCATION = Path('.problem-specifications')
@@ -29,7 +27,7 @@ class TemplateStatus(IntEnum):
     TEST_FAILURE = auto()
 
 
-def exec_cmd(cmd: str) -> bool:
+def exec_cmd(args: List[str]) -> bool:
     try:
         args = shlex.split(cmd)
         if logger.isEnabledFor(logging.DEBUG):
@@ -44,7 +42,7 @@ def exec_cmd(cmd: str) -> bool:
 
 def generate_template(exercise: ExerciseInfo, spec_path: Path) -> bool:
     script = Path('bin/generate_tests.py')
-    return exec_cmd(f'{script} --verbose --spec-path "{spec_path}" {exercise.slug}')
+    return exec_cmd([sys.executable, str(script), '--verbose', '--spec-path' ,str(spec_path), exercise.slug])
 
 
 def run_tests(exercise: ExerciseInfo) -> bool:
@@ -80,7 +78,7 @@ def filter_exercises(exercises: List[ExerciseInfo], pattern: str) -> Iterator[Ex
             if exercise.type == 'concept':
                 # Concept exercises are not generated
                 continue
-            if fnmatch(exercise["slug"], pattern):
+            if fnmatch(exercise.slug, pattern):
                 yield exercise
 
 
@@ -114,7 +112,7 @@ if __name__ == "__main__":
             TemplateStatus.TEST_FAILURE: [],
         }
         config = Config.load()
-        for exercise in filter_exercises(config.exercises.all()):
+        for exercise in filter_exercises(config.exercises.all(), opts.exercise_pattern):
             status = get_status(exercise, opts.spec_path)
             if status == TemplateStatus.OK:
                 logger.info(f"{exercise.slug}: {status.name}")

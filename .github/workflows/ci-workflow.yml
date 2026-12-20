@@ -39,6 +39,28 @@ jobs:
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+        
+    - name: Pull the Test Runner
+      run: docker pull exercism/python-test-runner:latest
+
+    - name: Verify Test Runner Python Version
+      run: |
+        docker run --rm  \
+        --entrypoint python3 \
+        exercism/python-test-runner:latest \
+        -c 'import sys; print(sys.version); assert sys.version_info[:3] ==  (3, 15, 2)'
+
+    - name: Verify Exercises with Test Runner
+      run: |
+        docker run --rm \
+        --network none \
+        --read-only \
+        --mount type=bind,src="$GITHUB_WORKSPACE",dst=/python,readonly \
+          --mount type=tmpfs,dst=/tmp \
+          --workdir /python \
+          --entrypoint python3  \
+          exercism/python-test-runner:latest \
+          /python/bin/test_exercises.py --runner test-runner
 
     - name:  Test template status
       continue-on-error: true
