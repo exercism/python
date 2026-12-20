@@ -29,7 +29,6 @@ class TemplateStatus(IntEnum):
 
 def exec_cmd(args: List[str]) -> bool:
     try:
-        args = shlex.split(cmd)
         if logger.isEnabledFor(logging.DEBUG):
             check_call(args)
         else:
