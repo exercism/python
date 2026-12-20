@@ -1,0 +1,59 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+
+import random
+from datetime import datetime
+from calendar import isleap
+{{ macros.header()}}
+
+
+{% macro test_case(case) -%}
+{%- set input = case["input"]["birthdates"] -%}
+def test_{{ case["description"] | to_snake }}(self):
+    self.assertEqual({{ case["property"] | to_snake }}({{ case["input"]["birthdates"] }}),{{ case["expected"] }})
+{%- endmacro %}
+{% macro test_case_probablity(case) -%}
+    {%- set input = case["input"]["groupSize"] -%}
+def test_{{ case["description"] | to_snake }}(self):
+    self.assertEqual({{ case["property"] | to_snake }}({{ case["input"]["groupSize"] }}),{{ case["expected"] }})
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {%- for case in cases -%}
+      {%- for item in case.cases -%}
+          {% if item.property == "sharedBirthday" %}
+    {{ test_case(item) | indent(4) }}
+          {% elif item.property == "estimatedProbabilityOfSharedBirthday" %}
+    {{ test_case_probablity(item) | indent(4) }}
+          {% endif %}
+      {% endfor %}
+    {% endfor %}
+    def test_generate_requested_number_of_birthdates(self):
+        groups = [1, 2, 5, 8, 10, 20, 23, 34]
+        for variant, number in enumerate(groups, 1):
+            with self.subTest(f'variation #{variant}', number=number):
+                actual_result = random_birthdates(number)
+                self.assertEqual(len(actual_result), number)
+
+    def test_years_are_not_leap_years(self):
+        has_leap_year = any(isleap(date.year) for date in random_birthdates(200))
+        self.assertFalse(has_leap_year, msg="The list unexpectedly contains a leap year.")
+
+    def test_random_birthdates_random_months(self):
+        state = random.getstate()
+        try:
+            random.seed(42)
+            birthday_months = {date.month for date in random_birthdates(200)}
+            self.assertEqual(len(birthday_months), 12, msg="There are less than 12 months represented.")
+        finally:
+            random.setstate(state)
+
+    def test_random_birthdates_random_days(self):
+        state = random.getstate()
+        try:
+            random.seed(42)
+            birthdays = {date.day for date in random_birthdates(250)}
+            self.assertGreaterEqual(len(birthdays), 30, msg="There should be at least 30 days represented.")
+        finally:
+            random.setstate(state)

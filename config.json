@@ -2419,6 +2419,14 @@
         "difficulty": 6
       },
       {
+        "slug": "baffling-birthdays",
+        "name": "Baffling Birthdays",
+        "uuid": "ae896424-6ed7-4a50-a0d4-620ba2c919ab",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "react",
         "name": "React",
         "uuid": "4c0d0d6b-347e-40ae-9b51-08555fe76cb9",
