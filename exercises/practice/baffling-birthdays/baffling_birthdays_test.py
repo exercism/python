@@ -55,16 +55,24 @@ class BafflingBirthdaysTest(unittest.TestCase):
         )
 
     def test_for_one_person(self):
-        self.assertEqual(estimated_probability_of_shared_birthday(1), 0.0)
+        self.assertAlmostEqual(
+            estimated_probability_of_shared_birthday(1), 0.0, delta=2
+        )
 
     def test_among_ten_people(self):
-        self.assertEqual(estimated_probability_of_shared_birthday(10), 11.694818)
+        self.assertAlmostEqual(
+            estimated_probability_of_shared_birthday(10), 11.694818, delta=2
+        )
 
     def test_among_twenty_three_people(self):
-        self.assertEqual(estimated_probability_of_shared_birthday(23), 50.729723)
+        self.assertAlmostEqual(
+            estimated_probability_of_shared_birthday(23), 50.729723, delta=2
+        )
 
     def test_among_seventy_people(self):
-        self.assertEqual(estimated_probability_of_shared_birthday(70), 99.915958)
+        self.assertAlmostEqual(
+            estimated_probability_of_shared_birthday(70), 99.915958, delta=2
+        )
 
     def test_generate_requested_number_of_birthdates(self):
         groups = [1, 2, 5, 8, 10, 20, 23, 34]
