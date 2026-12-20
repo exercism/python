@@ -1,3 +1,5 @@
+# def label_decoder(colors):
+#     pass
 COLORS = [
     'black',
     'brown',
@@ -25,19 +27,19 @@ COLORS_TOLERANCE = {
 
 def label_decoder(colors):
     if len(colors) == 1:
-        return {"value": 0, "unit": "ohms"}
+        return '0 ohms'
     elif len(colors) == 4:
         value = 10 * COLORS.index(colors[0]) + COLORS.index(colors[1])
         value *= 10 ** COLORS.index(colors[2])
         value, unit = color_code(value)
         value = int(value) if value.is_integer() else value
-        return {"value": value, "unit": unit, "tolerance": f'±{COLORS_TOLERANCE[colors[3]]}%'}
+        return f'{value} {unit} ±{COLORS_TOLERANCE[colors[3]]}%'
     else:
         value = 100 * COLORS.index(colors[0]) + 10 * COLORS.index(colors[1]) + COLORS.index(colors[2])
         value *= 10 ** COLORS.index(colors[3])
         value, unit = color_code(value)
         value = int(value) if value.is_integer() else value
-        return {"value": value, "unit": unit, "tolerance": f'±{COLORS_TOLERANCE[colors[4]]}%'}
+        return f'{value} {unit} ±{COLORS_TOLERANCE[colors[4]]}%'
 
 
 def color_code(color):
