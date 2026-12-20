@@ -2249,14 +2249,6 @@
         "difficulty": 5
       },
       {
-        "slug": "prism",
-        "name": "Prism",
-        "uuid": "c4f4e63c-d420-4e8b-8860-30ecc4570691",
-        "practices": [],
-        "prerequisites": [],
-        "difficulty": 5
-      },
-      {
         "slug": "relative-distance",
         "name": "Relative Distance",
         "uuid": "d590865c-ef30-424a-8cfb-7f31f04dee1b",
@@ -2355,6 +2347,14 @@
           "strings",
           "string-methods"
         ],
+        "difficulty": 6
+      },
+      {
+        "slug": "prism",
+        "name": "Prism",
+        "uuid": "c4f4e63c-d420-4e8b-8860-30ecc4570691",
+        "practices": [],
+        "prerequisites": [],
         "difficulty": 6
       },
       {
