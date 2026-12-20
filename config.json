@@ -2127,6 +2127,14 @@
         "difficulty": 4
       },
       {
+        "slug": "save-the-cow",
+        "name": "Save the Cow",
+        "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "forth",
         "name": "Forth",
         "uuid": "14e1dfe3-a45c-40c1-bf61-2e4f0cca5579",
@@ -2337,6 +2345,14 @@
           "strings",
           "string-methods"
         ],
+        "difficulty": 6
+      },
+      {
+        "slug": "prism",
+        "name": "Prism",
+        "uuid": "c4f4e63c-d420-4e8b-8860-30ecc4570691",
+        "practices": [],
+        "prerequisites": [],
         "difficulty": 6
       },
       {
@@ -2769,14 +2785,6 @@
         "prerequisites": [],
         "difficulty": 3,
         "status": "deprecated"
-      },
-      {
-        "slug": "save-the-cow",
-        "name": "Save the Cow",
-        "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
-        "practices": [],
-        "prerequisites": [],
-        "difficulty": 1
       }
     ],
     "foregone": [
