@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "meatball133",
+    "bethanyg"
+  ],
+  "contributors": [
+    "yrahcaz7"
+  ],
+  "files": {
+    "solution": [
+      "resistor_color_tolerance.py"
+    ],
+    "test": [
+      "resistor_color_tolerance_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "icon": "resistor-color-tolerance",
+  "blurb": "Convert color codes as used on resistors with different bands to a human-readable label.",
+  "source": "@meatball133",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/resistor-color-expert"
+}
