@@ -2097,14 +2097,6 @@
         "difficulty": 4
       },
       {
-        "slug": "save-the-cow",
-        "name": "Save the Cow",
-        "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
-        "practices": [],
-        "prerequisites": [],
-        "difficulty": 4
-      },
-      {
         "slug": "micro-blog",
         "name": "Microblog",
         "uuid": "7c40d5ce-0555-4bdc-b05e-9e825e29b7b2",
