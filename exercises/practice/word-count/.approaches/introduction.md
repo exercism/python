@@ -23,6 +23,7 @@ Likewise, `str.replace()` can be swapped with regex.
 ## General guidance
 
 The goal of the Word Count exercise is to count the number of words used in a given phrase.
+Since "word" varies by language and locale, this exercise is American English and ASCII only.
 
 Before an accurate count can be done, the phrase needs to be cleaned of non-word characters (_punctuation, whitespace, tabs, etc._) and lower-cased.
 
@@ -39,7 +40,7 @@ Most idiomatic solutions use either a chain of [`str.replace()`][str-replace], o
 [`str.strip()`][str-strip] is also very useful for dropping unwanted characters.
 
 For efficiency, it is best to either lowercase the phrase prior to cleaning, or just before splitting.
-Otherwise, you risk adding overhead as you call [`str.lower()`][str-lower] on individual words.
+Otherwise, you risk adding overhead as you call [`str.lower()`][str-lower] repeatedly on individual words.
 
 To split, [`str.split()`][str-split] or [`findall()`][re-findall]/[`finditer()`][re-finditer]/[`split()`][re-split] from the `re` module are usually the best strategies.
 However, it is entirely possible to complete this exercise without splitting the phrase into a word list.
@@ -55,14 +56,14 @@ A complex regular expression that involves backtracking can also be much slower 
 
 ```python
 def count_words(phrase):
-    phrase = phrase.lower() + '\n' # Lowercase the phrase and add a line feed to it.
+    phrase = phrase.lower() + '\n' # <- Lowercase the phrase and add a line feed to it.
     word_counts = {}
     new_word = ''
 
-    for pos, value in enumerate(phrase): # enumerate() hands back both index and value
+    for position, value in enumerate(phrase): # <- enumerate() hands back both index and value
         if value.isalpha() or value.isdigit():
             new_word += value
-        elif new_word and value == "'" and phrase[pos + 1].isalpha():
+        elif new_word and value == "'" and phrase[position + 1].isalpha():
             new_word += value
         elif new_word:
             word_counts[new_word] = word_counts.get(new_word, 0) + 1
@@ -73,6 +74,9 @@ def count_words(phrase):
 
 This approach avoids splitting the phrase into a word list by iterating over each _code point_ in the phrase to determine if it belongs in a valid word (_only letters and numbers are allowed_).
 As each valid word is built up, it is added to the dictionary.
+
+**Note:** This strategy will fail if the word contains codepoints that combine or codepoints out of the ASCII range.
+
 
 Using `word_counts.get()` allows for setting newly added words to value 1 while incrementing values for words already added to the dictionary.
 Once added to the dictionary, the variable `new_word` is reset to an empty string, ready for the next word.
@@ -89,7 +93,7 @@ def count_words(phrase):
     words = (phrase.replace(',', ' ')
                    .replace('_', ' ')
                    .lower()
-                   .split()) # Returns a list, ready for further processing.
+                   .split()) # <- Returns a list, ready for further processing.
 
     counts = {}
     
@@ -119,7 +123,7 @@ def count_words(phrase):
                      .lower()
                      .split()) # Returns a list
 
-    words = [word.strip(IGNORE) for word in cleaned] # Reprocesses cleaned, dropping unwaned characters.
+    words = [word.strip(IGNORE) for word in cleaned] # <- Reprocesses cleaned, dropping unwanted characters.
 
     return {word : words.count(word) for word in words}
 

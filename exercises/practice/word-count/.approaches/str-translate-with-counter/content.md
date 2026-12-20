@@ -12,12 +12,13 @@ def count_words(phrase):
     return results
 ```
 
-This approach (somewhat unusually) uses [`str.translate()`][str-translate] to filter out unwanted characters.
+This approach (_somewhat unusually_) uses [`str.translate()`][str-translate] to filter out unwanted characters.
+First, the `cleaner` creates a translation dictionary (`str.maketrans`) by going through each character that needs to be removed, and mapping each one to empty space (' ').
+`cleaned` then uses that mapping (`str.translate()`) to remove the unwanted characters by "translating" each to empty space ('  ').
 
 [`collections.Counter`][collections-counter] is then used to count the words.
 
 The [generator expression][generator-expression] uses [`:=`, the assignment operator][assignment-expression] (_otherwise known as the "walrus" operator_), to ensure that empty strings are excluded from the count.
-
 
 [assignment-expression]: https://docs.python.org/3/reference/expressions.html#assignment-expressions
 [collections-counter]: https://docs.python.org/3/library/collections.html#collections.Counter

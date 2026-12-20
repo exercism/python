@@ -3,5 +3,4 @@ def count_words(phrase):
     cleaned = phrase.translate(cleaner).lower().split()
     results = Counter((stripped for word in cleaned if
               (stripped := word.strip("\"'"))))
-
     return results
