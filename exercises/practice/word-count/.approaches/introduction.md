@@ -23,7 +23,7 @@ Likewise, `str.replace()` can be swapped with regex.
 ## General guidance
 
 The goal of the Word Count exercise is to count the number of words used in a given phrase.
-Since "word" varies by language and locale, this exercise is American English and ASCII only.
+Since what a "word" is varies by language and locale, this exercise is American English and ASCII only.
 
 Before an accurate count can be done, the phrase needs to be cleaned of non-word characters (_punctuation, whitespace, tabs, etc._) and lower-cased.
 
@@ -75,7 +75,7 @@ def count_words(phrase):
 This approach avoids splitting the phrase into a word list by iterating over each _code point_ in the phrase to determine if it belongs in a valid word (_only letters and numbers are allowed_).
 As each valid word is built up, it is added to the dictionary.
 
-**Note:** This strategy will fail if the word contains codepoints that combine or codepoints out of the ASCII range.
+**Note:** This strategy will fail if the word contains codepoints that combine together or codepoints out of the ASCII range.
 
 
 Using `word_counts.get()` allows for setting newly added words to value 1 while incrementing values for words already added to the dictionary.

@@ -13,8 +13,8 @@ def count_words(phrase):
 ```
 
 This approach (_somewhat unusually_) uses [`str.translate()`][str-translate] to filter out unwanted characters.
-First, the `cleaner` creates a translation dictionary (`str.maketrans`) by going through each character that needs to be removed, and mapping each one to empty space (' ').
-`cleaned` then uses that mapping (`str.translate()`) to remove the unwanted characters by "translating" each to empty space ('  ').
+First, the `cleaner` creates a translation dictionary (with `str.maketrans()`) by going through each character that needs to be removed, and mapping each one to empty space (`' '`).
+`cleaned` then uses that mapping (with `str.translate()`) to remove the unwanted characters by "translating" each to empty space (`' '`).
 
 [`collections.Counter`][collections-counter] is then used to count the words.
 

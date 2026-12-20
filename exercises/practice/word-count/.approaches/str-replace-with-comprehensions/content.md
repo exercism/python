@@ -7,9 +7,9 @@ def count_words(phrase):
     cleaned = (phrase.replace(',', ' ')
                      .replace('_', ' ')
                      .lower()
-                     .split()) #<- Returns a list.
+                     .split()) # <- Returns a list.
 
-    words = [word.strip(IGNORE) for word in cleaned] #<- Reprocesses cleaned, dropping unwanted characters.
+    words = [word.strip(IGNORE) for word in cleaned] # <- Reprocesses cleaned, dropping unwanted characters.
 
     return {word : words.count(word) for word in words}
 
