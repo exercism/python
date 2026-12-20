@@ -600,12 +600,10 @@
         "difficulty": 1
       },
       {
-        "slug": "resistor-color-expert",
-        "name": "Resistor Color Expert",
-        "uuid": "8a738365-0efa-444f-9466-a757ddaddcdb",
-        "practices": [
-          "list-methods"
-        ],
+        "slug": "resistor-color-tolerance",
+        "name": "Resistor Color Tolerance",
+        "uuid": "26e014b9-e14c-48d4-a153-e26b0ffd0fcc",
+        "practices": [],
         "prerequisites": [
           "basics",
           "bools",
@@ -2636,6 +2634,25 @@
           "string-methods"
         ],
         "difficulty": 9
+      },
+      {
+        "slug": "resistor-color-expert",
+        "name": "Resistor Color Expert",
+        "uuid": "8a738365-0efa-444f-9466-a757ddaddcdb",
+        "practices": [
+          "list-methods"
+        ],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "lists",
+          "list-methods",
+          "numbers",
+          "strings",
+          "comparisons"
+        ],
+        "difficulty": 1,
+        "status": "deprecated"
       },
       {
         "slug": "accumulate",
