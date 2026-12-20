@@ -2131,7 +2131,18 @@
         "name": "Save the Cow",
         "uuid": "31562ad9-958c-460d-82c8-ca93d8e13f62",
         "practices": [],
-        "prerequisites": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "dicts",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "strings",
+          "tuples"
+        ],
         "difficulty": 4
       },
       {
@@ -2352,7 +2363,19 @@
         "name": "Prism",
         "uuid": "c4f4e63c-d420-4e8b-8860-30ecc4570691",
         "practices": [],
-        "prerequisites": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "classes",
+          "dicts",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "strings",
+          "string-methods"
+        ],
         "difficulty": 6
       },
       {
@@ -2423,7 +2446,19 @@
         "name": "Baffling Birthdays",
         "uuid": "ae896424-6ed7-4a50-a0d4-620ba2c919ab",
         "practices": [],
-        "prerequisites": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "dicts",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "strings",
+          "string-methods",
+          "tuples"
+        ],
         "difficulty": 6
       },
       {
