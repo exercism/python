@@ -405,6 +405,7 @@ def generate(
     env.filters["regex_find"] = regex_find
     env.filters["regex_split"] = regex_split
     env.filters["join_test_inputs"] = join_test_inputs
+    env.filters["pyrepr"] = repr
     env.filters["zip"] = zip
     env.filters["parse_datetime"] = parse_datetime
     env.filters["escape_invalid_escapes"] = escape_invalid_escapes

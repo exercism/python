@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "uuid": "f74f8ed2-3188-4b06-a08e-6d58d086507e",
+      "description": "stop after resuming does not double count previously tracked time",
+      "property": "time",
+      "input": {
+        "commands": [
+          { "command": "new" },
+          { "command": "start" },
+          { "command": "advanceTime", "by": "00:00:05" },
+          { "command": "stop" },
+          { "command": "advanceTime", "by": "00:00:20" },
+          { "command": "start" },
+          { "command": "advanceTime", "by": "00:00:03" },
+          { "command": "stop" },
+          { "command": "state", "expected": "stopped" },
+          { "command": "currentLap", "expected": "00:00:08" },
+          { "command": "total", "expected": "00:00:08" }
+        ]
+      },
+      "expected": {}
+    }
+  ]
+}

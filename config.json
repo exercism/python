@@ -2318,6 +2318,26 @@
         "difficulty": 5
       },
       {
+        "slug": "split-second-stopwatch",
+        "name": "Split-Second Stopwatch",
+        "uuid": "1a36cb69-e35c-4e12-9440-0612c990a216",
+        "practices": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "classes",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "sets",
+          "strings",
+          "string-methods"
+        ],
+        "difficulty": 5
+      },
+      {
         "slug": "zebra-puzzle",
         "name": "Zebra Puzzle",
         "uuid": "7e1d90d5-dbc9-47e0-8e26-c3ff83b73c2b",
