@@ -1,3 +1,3 @@
 class Stopwatch:
-    def __int__(self, clock):
+    def __init__(self, clock):
         pass
