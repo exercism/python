@@ -59,4 +59,19 @@
   description = "Burmese (My airboat is full of fish)"
 
   [fb6d573c-8ee9-40d8-9427-1452ada26d11]
-  description = "Thai (Ride an elephant to catch grasshoppers"
+  description = "Thai (Ride an elephant to catch grasshoppers)"
+
+  [5ddca2a3-d70c-4719-9c22-fcc0568662a2]
+  description =  "Decomposed Latin accent"
+
+  [598e6e5a-4da0-470a-8615-82e674c634d1]
+  description =  "Multiple combining marks, preserving order"
+
+  [871e3b7c-b408-453f-bed4-faa104b565d9]
+  description =  "Decomposed Hangul Syllable"
+
+  [b186db64-5ecc-4041-9ac7-4f236eeb66e3]
+  description =  "Keycap emoji"
+
+  [80963ec9-2baf-49bd-b3a9-4a7b74f80050]
+  description =  "Emoji variation selector"
