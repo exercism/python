@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/tree/main/exercises/reverse-string-unicode-style/canonical-data.json
-# File last updated on 2026-12-18
+# exercises/practice/reverse-string-unicode-style/.meta/track_only_test_data.json
+# File last updated on 2026-12-22
 
 import unittest
 
@@ -81,3 +81,18 @@ class ReverseStringUnicodeStyleTest(unittest.TestCase):
 
     def test_thai_ride_an_elephant_to_catch_grasshoppers(self):
         self.assertEqual(reverse("ขี่ช้างไปจับตั๊กแตน"), "นตแกตั๊บจัปไงาช้ขี่")
+
+    def test_decomposed_latin_accent(self):
+        self.assertEqual(reverse("éx"), "xé")
+
+    def test_multiple_combining_marks_preserving_order(self):
+        self.assertEqual(reverse("ạ́b"), "bạ́")
+
+    def test_decomposed_hangul_syllable(self):
+        self.assertEqual(reverse("각x"), "x각")
+
+    def test_keycap_emoji(self):
+        self.assertEqual(reverse("1️⃣x"), "x1️⃣")
+
+    def test_emoji_variation_selector(self):
+        self.assertEqual(reverse("✈️x"), "x✈️")
