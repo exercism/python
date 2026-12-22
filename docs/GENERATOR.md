@@ -42,6 +42,16 @@ Additionally, the following template filters are added for convenience:
 - `to_snake`: Converts a string to snake_case (ex: `{{ "CamelCaseString" | to_snake }}` -> `camel_case_string`)
 - `camel_case`: Converts a string to CamelCase (ex: `{{ "snake_case_string" | camel_case }}` -> `SnakeCaseString` )
 - `error_case`: Checks if a test case expects an error to be thrown (ex: `{% for case in cases%}{% if case is error_case %}`)
+- `python_literal`: Serializes JSON-derived values as Python literals using `repr`,
+  preserving strings, numbers, booleans, nulls, lists, and dictionaries.
+  Use it without surrounding quotes: `{{ case.input.phrase | python_literal }}`
+  or `{{ case.expected | python_literal }}`. Quotes, backslashes, and newlines in
+  strings are escaped automatically. Use this for data values, not Python
+  identifiers or code fragments; arbitrary objects and nonfinite floats are not
+  supported. For a direct usage example in a custom template, see
+  `exercises/practice/robot-simulator/.meta/template.j2`, which serializes the
+  instruction string passed to `robot.move` while keeping directions as Python
+  identifiers.
 - `regex_replace`: Regex string replacement (ex: `{{ "abc123" | regex_replace("\\d", "D") }}` -> `abcDDD`)
 
 
@@ -50,6 +60,30 @@ Additionally, the following template filters are added for convenience:
 - General-use macros for highly repeated template structures are defined in `config/generator_macros.j2`.
   - These may be imported with the following:
   `{%- import "generator_macros.j2" as macros with context -%}`
+- When canonical and track-specific cases use the same rendering logic, keep
+  the exercise's `test_case(case)` macro and use `test_cases` for the loops:
+  ```jinja2
+  class {{ exercise | camel_case }}Test(unittest.TestCase):
+  {{ macros.test_cases(cases, test_case, additional_cases) }}
+  ```
+  For a custom `test_case`, follow `simple_path` in `generator_macros.j2` for
+  method indentation and whitespace control.
+  Omit the third argument for canonical cases only. The additional-tests heading
+  is emitted only when additional cases are supplied and nonempty. This helper
+  iterates a flat list; grouped cases or different rendering logic can keep
+  their own loops.
+- For a single function call followed by `assertEqual`, use `simple_path`:
+  ```jinja2
+  {% macro test_case(case) -%}
+      {{ macros.simple_path(case, ["basket"]) }}
+  {%- endmacro %}
+  ```
+  List input field names in positional argument order (for example,
+  `["digits", "span"]`). The macro reads those fields from `case.input`, uses
+  `python_literal` for arguments and the expected value, and converts the
+  property name to snake_case. Bracket access inside the macro is intentional:
+  the input field name is dynamic. Keep a custom `test_case` macro for setup,
+  input transformations, methods, error cases, or other assertions.
 - All test templates should begin with
   ```jinja2
     {%- import "generator_macros.j2" as macros with context -%}

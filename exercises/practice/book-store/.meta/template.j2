@@ -4,22 +4,8 @@
 {{ macros.header() }}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        basket = {{ input["basket"] }}
-        self.assertEqual({{ case["property"] }}(basket), {{ case["expected"] }})
+    {{ macros.simple_path(case, ["basket"]) }}
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases %}
-    {{ test_case(case) }}
-    {% endfor %}
-
-    {% if additional_cases | length -%}
-
-    # Additional tests for this track
-
-    {% for case in additional_cases -%}
-    {{ test_case(case) }}
-    {% endfor %}
-    {%- endif %}
+{{ macros.test_cases(cases, test_case, additional_cases) }}
