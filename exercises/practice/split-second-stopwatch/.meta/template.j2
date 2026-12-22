@@ -1,0 +1,40 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+
+
+{{ macros.header(["Stopwatch"])}}
+from unittest.mock import Mock
+
+{% set cases = cases + additional_cases %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    def setUp(self):
+        # The clock returns seconds from an arbitrary starting point.
+        self.clock = Mock(return_value=1000.0)
+        self.stopwatch = Stopwatch(clock=self.clock)
+
+    def advance_time(self, duration):
+        hours, minutes, seconds = map(int, duration.split(':'))
+        self.clock.return_value += hours * 3600 + minutes * 60 + seconds
+
+
+    {% for case in cases -%}
+    {%- set input = case.input.commands -%}
+    def test_{{ case.description | to_snake }}(self):
+        {%- for step in input -%}
+            {%- if step is error_case  -%}
+        with self.assertRaises(RuntimeError) as err:
+            self.stopwatch.{{ step.command | to_snake }}()
+        self.assertEqual(str(err.exception), {{ step.expected.error | pyrepr }})
+            {%- elif step.command == "new" -%}
+        {#  setUp() already creaes a fresh stopwatch, so nothing needed here. #}
+            {%- elif step.command == 'advanceTime' -%}
+        self.{{ step.command | to_snake }}({{ step.by | pyrepr }})
+            {%- elif step.command in ["stop", "start", "reset", "lap"] -%}
+        self.stopwatch.{{ step.command }}()
+            {%- elif step.command in ["state", "total", "currentLap", "previousLaps"] -%}
+        self.assertEqual(self.stopwatch.{{ step.command | to_snake}}, {{ step.expected | pyrepr }})
+            {% endif %}
+        {% endfor %}
+    {% endfor %}

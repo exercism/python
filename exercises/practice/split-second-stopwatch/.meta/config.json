@@ -1,0 +1,18 @@
+{
+  "authors": ["bethanyg"],
+  "files": {
+    "solution": [
+      "split_second_stopwatch.py"
+    ],
+    "test": [
+      "split_second_stopwatch_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+
+  "blurb": "Keep track of time through a digital stopwatch.",
+  "source": "Erik Schierboom",
+  "source_url": "https://github.com/exercism/problem-specifications/pull/2547"
+}
