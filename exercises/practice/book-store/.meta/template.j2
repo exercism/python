@@ -4,7 +4,12 @@
 {{ macros.header() }}
 
 {% macro test_case(case) -%}
-    {{ macros.simple_path(case, ["basket"]) }}
+    def test_{{ case.description | to_snake }}(self):
+        basket = {{ case.input.basket | python_literal }}
+        self.assertEqual(
+            {{ case.property | to_snake }}(basket),
+            {{ case.expected | python_literal }}
+        )
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
