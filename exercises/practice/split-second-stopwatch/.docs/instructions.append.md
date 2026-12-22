@@ -20,7 +20,7 @@ The tests will be calling the following properties for your Stopwatch object:
 - total
 
 Object properties can be implemented in a variety of ways.
-For one easy method using a decorator, see [`@propery`][at-property].
+For one easy method using a decorator, see [`@property`][at-property].
 Check the expected return types carefully by reviewing the tests.
 
 ## Exception messages
