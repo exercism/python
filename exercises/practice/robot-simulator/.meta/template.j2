@@ -4,24 +4,28 @@
 {{ macros.header(imports=["Robot", "NORTH", "EAST", "SOUTH", "WEST"]) }}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
+    def test_{{ case.description | to_snake }}(self):
         robot = Robot(
-            {{case["input"]["direction"] | upper }},
-            {{case["input"]["position"]["x"]}}, 
-            {{case["input"]["position"]["y"]}}
-        )        
-        {% if case["property"] == "move" %}robot.move("{{case["input"]["instructions"]}}")
+            {{ case.input.direction | upper }},
+            {{ case.input.position.x }},
+            {{ case.input.position.y }}
+        )
+        {% if case.property == "move" -%}
+        robot.move({{ case.input.instructions | python_literal }})
         {% endif %}
-       
-        self.assertEqual(robot.coordinates, ({{case["expected"]["position"]["x"]}}, {{case["expected"]["position"]["y"]}}))
-        self.assertEqual(robot.direction, {{case["expected"]["direction"] | upper }})
+
+        self.assertEqual(
+            robot.coordinates,
+            ({{ case.expected.position.x }}, {{ case.expected.position.y }})
+        )
+        self.assertEqual(robot.direction, {{ case.expected.direction | upper }})
 {%- endmacro %}
 
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for supercase in cases %}
-    # Test {{ supercase["description"] | lower }}
-    {% for case in supercase["cases"] -%}
+    # Test {{ supercase.description | lower }}
+    {% for case in supercase.cases -%}
     {{ test_case(case) }}
-    {% endfor %}{% endfor %}
+    {% endfor %}
+    {% endfor %}

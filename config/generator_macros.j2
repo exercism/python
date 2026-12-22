@@ -44,3 +44,31 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 {{ set }} = {{ class_name }}()
 {%- endif %}
 {%- endmacro %}
+
+{# render_case emits one class-level test method, as in the exercise templates. #}
+{% macro test_cases(cases, render_case, additional_cases=[]) -%}
+    {% for case in cases %}
+    {{ render_case(case) }}
+    {% endfor %}
+    {% if additional_cases %}
+
+    # Additional tests for this track
+
+    {% for case in additional_cases %}
+    {{ render_case(case) }}
+    {% endfor %}
+    {% endif %}
+{%- endmacro %}
+
+{# input_names lists positional argument keys in the function's signature order. #}
+{% macro simple_path(case, input_names) -%}
+    def test_{{ case.description | to_snake }}(self):
+        self.assertEqual(
+            {{ case.property | to_snake }}(
+                {% for name in input_names %}
+                {{ case.input[name] | python_literal }}{{ "," if not loop.last }}
+                {% endfor %}
+            ),
+            {{ case.expected | python_literal }}
+        )
+{%- endmacro %}
