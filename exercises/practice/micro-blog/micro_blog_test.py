@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/micro-blog/canonical-data.json
-# File last updated on 2026-12-13
+# File last updated on 2026-12-23
 
 import unittest
 
@@ -55,7 +55,7 @@ class MicroBlogTest(unittest.TestCase):
         self.assertEqual(truncate("I am the king of the chickens."), "I am")
 
     def test_urdu_my_hovercraft_is_full_of_eels(self):
-        self.assertEqual(truncate("میرا ہوور کرافٹ ایلوں سے بھرا ہوا ہے۔"), "میرا")
+        self.assertEqual(truncate("میرا ہوور کرافٹ ایلوں سے بھرا ہوا ہے۔"), "میرا ")
 
     def test_hungarian_my_hovercraft_is_full_of_eels(self):
         self.assertEqual(truncate("A légpárnás hajóm tele van angolnákkal."), "A lég")
@@ -82,7 +82,22 @@ class MicroBlogTest(unittest.TestCase):
         self.assertEqual(truncate("😱🇭🇺📒🛸🐍⁉️️"), "😱🇭🇺📒🛸🐍")
 
     def test_kurdish_goodbye_and_thanks_for_all_the_fish(self):
-        self.assertEqual(truncate("خوات لەگەڵ، و سوپاس بۆ هەموو ماسییەکان."), "خوات")
+        self.assertEqual(truncate("خوات لەگەڵ، و سوپاس بۆ هەموو ماسییەکان."), "خوات ")
 
     def test_khmer_i_am_the_king_of_the_chickens(self):
         self.assertEqual(truncate("ខ្ញុំគឺជាស្តេចនៃសត្វមាន់។"), "ខ្ញុំគឺជាស្តេច")
+
+    def test_english_with_ascii_whitespace(self):
+        self.assertEqual(truncate(" I	 "), " I")
+
+    def test_english_with_unicode_whitespace(self):
+        self.assertEqual(truncate("  I  "), "  I")
+
+    def test_amharic_with_unicode_whitespace(self):
+        self.assertEqual(truncate(" እኔ  "), " እኔ")
+
+    def test_urdu_with_unicode_whitespace(self):
+        self.assertEqual(truncate(" میں　"), "میں　")
+
+    def test_hebrew_with_ascii_whitespace(self):
+        self.assertEqual(truncate(" אני	"), "אני	")

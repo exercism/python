@@ -45,7 +45,7 @@
       "input": {
         "phrase": "میرا ہوور کرافٹ ایلوں سے بھرا ہوا ہے۔"
       },
-      "expected": "میرا"
+      "expected": "میرا "
     },
     {
       "uuid": "863bdbfe-56e7-46e8-aebb-1ee896f4c9ee",
@@ -118,7 +118,7 @@
       "input": {
         "phrase": "خوات لەگەڵ، و سوپاس بۆ هەموو ماسییەکان."
       },
-      "expected": "خوات"
+      "expected": "خوات "
     },
     {
       "uuid": "bf4d8da2-debd-4b41-8534-db890279e961",
@@ -128,6 +128,46 @@
         "phrase": "ខ្ញុំគឺជាស្តេចនៃសត្វមាន់។"
       },
       "expected": "ខ្ញុំគឺជាស្តេច"
+    },
+    {
+      "description": "English with ascii whitespace",
+      "property": "truncate",
+      "input": {
+        "phrase": " I\t "
+      },
+      "expected": " I"
+    },
+    {
+      "description": "English with unicode whitespace",
+      "property": "truncate",
+      "input": {
+        "phrase": "\u2003\u2006I\u200A\u202F"
+      },
+      "expected": "\u2003\u2006I"
+    },
+    {
+      "description": "Amharic with unicode whitespace",
+      "property": "truncate",
+      "input": {
+        "phrase": "\u205Fእኔ\u2004\u2008"
+      },
+      "expected": "\u205Fእኔ"
+    },
+    {
+      "description": "Urdu with unicode whitespace",
+      "property": "truncate",
+      "input": {
+        "phrase": "\u2007میں\u3000"
+      },
+      "expected": "میں\u3000"
+    },
+    {
+      "description": "Hebrew with ascii whitespace",
+      "property": "truncate",
+      "input": {
+        "phrase": " אני\t"
+      },
+      "expected": "אני\t"
     }
   ]
 }
