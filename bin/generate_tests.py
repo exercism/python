@@ -4,7 +4,7 @@ Generates exercise test suites using canonical-data.json from
 problem-specifications, or .meta/track-only-test-data.json for track-only exercises
 and the exercise's .meta/template.j2.
 
-Additional cases are loaded from .meta/additional-tests.json.
+Additional cases are loaded from .meta/additional-test-cases.json.
 A template and a primary data source are required.
 Canonical data requires .meta/tests.toml; local test data uses it when present.
 
@@ -294,9 +294,9 @@ def load_test_data(exercise: Path, spec_path: Path) -> TypeJSON:
 
 def load_additional_tests(exercise: Path) -> List[TypeJSON]:
     """
-    Loads additional tests from .meta/additional-tests.json
+    Loads additional tests from .meta/additional-test-cases.json
     """
-    full_path = exercise / ".meta/additional-tests.json"
+    full_path = exercise / ".meta/additional-test-cases.json"
     try:
         with full_path.open() as f:
             data = json.load(f)
