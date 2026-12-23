@@ -24,6 +24,10 @@ access the exercises.
 
 Run `bin/generate_tests.py --help` in the terminal for usage information.
 
+For track-only exercises without canonical data, the generator reads `.meta/track-only-test-data.json`.
+This file uses the same `cases` structure as `canonical-data.json`.
+If `.meta/tests.toml` is absent, all local cases are included.
+
 
 ## Test Templates
 
@@ -36,7 +40,7 @@ structure for the exercise you're working on, please consult
 `canonical-data.json`
 - `has_error_case`: Indicates if any test case expects an
 error to be thrown (ex: `False`)
-- `additional_cases`: similar structure to `cases`, but is populated from the exercise's `.meta/additional_tests.json` file if one exists (for an example, see `exercises/practice/word-count/.meta/additional_tests.json`)
+- `additional_cases`: similar structure to `cases`, but is populated from the exercise's `.meta/additional-test-cases.json` file if one exists (for an example, see `exercises/practice/word-count/.meta/additional-test-cases.json`)
 
 Additionally, the following template filters are added for convenience:
 - `to_snake`: Converts a string to snake_case (ex: `{{ "CamelCaseString" | to_snake }}` -> `camel_case_string`)
@@ -96,8 +100,8 @@ Additionally, the following template filters are added for convenience:
 - All Python module and function names should be in snake_case
 (ex: `high_scores`, `personal_best`).
   - Convert using `{{ "personalBest" | to_snake }}`
-- Track-specific tests are defined in the optional file `.meta/additional_tests.json`.
-- The JSON object defined in `.meta/additional_tests.json` should have a single key, `cases`, which has the same structure as the `cases` key in `canonical-data.json`.
+- Track-specific tests are defined in the optional file `.meta/additional-test-cases.json`.
+- The JSON object defined in `.meta/additional-test-cases.json` should have a single key, `cases`, which has the same structure as the `cases` key in `canonical-data.json`.
 - Track-specific tests should be placed after canonical tests in test
 files.
 - Track-specific tests should be marked in the test file with the following comment:

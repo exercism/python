@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Generates exercise test suites using canonical-data.json from
-problem-specifications, or .meta/track_only_test_data.json for track-only exercises
+problem-specifications, or .meta/track-only-test-data.json for track-only exercises
 and the exercise's .meta/template.j2.
 
-Additional cases are loaded from .meta/additional_tests.json.
+Additional cases are loaded from .meta/additional-test-cases.json.
 A template and a primary data source are required.
 Canonical data requires .meta/tests.toml; local test data uses it when present.
 
@@ -228,7 +228,7 @@ def filter_test_cases(cases: List[TypeJSON], opts: TestsTOML) -> List[TypeJSON]:
 
 
 def load_test_data(exercise: Path, spec_path: Path) -> TypeJSON:
-    """Load canonical data, falling back to track-owned .meta/track_only_test_data.json.
+    """Load canonical data, falling back to track-owned .meta/track-only-test-data.json.
 
     Only a missing canonical file triggers the fallback. Invalid canonical
     data or a missing canonical tests.toml must not silently select local data.
@@ -243,7 +243,7 @@ def load_test_data(exercise: Path, spec_path: Path) -> TypeJSON:
         with canonical_path.open(encoding="utf-8") as f:
             spec = json.load(f)
     except FileNotFoundError:
-        local_path = meta_dir / "track_only_test_data.json"
+        local_path = meta_dir / "track-only-test-data.json"
 
         with local_path.open(encoding="utf-8") as f:
             spec = json.load(f)
@@ -294,9 +294,9 @@ def load_test_data(exercise: Path, spec_path: Path) -> TypeJSON:
 
 def load_additional_tests(exercise: Path) -> List[TypeJSON]:
     """
-    Loads additional tests from .meta/additional_tests.json
+    Loads additional tests from .meta/additional-test-cases.json
     """
-    full_path = exercise / ".meta/additional_tests.json"
+    full_path = exercise / ".meta/additional-test-cases.json"
     try:
         with full_path.open() as f:
             data = json.load(f)
