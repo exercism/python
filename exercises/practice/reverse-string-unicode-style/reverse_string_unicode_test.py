@@ -1,5 +1,5 @@
 # These tests are auto-generated with test data from:
-# exercises/practice/reverse-string-unicode-style/.meta/track_only_test_data.json
+# exercises/practice/reverse-string-unicode-style/.meta/track-only-test-data.json
 # File last updated on 2026-12-22
 
 import unittest
