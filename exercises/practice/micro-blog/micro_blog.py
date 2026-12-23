@@ -1,2 +1,2 @@
-def truncate():
+def truncate(phrase):
     pass

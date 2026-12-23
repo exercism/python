@@ -6,18 +6,18 @@
 Microblog asks you to truncate input strings to 5 characters.
 But there is a [difference between what human readers _interpret_ as 5 characters, and what computers interpret as the elements of a string][how-unicode-actually-works].
 In this version, we ask that you truncate the input string into 5 **_user perceived_** characters, and trim any trailing whitespace.
-However, spaces _between words_ should count toward the character limit.
+However, spaces _between words_ should count toward the character limit, and whether whitespace is considered "trailing" depends on how it is displayed (i.e., it differs based on whether the language is left-to-right or right-to-left).
 
 
 This exercise uses features introduced in [`Python 3.15.2`][whats-new-in-3.15.2].
 In particular, changes to the [unicodedata module][unicodedata] and the Unicode database included with core Python.
 For additional information, see:
 
--  [Short Introduction to Unicode and UTF-8][short-intro-to-unicode-utf8]
--  [Unicode Facts You Should Know][unicode-facts]
--  [Unicode How-To from the Python Docs][how-to-unicode]
--  [Unicode 17 (_version used in Python 3.15.2_)][unicode-17]
--  [Unicode DB][unicode-db]
+- [Short Introduction to Unicode and UTF-8][short-intro-to-unicode-utf8]
+- [Unicode Facts You Should Know][unicode-facts]
+- [Unicode How-To from the Python Docs][how-to-unicode]
+- [Unicode 17 (_version used in Python 3.15.2_)][unicode-17]
+- [Unicode DB][unicode-db]
 
 
 While it is _possible_ to solve this in earlier versions of Python, it is very  difficult to do so without a third party library.
