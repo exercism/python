@@ -5,8 +5,8 @@
 
 Reverse String Unicode Style asks you to reverse a Unicode input string or phrase.
 But there is a [difference between what human readers _interpret_ as characters, and what computers interpret as the elements of a string][how-unicode-actually-works].
-In this Unicode version of Reverse String, we ask that you reverse the **_user perceived_** characters, and trim any trailing whitespace.
-However, spaces _between words_ and punctuation count, so don't forget them!
+In this Unicode version of Reverse String, we ask that you reverse the **_user perceived_** characters.
+However, spaces and punctuation count, so don't forget them!
 
 
 This exercise uses features introduced in [`Python 3.15.2`][whats-new-in-3.15.2].
