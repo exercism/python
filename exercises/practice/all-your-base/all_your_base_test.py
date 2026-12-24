@@ -10,7 +10,6 @@ from all_your_base import (
 
 
 class AllYourBaseTest(unittest.TestCase):
-
     def test_single_bit_one_to_decimal(self):
         self.assertEqual(rebase(2, [1], 10), [1])
 
