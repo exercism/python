@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/all-your-base/canonical-data.json
-# File last updated on 2023-07-20
+# File last updated on 2026-12-24
 
 import unittest
 
@@ -10,6 +10,7 @@ from all_your_base import (
 
 
 class AllYourBaseTest(unittest.TestCase):
+
     def test_single_bit_one_to_decimal(self):
         self.assertEqual(rebase(2, [1], 10), [1])
 

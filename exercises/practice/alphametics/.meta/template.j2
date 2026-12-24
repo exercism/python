@@ -5,9 +5,9 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    {% set description = case["description"] | to_snake -%}
+    {% set description = case.description | to_snake -%}
     {% set testdef = "def test_" ~ description ~ "(self):" -%}
-    {% set value = case["input"]["puzzle"] -%}
+    {% set value = case.input.puzzle -%}
     {% set long_test = value|length > 100 -%}
     {% if long_test -%}
     # See https://github.com/exercism/python/pull/1358
@@ -17,7 +17,7 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
     {%- else %}
     {{ testdef }}
     {%- endif %}
-        {% set expected = case["expected"] -%}
+        {% set expected = case.expected -%}
         {% if long_test -%}
         {% for line in value | wrap_overlong(width=62) -%}
         {% if loop.index == 1 -%}
@@ -26,9 +26,8 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
                  {{ line }}
         {% endif -%}
         {% endfor %}
-        self.assertEqual({{ case["property"] }}(puzzle), {{ expected }})
+        self.assertEqual({{ case.property }}(puzzle), {{ expected }})
         {% else -%}
-        self.assertEqual({{ case["property"] }}("{{ value }}"), {{ expected }})
+        self.assertEqual({{ case.property }}("{{ value }}"), {{ expected }})
         {% endif %}
     {% endfor %}
-
