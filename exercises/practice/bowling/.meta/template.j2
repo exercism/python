@@ -1,23 +1,27 @@
 {%- import "generator_macros.j2" as macros with context -%}
+
+{# Compatibility exception: preserve the error requirements accepted by existing
+   published solutions: any Exception subclass with a nonempty message.
+   Do not require the exact canonical message or use macros.assert_error here. #}
 {{ macros.canonical_ref() }}
 
 {{ macros.header(["BowlingGame"]) }}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        rolls = {{ input["previousRolls"] }}
+    {%- set input = case.input -%}
+    def test_{{ case.description | to_snake }}(self):
+        rolls = {{ input.previousRolls }}
         game = self.roll_new_game(rolls)
         {% if case is error_case -%}
-        {% set property = case["property"] -%}
-        with self.assertRaisesWithMessage(Exception):
+        {% set property = case.property -%}
+        with self.assertRaisesRegex(Exception, r".+"):
             {% if property == 'score' -%}
             game.score()
             {% else -%}
-            game.roll({{ input["roll"] }})
+            game.roll({{ input.roll }})
             {% endif -%}
         {% else -%}
-        self.assertEqual(game.score(), {{ case["expected"] }})
+        self.assertEqual(game.score(), {{ case.expected }})
         {% endif %}
 {%- endmacro %}
 
@@ -31,5 +35,3 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
     {{ test_case(case) }}
     {% endfor %}
-
-{{ macros.utility() }}

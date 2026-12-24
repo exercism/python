@@ -32,11 +32,6 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 {%- endif %})
 {%- endmacro %}
 
-{% macro utility() -%}# Utility functions
-    def assertRaisesWithMessage(self, exception):
-        return self.assertRaisesRegex(exception, r".+")
-{%- endmacro %}
-
 {% macro empty_set(set, list, class_name) -%}
 {%- if list|length > 0 -%}
 {{ set }} = {{ class_name }}({{ list }})
@@ -48,15 +43,17 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 {# render_case emits one class-level test method, as in the exercise templates. #}
 {% macro test_cases(cases, render_case, additional_cases=[]) -%}
     {% for case in cases %}
+    {% if case.cases is defined %}
+{{ test_cases(case.cases, render_case) }}
+    {% else %}
     {{ render_case(case) }}
+    {% endif %}
     {% endfor %}
     {% if additional_cases %}
 
     # Additional tests for this track
 
-    {% for case in additional_cases %}
-    {{ render_case(case) }}
-    {% endfor %}
+{{ test_cases(additional_cases, render_case) }}
     {% endif %}
 {%- endmacro %}
 
@@ -71,4 +68,13 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
             ),
             {{ case.expected | python_literal }}
         )
+{%- endmacro %}
+
+
+{# invocation is Python code emitted by the exercise's test_call macro. #}
+{% macro assert_error(case, invocation, exception="ValueError") -%}
+with self.assertRaises({{ exception }}) as err:
+{{ invocation | trim | indent(4, true) }}
+self.assertEqual(type(err.exception), {{ exception }})
+self.assertEqual(err.exception.args[0], {{ case.expected.error | python_literal }})
 {%- endmacro %}

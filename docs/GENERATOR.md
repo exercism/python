@@ -73,9 +73,9 @@ Additionally, the following template filters are added for convenience:
   For a custom `test_case`, follow `simple_path` in `generator_macros.j2` for
   method indentation and whitespace control.
   Omit the third argument for canonical cases only. The additional-tests heading
-  is emitted only when additional cases are supplied and nonempty. This helper
-  iterates a flat list; grouped cases or different rendering logic can keep
-  their own loops.
+  is emitted only when additional cases are supplied and nonempty.
+  The helper recursively walks nested `cases` groups in their original order, including grouped additional cases.
+  Group descriptions are not emitted; keep custom loops when a template needs group headings or different rendering logic.
 - For a single function call followed by `assertEqual`, use `simple_path`:
   ```jinja2
   {% macro test_case(case) -%}
@@ -88,6 +88,24 @@ Additionally, the following template filters are added for convenience:
   property name to snake_case. Bracket access inside the macro is intentional:
   the input field name is dynamic. Keep a custom `test_case` macro for setup,
   input transformations, methods, error cases, or other assertions.
+- For error cases, use `assert_error` inside the test method:
+  ```jinja2
+  {% macro test_call(case) -%}
+  {{ case.property | to_snake }}({{ case.input.phrase | python_literal }})
+  {%- endmacro %}
+
+  {% macro test_case(case) -%}
+      def test_{{ case.description | to_snake }}(self):
+          {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+  {%- endmacro %}
+  ```
+  Pass the Python call emitted by the exercise's `test_call` macro.
+  The helper checks the exception's exact type and its first argument against `case.expected.error`, serialized with `python_literal`.
+  The exception defaults to `ValueError`; pass a Python exception name as the third argument, such as `"MeetupDayException"`, for a custom exception.
+  The exception name is a Python identifier from the template, not data from a test case.
+  Keep any per-case setup before the helper and use the same `test_call` macro for successful assertions.
+  `exercises/practice/affine-cipher/.meta/template.j2` shows both branches and nested case groups.
+  Bowling and two-bucket retain local `assertRaisesRegex` checks for compatibility with existing solutions; their templates document these exceptions.
 - All test templates should begin with
   ```jinja2
     {%- import "generator_macros.j2" as macros with context -%}

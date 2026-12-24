@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/two-bucket/canonical-data.json
-# File last updated on 2025-09-23
+# File last updated on 2026-12-23
 
 import unittest
 
@@ -47,16 +47,12 @@ class TwoBucketTest(unittest.TestCase):
         self.assertEqual(measure(3, 15, 9, "one"), (6, "two", 0))
 
     def test_not_possible_to_reach_the_goal(self):
-        with self.assertRaisesWithMessage(ValueError):
+        with self.assertRaisesRegex(ValueError, r".+"):
             measure(6, 15, 5, "one")
 
     def test_with_the_same_buckets_but_a_different_goal_then_it_is_possible(self):
         self.assertEqual(measure(6, 15, 9, "one"), (10, "two", 0))
 
     def test_goal_larger_than_both_buckets_is_impossible(self):
-        with self.assertRaisesWithMessage(ValueError):
+        with self.assertRaisesRegex(ValueError, r".+"):
             measure(5, 7, 8, "one")
-
-    # Utility functions
-    def assertRaisesWithMessage(self, exception):
-        return self.assertRaisesRegex(exception, r".+")
