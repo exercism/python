@@ -5,11 +5,11 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        candidates = {{ case["input"]["candidates"] }}
-        expected = {{ case["expected"] }}
+    def test_{{ case.description | to_snake }}(self):
+        candidates = {{ case.input.candidates }}
+        expected = {{ case.expected }}
         self.assertCountEqual(
-            {{ case["property"] | to_snake }}("{{ case["input"]["subject"] }}", candidates), expected
+            {{ case.property | to_snake }}({{ case.input.subject | python_literal }}, candidates), expected
         )
 
     {% endfor %}
