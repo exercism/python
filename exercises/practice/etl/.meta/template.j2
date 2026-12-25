@@ -4,14 +4,11 @@
 {{ macros.header()}}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        legacy_data =  { {% for key, value in case["input"]["legacy"].items() %}
+    {%- set input = case.input -%}
+    def test_{{ case.description | to_snake }}(self):
+        legacy_data =  { {% for key, value in input.legacy.items() %}
                             {{key}}: {{value}}{{ "," if not loop.last }}{% endfor %} }
-        data = {{case["expected"]}}
-        self.assertEqual(
-            {{ case["property"] | to_snake }}(legacy_data), data
-        )
+        self.assertEqual({{ case.property | to_snake }}(legacy_data), {{ case.expected }})
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
