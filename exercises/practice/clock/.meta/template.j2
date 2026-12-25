@@ -4,29 +4,29 @@
 {{ macros.header(["Clock"])}}
 
 {%- macro clock(obj) -%}
-Clock({{ obj["hour"] }}, {{ obj["minute"] }})
+Clock({{ obj.hour }}, {{ obj.minute }})
 {%- endmacro -%}
 
 {% set cases = additional_cases + cases %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for casegroup in cases -%}
-    # {{ casegroup["description"].title() }}
-    {% for case in casegroup["cases"] -%}
-    {%- set input = case["input"] -%}
-    {%- set prop = case["property"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
+    # {{ casegroup.description.title() }}
+    {% for case in casegroup.cases -%}
+    {%- set input = case.input -%}
+    {%- set prop = case.property -%}
+    def test_{{ case.description | to_snake }}(self):
         self.assert
             {%- if prop == "equal" -%}
-                {% if not case["expected"] %}Not{% endif %}Equal(
-                {{- clock(input["clock1"]) }},
-                {{- clock(input["clock2"]) }}
+                {% if not case.expected %}Not{% endif %}Equal(
+                {{- clock(input.clock1) }},
+                {{- clock(input.clock2) }}
             {% else -%}
                 Equal({{ 'repr' if prop == 'repr' else 'str' }}({{ clock(input) }}
-                {%- if prop == "add" %} + {{ input["value"] }}
-                {%- elif prop == "subtract" %} - {{ input["value"] }}
+                {%- if prop == "add" %} + {{ input.value }}
+                {%- elif prop == "subtract" %} - {{ input.value }}
                 {%- endif %}), "
-                {{- case["expected"] }}"
+                {{- case.expected }}"
             {%- endif %}
         )
 
