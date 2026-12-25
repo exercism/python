@@ -1,39 +1,45 @@
-{%- extends "master_template.j2" -%}
-{% set imports = ["Board", "WHITE", "BLACK", "NONE"] %}
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
 
-{% macro tuplify(territory_list) -%}
-    {%- if territory_list %}
+{{ macros.header(["Board", "WHITE", "BLACK", "NONE"]) }}
+
+{% macro coordinate_set(coordinates) -%}
+    {%- if coordinates -%}
     {
-    {%- for v in territory_list %}
-    ({{ v | join(', ') }}){{ "," if not loop.last }}
-    {%- endfor %}
+        {% for x, y in coordinates %}
+        ({{ x | python_literal }}, {{ y | python_literal }}){{ "," if not loop.last }}
+        {% endfor %}
     }
-    {%- else %}
+    {%- else -%}
     set()
-    {%- endif %}
+    {%- endif -%}
 {%- endmacro %}
 
+{% macro territory_call(case) -%}
+board.territory(x={{ case.input.x | python_literal }}, y={{ case.input.y | python_literal }})
+{%- endmacro %}
 
 {% macro test_case(case) -%}
-    {%- set expected = case["expected"] %}
-    {%- set exp_error = expected["error"] %}
-    def test_{{ case["description"] | to_snake }}(self):
-        board = Board({{ case["input"]["board"] }})
+    {%- set expected = case.expected -%}
+    def test_{{ case.description | to_snake }}(self):
+        board = Board({{ case.input.board | python_literal }})
         {%- if case is error_case %}
-        with self.assertRaises(ValueError) as err:
-            board.territory(x={{ case["input"]["x"] }}, y={{ case["input"]["y"] }})
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ exp_error }}")
-        {%- else %}
-        {%- if "owner" in case["expected"] %}
-        stone, territory = board.territory(x={{ case["input"]["x"] }}, y={{ case["input"]["y"] }})
-        self.assertEqual(stone, {{ case["expected"]["owner"] }})
-        self.assertSetEqual(territory, {{ tuplify(case["expected"]["territory"]) }})
+        {{ macros.assert_error(case, territory_call(case)) | indent(8) }}
+        {%- elif "owner" in expected %}
+        stone, territory = {{ territory_call(case) }}
+        self.assertEqual(stone, {{ expected.owner }})
+        self.assertSetEqual(territory, {{ coordinate_set(expected.territory) | indent(8) }})
         {%- else %}
         territories = board.territories()
-        {%- for (k, v) in case["expected"].items() %}
-        self.assertSetEqual(territories[{{k.replace("territory", "") | upper }}], {{tuplify(v)}})
+        {%- for owner, coordinates in expected.items() %}
+        self.assertSetEqual(
+            territories[{{ owner | replace("territory", "") | upper }}],
+            {{ coordinate_set(coordinates) | indent(12) }}
+        )
         {%- endfor %}
         {%- endif %}
-        {%- endif %}
 {%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case, additional_cases) }}
+
