@@ -1,12 +1,12 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(["CircularBuffer","BufferEmptyException", "BufferFullException"]) }}
+{{ macros.header(["CircularBuffer", "BufferEmptyException", "BufferFullException"]) }}
 
 {% macro call_op(op) -%}
-buf.{{ op["operation"] }}(
+buf.{{ op.operation }}(
     {% if "item" in op -%}
-    "{{ op["item"] }}"
+    "{{ op.item }}"
     {%- endif -%}
 )
 {%- endmacro -%}
@@ -14,14 +14,14 @@ buf.{{ op["operation"] }}(
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases %}
-    {%- set input = case["input"] -%}
-    {%- set case_name = case["description"] | to_snake %}
+    {%- set input = case.input -%}
+    {%- set case_name = case.description | to_snake %}
     def test_{{ case_name }}(self):
-        buf = CircularBuffer({{ input["capacity"] }})
-        {% for op in input["operations"] -%}
+        buf = CircularBuffer({{ input.capacity }})
+        {% for op in input.operations -%}
         {% if op.get("should_succeed", True) -%}
         {% if "expected" in op -%}
-        self.assertEqual({{ call_op(op) }}, "{{ op["expected"] }}")
+        self.assertEqual({{ call_op(op) }}, "{{ op.expected }}")
         {% else -%}
         {{ call_op(op) }}
         {% endif -%}
