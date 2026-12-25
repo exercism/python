@@ -6,8 +6,9 @@ from datetime import datetime
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    {% set input = case["input"]["moment"] | parse_datetime(strip_module=true) -%}
-    {% set expected = case["expected"] | parse_datetime(strip_module=true) -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        self.assertEqual({{ case["property"] }}({{ input }}), {{ expected }})
+    def test_{{ case.description | to_snake }}(self):
+        self.assertEqual(
+        {{ case.property }}({{ case.input.moment | parse_datetime(strip_module=true) }}),
+        {{ case.expected | parse_datetime(strip_module=true) }}
+        )
     {% endfor %}

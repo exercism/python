@@ -1,38 +1,39 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(imports = ["evaluate", "StackUnderflowError"])}}
+{{ macros.header(["evaluate", "StackUnderflowError"]) }}
 
+{% macro test_call(case) -%}
+{{ case.property | to_snake }}({{ case.input.instructions | python_literal }})
+{%- endmacro %}
+
+{# Keep the existing track-specific messages and str(exception.args[0]) checks. #}
 {% macro test_case(group, case) -%}
-    def test_{{ group | to_snake }}_{{ case["description"] | to_snake }}(self):
+    def test_{{ group | to_snake }}_{{ case.description | to_snake }}(self):
         {%- if case is error_case %}
-        {%- if case["expected"]["error"] == "divide by zero" %}
-        # {{ case["expected"]["error"] }}
-        with self.assertRaises(ZeroDivisionError) as err:
-            {{ case["property"] }}({{ case["input"]["instructions"] }})
-        self.assertEqual(type(err.exception), ZeroDivisionError)
-        self.assertEqual(str(err.exception.args[0]), "{{ case["expected"]["error"] }}")
-        {%- else %}
-        {%- if "stack" in case["expected"]["error"] %}
-        with self.assertRaises(StackUnderflowError) as err:
-            {{ case["property"] }}({{ case["input"]["instructions"] }})
-        self.assertEqual(type(err.exception), StackUnderflowError)
-        self.assertEqual(str(err.exception.args[0]), "Insufficient number of items in stack")
-        {%- else %}
-        with self.assertRaises(ValueError) as err:
-            {{ case["property"] }}({{ case["input"]["instructions"] }})
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(str(err.exception.args[0]), "{{ case["expected"]["error"] }}")
+        {%- set message = case.expected.error %}
+        {%- set exception = "ValueError" %}
+        {%- if message == "divide by zero" %}
+        {%- set exception = "ZeroDivisionError" %}
+        # {{ message }}
+        {%- elif "stack" in message %}
+        {%- set exception = "StackUnderflowError" %}
+        {%- set message = "Insufficient number of items in stack" %}
         {%- endif %}
-        {%- endif %}
+        with self.assertRaises({{ exception }}) as err:
+            {{ test_call(case) }}
+        self.assertEqual(type(err.exception), {{ exception }})
+        self.assertEqual(str(err.exception.args[0]), {{ message | python_literal }})
         {%- else %}
-        self.assertEqual({{ case["property"] }}({{ case["input"]["instructions"] }}), {{ case["expected"] }})
+        self.assertEqual({{ test_call(case) }}, {{ case.expected | python_literal }})
         {%- endif %}
 {%- endmacro %}
 
+{# Group prefixes distinguish repeated descriptions and must remain in test names. #}
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-{% for case in cases %}
-    {% for subcase in case["cases"] -%}
-    {{ test_case(case["description"], subcase) }}
+{% for group in cases %}
+    {% for case in group.cases -%}
+    {{ test_case(group.description, case) }}
     {% endfor %}
 {% endfor %}
+
