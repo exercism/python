@@ -3,20 +3,17 @@
 
 {{ macros.header() }}
 
-class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    {% for subcase in case["cases"] -%}
-    {% for subsubcase in subcase["cases"] -%}
-    def test_{{ subsubcase["description"] | to_snake }}(self):
-        {% set start = subsubcase["input"]["startBottles"] -%}
-        {% set take = subsubcase["input"]["takeDown"] -%}
-        expected = {{ subsubcase["expected"] }}
+{% macro test_case(case) -%}
+    {%- set start = case.input.startBottles -%}
+    {%- set take = case.input.takeDown -%}
+    def test_{{ case.description | to_snake }}(self):
+        expected = {{ case.expected | python_literal }}
         {%- if take == 1 %}
-        self.assertEqual({{ subsubcase["property"] }}(start={{ start}}), expected)
-        {% else %}
-        self.assertEqual({{ subsubcase["property"] }}(start={{ start}}, take={{ take }}), expected)
-        {% endif %}
+        self.assertEqual({{ case.property | to_snake }}(start={{ start }}), expected)
+        {%- else %}
+        self.assertEqual({{ case.property | to_snake }}(start={{ start }}, take={{ take }}), expected)
+        {%- endif %}
+{%- endmacro %}
 
-    {% endfor %}
-    {% endfor %}
-    {% endfor %}
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case) }}

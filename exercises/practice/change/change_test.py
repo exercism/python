@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/change/canonical-data.json
-# File last updated on 2024-03-05
+# File last updated on 2026-12-25
 
 import unittest
 
@@ -10,6 +10,7 @@ from change import (
 
 
 class ChangeTest(unittest.TestCase):
+
     def test_change_for_1_cent(self):
         self.assertEqual(find_fewest_coins([1, 5, 10, 25], 1), [1])
 
