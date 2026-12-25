@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/collatz-conjecture/canonical-data.json
-# File last updated on 2023-07-20
+# File last updated on 2026-12-25
 
 import unittest
 
@@ -10,6 +10,7 @@ from collatz_conjecture import (
 
 
 class CollatzConjectureTest(unittest.TestCase):
+
     def test_zero_steps_for_one(self):
         self.assertEqual(steps(1), 0)
 

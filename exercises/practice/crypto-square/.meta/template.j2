@@ -5,9 +5,9 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        value = "{{ case["input"]["plaintext"] }}"
-        expected = "{{ case["expected"] }}"
+    def test_{{ case.description | to_snake }}(self):
+        value = "{{ case.input.plaintext }}"
+        expected = {{ case.expected | python_literal }}
         self.assertEqual(cipher_text(value), expected)
 
     {% endfor %}
