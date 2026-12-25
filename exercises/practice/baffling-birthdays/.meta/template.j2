@@ -9,14 +9,14 @@ from calendar import isleap
 
 
 {% macro test_case(case) -%}
-{%- set input = case["input"]["birthdates"] -%}
-def test_{{ case["description"] | to_snake }}(self):
-    self.assertEqual({{ case["property"] | to_snake }}({{ case["input"]["birthdates"] }}), {{ case["expected"] }})
+{%- set input = case.input.birthdates -%}
+def test_{{ case.description | to_snake }}(self):
+    self.assertEqual({{ case.property | to_snake }}({{ input }}), {{ case.expected }})
 {%- endmacro %}
 {% macro test_case_probablity(case) -%}
-    {%- set input = case["input"]["groupSize"] -%}
-def test_{{ case["description"] | to_snake }}(self):
-    self.assertAlmostEqual({{ case["property"] | to_snake }}({{ case["input"]["groupSize"] }}), {{ case["expected"] }}, delta=2)
+    {%- set input = case.input.groupSize -%}
+def test_{{ case.description | to_snake }}(self):
+    self.assertAlmostEqual({{ case.property | to_snake }}({{ input }}), {{ case.expected }}, delta=2)
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
