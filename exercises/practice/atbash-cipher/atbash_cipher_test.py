@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/atbash-cipher/canonical-data.json
-# File last updated on 2023-07-20
+# File last updated on 2026-12-24
 
 import unittest
 
@@ -11,6 +11,7 @@ from atbash_cipher import (
 
 
 class AtbashCipherTest(unittest.TestCase):
+
     def test_encode_yes(self):
         self.assertEqual(encode("yes"), "bvh")
 

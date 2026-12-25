@@ -7,31 +7,29 @@
 {%- if tree_obj is none -%}
 None
 {%- else -%}
-TreeNode("{{ tree_obj["data"] }}",
-    {{- build_tree(tree_obj["left"]) -}},
-    {{- build_tree(tree_obj["right"]) -}})
+TreeNode("{{ tree_obj.data }}",
+    {{- build_tree(tree_obj.left) -}},
+    {{- build_tree(tree_obj.right) -}})
 {%- endif -%}
 {%- endmacro -%}
 
 {%- macro test_case(case) %}
-    def test_{{ case["description"] | to_snake }}(self):
-    {%- set prop = case["property"] -%}
-    {%- set tree_data = case["input"]["treeData"] -%}
-    {%- set expected = case["expected"] -%}
-    {%- if expected is mapping %}
+    def test_{{ case.description | to_snake }}(self):
+    {%- set tree_data = case.input.treeData -%}
+    {%- if case.expected is mapping %}
         {%- set assertion = "assertTreeEqual" %}
-        expected = {{ build_tree(expected) }}
+        expected = {{ build_tree(case.expected) }}
     {%- else %}
         {%- set assertion = "assertEqual" %}
-        expected = {{ expected }}
+        expected = {{ case.expected }}
     {%- endif %}
-        self.{{ assertion }}(BinarySearchTree({{ tree_data }}).{{ prop | to_snake }}(),expected)
+        self.{{ assertion }}(BinarySearchTree({{ tree_data }}).{{ case.property | to_snake }}(),expected)
 {%- endmacro -%}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
 {%- for case in cases %}
     {%- if "cases" in case %}
-        {%- for subcase in case["cases"] %}
+        {%- for subcase in case.cases %}
             {{ test_case(subcase) }}
         {%- endfor %}
     {%- else -%}
