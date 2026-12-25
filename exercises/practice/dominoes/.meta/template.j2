@@ -13,11 +13,11 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        input_dominoes = {{ tuplify(case["input"]["dominoes"]) }}
+    def test_{{ case.description | to_snake }}(self):
+        input_dominoes = {{ tuplify(case.input.dominoes) }}
         output_chain = can_chain(input_dominoes)
 
-        {%- if case["expected"] %}
+        {%- if case.expected %}
         self.assert_correct_chain(input_dominoes, output_chain)
         {%- else %}
         self.refute_correct_chain(input_dominoes, output_chain)
