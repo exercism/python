@@ -3,41 +3,32 @@
 
 {{ macros.header(["Character", "modifier"]) }}
 
-{% macro test_case(supercase) -%}
-    {% set property = supercase["property"] -%}
-    {% set description = supercase["description"] | to_snake -%}
-    {% if "cases" in supercase -%}
-    {% for case in supercase["cases"] -%}
-    def test_{{ case["description"] | replace("-","n") | to_snake }}(self):
-        {% set value = case["input"]["score"] -%}
-        {% set expected = case["expected"] -%}
-        self.assertEqual({{ case["property"] }}({{ value }}), {{ expected }})
-    {% endfor %}
-
-    {% elif property == "ability" -%}
-    def test_{{ description }}(self):
-        score = Character().{{ property }}()
-        self.assertIs({{ supercase["expected"] | replace("&&","and") }}, True)
-
-    {% elif property == "character" -%}
-    def test_{{ description}}(self):
-        Char = Character()
-        {% for ability in supercase["expected"] -%}
-        {% set statement = supercase["expected"][ability] | replace("&&","and") | replace(ability, ["Char.", ability ]|join("")) -%}
-        {% if ability == "hitpoints" -%}
-        {% set statement = statement | replace("constitution","Char.constitution") -%}
-        {%- endif -%}
-        self.assertIs({{ statement }}, True)
-        {% endfor %}
-
-    {% elif property == "strength" -%}
-    def test_{{ description }}(self):
-        Char = Character()
-        self.assertIs({{ supercase["expected"] | replace(property , ["Char.", property]|join(""))}}, True)
+{# These expected values are assertion expressions, not Python literals. #}
+{% macro character_assertion(statement, ability) -%}
+    {%- set statement = statement | replace("&&", "and") | replace(ability, "Char." ~ ability) -%}
+    {%- if ability == "hitpoints" -%}
+        {%- set statement = statement | replace("constitution", "Char.constitution") -%}
     {%- endif -%}
+self.assertIs({{ statement }}, True)
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+    def test_{{ case.description | replace("-", "n") | to_snake }}(self):
+        {%- if case.property == "modifier" %}
+        self.assertEqual(modifier({{ case.input.score | python_literal }}), {{ case.expected | python_literal }})
+        {%- elif case.property == "ability" %}
+        score = Character().ability()
+        self.assertIs({{ case.expected | replace("&&", "and") }}, True)
+        {%- elif case.property == "character" %}
+        Char = Character()
+        {%- for ability, statement in case.expected.items() %}
+        {{ character_assertion(statement, ability) }}
+        {%- endfor %}
+        {%- elif case.property == "strength" %}
+        Char = Character()
+        {{ character_assertion(case.expected, "strength") }}
+        {%- endif %}
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for supercase in cases -%}
-        {{ test_case(supercase) }}
-    {% endfor %}
+    {{ macros.test_cases(cases, test_case, additional_cases) | trim }}

@@ -5,6 +5,6 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        self.assertEqual({{ case["property"] }}({{ case["input"]["x"] }}, {{ case["input"]["y"] }}), {{ case["expected"] }})
+    def test_{{ case.description | to_snake }}(self):
+        self.assertEqual({{ case.property }}({{ case.input.x }}, {{ case.input.y }}), {{ case.expected }})
     {% endfor %}
