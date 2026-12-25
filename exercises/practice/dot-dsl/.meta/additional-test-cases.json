@@ -1,0 +1,378 @@
+{
+  "comments": [
+    "The Python track implements an internal tuple-based DSL, as documented in the instructions append.",
+    "Canonical data tests an external DOT-text parser. Only its empty-graph case is used directly.",
+    "These cases preserve the existing Python test methods, inputs, ordering, exception types, and messages.",
+    "input.graphs describes one or more Graph constructor calls within the same test; arguments is the positional argument list.",
+    "A graph-data tuple is represented as a JSON array. Its first value may name the NODE, EDGE, or ATTR constant.",
+    "expected.nodes and expected.edges contain the positional arguments for Node and Edge constructors.",
+    "test_name preserves an existing method name when normal snake-case conversion would change it."
+  ],
+  "cases": [
+    {
+      "description": "graph with one node",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "NODE",
+                  "a",
+                  {}
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "nodes": [
+          [
+            "a",
+            {}
+          ]
+        ],
+        "edges": [],
+        "attrs": {}
+      }
+    },
+    {
+      "description": "graph with one node with keywords",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "NODE",
+                  "a",
+                  {
+                    "color": "green"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "nodes": [
+          [
+            "a",
+            {
+              "color": "green"
+            }
+          ]
+        ],
+        "edges": [],
+        "attrs": {}
+      }
+    },
+    {
+      "description": "graph with one edge",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "EDGE",
+                  "a",
+                  "b",
+                  {}
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "nodes": [],
+        "edges": [
+          [
+            "a",
+            "b",
+            {}
+          ]
+        ],
+        "attrs": {}
+      }
+    },
+    {
+      "description": "graph with one attribute",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "ATTR",
+                  "foo",
+                  "1"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "nodes": [],
+        "edges": [],
+        "attrs": {
+          "foo": "1"
+        }
+      }
+    },
+    {
+      "description": "graph with attributes",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "ATTR",
+                  "foo",
+                  "1"
+                ],
+                [
+                  "ATTR",
+                  "title",
+                  "Testing Attrs"
+                ],
+                [
+                  "NODE",
+                  "a",
+                  {
+                    "color": "green"
+                  }
+                ],
+                [
+                  "NODE",
+                  "c",
+                  {}
+                ],
+                [
+                  "NODE",
+                  "b",
+                  {
+                    "label": "Beta!"
+                  }
+                ],
+                [
+                  "EDGE",
+                  "b",
+                  "c",
+                  {}
+                ],
+                [
+                  "EDGE",
+                  "a",
+                  "b",
+                  {
+                    "color": "blue"
+                  }
+                ],
+                [
+                  "ATTR",
+                  "bar",
+                  "true"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "nodes": [
+          [
+            "a",
+            {
+              "color": "green"
+            }
+          ],
+          [
+            "c",
+            {}
+          ],
+          [
+            "b",
+            {
+              "label": "Beta!"
+            }
+          ]
+        ],
+        "edges": [
+          [
+            "b",
+            "c",
+            {}
+          ],
+          [
+            "a",
+            "b",
+            {
+              "color": "blue"
+            }
+          ]
+        ],
+        "attrs": {
+          "foo": "1",
+          "title": "Testing Attrs",
+          "bar": "true"
+        }
+      }
+    },
+    {
+      "description": "malformed graph",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              1
+            ]
+          },
+          {
+            "arguments": [
+              "problematic"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "TypeError",
+        "error": "Graph data malformed"
+      }
+    },
+    {
+      "description": "malformed graph item",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                []
+              ]
+            ]
+          },
+          {
+            "arguments": [
+              [
+                [
+                  "ATTR"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "TypeError",
+        "error": "Graph item incomplete"
+      }
+    },
+    {
+      "description": "malformed attr",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "ATTR",
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "ValueError",
+        "error": "Attribute is malformed"
+      }
+    },
+    {
+      "description": "malformed node",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "NODE",
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "ValueError",
+        "error": "Node is malformed"
+      }
+    },
+    {
+      "description": "malformed EDGE",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  "EDGE",
+                  1,
+                  2
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "ValueError",
+        "error": "Edge is malformed"
+      },
+      "test_name": "malformed_EDGE"
+    },
+    {
+      "description": "unknown item",
+      "property": "graph",
+      "input": {
+        "graphs": [
+          {
+            "arguments": [
+              [
+                [
+                  99,
+                  1,
+                  2
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "ValueError",
+        "error": "Unknown item"
+      }
+    }
+  ]
+}

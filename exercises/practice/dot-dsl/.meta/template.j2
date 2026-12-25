@@ -1,0 +1,66 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header(["Graph", "Node", "Edge", "NODE", "EDGE", "ATTR"]) }}
+
+{# Python uses an internal tuple DSL, documented in the instructions append.
+   Only the canonical empty-graph case matches this API directly; tests.toml
+   excludes the DOT-text parser cases. Additional cases preserve the Python API.
+   The local macros translate JSON records into constructor calls, not DOT text. #}
+
+{% macro graph_tuple(values) -%}
+(
+    {%- for value in values -%}
+        {%- if loop.first and value in ["NODE", "EDGE", "ATTR"] -%}
+            {{ value }}
+        {%- else -%}
+            {{ value | python_literal }}
+        {%- endif -%}
+        {{ ", " if not loop.last or values | length == 1 }}
+    {%- endfor -%}
+)
+{%- endmacro %}
+
+{% macro graph_call(graph) -%}
+Graph(
+    {% for argument in graph.arguments %}
+    {% if argument is sequence and argument is not string and argument is not mapping %}
+    [
+        {% for item in argument %}
+        {{ graph_tuple(item) }}{{ "," if not loop.last }}
+        {% endfor %}
+    ]
+    {% else %}
+    {{ argument | python_literal }}
+    {% endif %}
+    {{ "," if not loop.last }}
+    {% endfor %}
+)
+{%- endmacro %}
+
+{% macro objects(class_name, records) -%}
+[
+    {% for arguments in records %}
+    {{ class_name }}({% for argument in arguments %}{{ argument | python_literal }}{{ ", " if not loop.last }}{% endfor %}){{ "," if not loop.last }}
+    {% endfor %}
+]
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+    {%- set graphs = case.input.graphs | default([{"arguments": []}]) -%}
+    def test_{{ case.test_name | default(case.description | to_snake) }}(self):
+        {%- for graph in graphs %}
+        {%- if case is error_case %}
+        {%- set exception = {"TypeError": "TypeError", "ValueError": "ValueError"}[case.expected.type] %}
+        {{ macros.assert_error(case, graph_call(graph), exception) | indent(8) }}
+        {%- else %}
+        g = {{ graph_call(graph) | indent(8) }}
+        self.assertEqual(g.nodes, {{ objects("Node", case.expected.nodes) | indent(8) }})
+        self.assertEqual(g.edges, {{ objects("Edge", case.expected.edges) | indent(8) }})
+        self.assertEqual(g.attrs, {{ case.expected.attrs | python_literal }})
+        {%- endif %}
+        {%- endfor %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {{ macros.test_cases(cases, test_case, additional_cases) | trim }}
