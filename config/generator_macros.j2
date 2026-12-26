@@ -58,9 +58,9 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 {%- endmacro %}
 
 {# input_names lists positional argument keys in the function's signature order. #}
-{% macro simple_path(case, input_names) -%}
+{% macro simple_path(case, input_names, assert_is=false) -%}
     def test_{{ case.description | to_snake }}(self):
-        self.assertEqual(
+        self.assert{{ "Is" if assert_is else "Equal" }}(
             {{ case.property | to_snake }}(
                 {% for name in input_names %}
                 {{ case.input[name] | python_literal }}{{ "," if not loop.last }}

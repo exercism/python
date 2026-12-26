@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/line-up/canonical-data.json
-# File last updated on 2026-12-02
+# File last updated on 2026-12-26
 
 import unittest
 
@@ -10,6 +10,7 @@ from line_up import (
 
 
 class LineUpTest(unittest.TestCase):
+
     def test_format_smallest_non_exceptional_ordinal_numeral_4(self):
         self.assertEqual(
             line_up("Gianna", 4),

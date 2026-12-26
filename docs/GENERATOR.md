@@ -82,6 +82,9 @@ Additionally, the following template filters are added for convenience:
       {{ macros.simple_path(case, ["basket"]) }}
   {%- endmacro %}
   ```
+  The assertion defaults to `assertEqual`.
+  Pass `assert_is=true` to preserve an identity assertion, for example `{{ macros.simple_path(case, ["year"], assert_is=true) }}`.
+  For Boolean results, `assertIs` distinguishes `True` and `False` from equal values such as `1` and `0`.
   List input field names in positional argument order (for example,
   `["digits", "span"]`). The macro reads those fields from `case.input`, uses
   `python_literal` for arguments and the expected value, and converts the

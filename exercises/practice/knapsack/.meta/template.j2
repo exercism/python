@@ -5,13 +5,11 @@
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
     {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {%- set weight = case["input"]["maximumWeight"] %}
+    def test_{{ case.description | to_snake }}(self):
         {%- set items = case["input"]["items"] %}
-        {%- set expected = case["expected"] %}
         {%- if not items %}
-            self.assertEqual({{case["property"] |to_snake}}({{weight}},[]), {{expected}})
+            self.assertEqual({{ case.property |to_snake }}({{ case.input.maximumWeight }},[]), {{ case.expected }})
         {% else %}
-            self.assertEqual({{ case["property"] |to_snake }}({{weight}}, {{items}}), {{expected}})
+            self.assertEqual({{ case.property |to_snake }}({{ case.input.maximumWeight }}, {{ items }}), {{ case.expected }})
         {% endif%}
     {% endfor %}

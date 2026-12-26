@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/leap/canonical-data.json
-# File last updated on 2026-12-18
+# File last updated on 2026-12-26
 
 import unittest
 
@@ -10,6 +10,7 @@ from leap import (
 
 
 class LeapTest(unittest.TestCase):
+
     def test_year_not_divisible_by_4_is_not_a_leap_year(self):
         self.assertIs(leap_year(2015), False)
 
