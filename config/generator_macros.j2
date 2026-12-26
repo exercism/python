@@ -72,9 +72,9 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 
 
 {# invocation is Python code emitted by the exercise's test_call macro. #}
-{% macro assert_error(case, invocation, exception="ValueError") -%}
+{% macro assert_error(case, invocation, exception="ValueError", message=none) -%}
 with self.assertRaises({{ exception }}) as err:
 {{ invocation | trim | indent(4, true) }}
 self.assertEqual(type(err.exception), {{ exception }})
-self.assertEqual(err.exception.args[0], {{ case.expected.error | python_literal }})
+self.assertEqual(err.exception.args[0], {{ (case.expected.error if message is none else message) | python_literal }})
 {%- endmacro %}

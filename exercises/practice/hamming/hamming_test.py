@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/hamming/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-26
 
 import unittest
 
@@ -10,6 +10,7 @@ from hamming import (
 
 
 class HammingTest(unittest.TestCase):
+
     def test_empty_strands(self):
         self.assertEqual(distance("", ""), 0)
 
@@ -28,27 +29,23 @@ class HammingTest(unittest.TestCase):
     def test_disallow_first_strand_longer(self):
         with self.assertRaises(ValueError) as err:
             distance("AATG", "AAA")
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "Strands must be of equal length.")
 
     def test_disallow_second_strand_longer(self):
         with self.assertRaises(ValueError) as err:
             distance("ATA", "AGTG")
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "Strands must be of equal length.")
 
     def test_disallow_empty_first_strand(self):
         with self.assertRaises(ValueError) as err:
             distance("", "G")
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "Strands must be of equal length.")
 
     def test_disallow_empty_second_strand(self):
         with self.assertRaises(ValueError) as err:
             distance("G", "")
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "Strands must be of equal length.")

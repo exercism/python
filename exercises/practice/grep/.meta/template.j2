@@ -26,17 +26,13 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
 {% set suite_tests = cases -%}
 
 {%- macro test_case(case) -%}
-    {% set expected = case['expected'] -%}
-    {% set pattern = case['input']['pattern'] -%}
-    {% set flags = case['input']['flags'] -%}
-    {% set files = case['input']['files'] -%}
-    def test_{{ case["description"] | to_snake }}(self, mock_file, mock_open):
+    def test_{{ case.description | to_snake }}(self, mock_file, mock_open):
         self.assertMultiLineEqual(
-            grep("{{ pattern }}", "{{ flags|join(" ") }}", {{ files }}),
-            {% if expected == [] -%}
+            grep("{{ case.input.pattern }}", "{{ case.input.flags|join(" ") }}", {{ case.input.files }}),
+            {% if case.expected == [] -%}
             ""
             {% else %}
-            {% for e in expected -%}
+            {% for e in case.expected -%}
             "{{ e }}\n"
             {% endfor %}
             {% endif %}
@@ -44,8 +40,8 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
 {%- endmacro -%}
 
 {% for cases in suite_tests -%}
-    # {{ cases["description"] }}
-    {% for case in cases["cases"] -%}
+    # {{ cases.description }}
+    {% for case in cases.cases -%}
     {{ test_case(case) }}
     {% endfor %}
 

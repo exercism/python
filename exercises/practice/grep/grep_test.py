@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/grep/canonical-data.json
-# File last updated on 2026-12-02
+# File last updated on 2026-12-26
 
 import io
 import unittest
@@ -51,6 +51,7 @@ def open_mock(fname, *args, **kwargs):
 @mock.patch("io.StringIO", name="StringIO", wraps=io.StringIO)
 class GrepTest(unittest.TestCase):
     # Test grepping a single file
+
     def test_one_file_one_match_no_flags(self, mock_file, mock_open):
         self.assertMultiLineEqual(
             grep("Agamemnon", "", ["iliad.txt"]), "Of Atreus, Agamemnon, King of men.\n"
@@ -151,6 +152,7 @@ class GrepTest(unittest.TestCase):
         )
 
     # Test grepping multiple files at once
+
     def test_multiple_files_one_match_no_flags(self, mock_file, mock_open):
         self.assertMultiLineEqual(
             grep(
