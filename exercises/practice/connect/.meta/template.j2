@@ -1,5 +1,7 @@
-{%- extends "master_template.j2" -%}
-{% set imports = ["ConnectGame"] %}
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header(["ConnectGame"]) }}
 
 {% macro test_case(case) -%}
     def test_{{ case.description | to_snake }}(self):
@@ -8,3 +10,6 @@
         self.assertEqual(winner, {{ case.expected | python_literal }})
 
 {%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case, additional_cases) }}
