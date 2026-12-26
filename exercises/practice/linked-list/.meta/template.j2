@@ -3,71 +3,33 @@
 
 {{ macros.header(["LinkedList"]) }}
 
-{% macro test_case(case) -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        lst = LinkedList()
-        {%- set inputs = case["input"]["operations"] -%}
-        {%- if case["expected"] -%}
-            {%- set error_case = true -%}
-            {%- set error_msg =  case["expected"]["error"] -%}
-            {%- set error_operation = inputs[-1]["operation"] -%}
-        {% endif %}
-        {%- if case["expected"] and inputs|length > 1 -%}
-            {%- set inputs = inputs[:-1] -%}
-        {%- elif case["expected"] -%}
-            {%- set inputs = [] -%}
-        {%- endif -%}
-        {%- for input in inputs -%}
-            {%- set operation = input["operation"] -%}
-            {%- set value = input["value"] -%}
-            {%- set expected = input["expected"] %}
-            {%- if operation and value %}
-        lst.{{ operation }}({{ value }})
-            {%- elif operation and expected %}
-                {%- if operation == "count" %}
-        self.assertEqual(len(lst), {{ expected }})
-                {%- else %}
-        self.assertEqual(lst.{{ operation }}(), {{ expected }})
-                {%- endif %}
-            {%- elif operation == "pop" or operation == "shift" %}
-        lst.{{ operation }}({{ value }})
-            {%- elif operation == "count" %}
-        self.assertEqual(len(lst), {{ expected }})
-        {%- endif  %}
-    {%- endfor %}
-    {%- if error_case %}
-        {%- if error_operation == "pop" or error_operation == "shift" %}
-        with self.assertRaises(IndexError) as err:
-            lst.{{ error_operation }}()
-
-        to_validate = err.exception
-        to_validate_msg = err.exception.args[0]
-
-        self.assertEqual(type(to_validate), IndexError)
-        self.assertEqual(to_validate_msg, "{{ error_msg }}")
-
-        {%- elif error_operation == "delete" %}
-        with self.assertRaises(ValueError) as err:
-            lst.{{ error_operation }}({{ value if value else 0 }})
-
-        to_validate = err.exception
-        to_validate_msg = err.exception.args[0]
-
-        self.assertEqual(type(to_validate), ValueError)
-        self.assertEqual(to_validate_msg, "{{ error_msg }}")
-        {%- endif  %}
-    {%- endif  %}
+{% macro operation_call(step) -%}
+    {%- if step.operation == "count" -%}
+    len(lst)
+    {%- else -%}
+    lst.{{ step.operation }}({% if "value" in step %}{{ step.value | python_literal }}{% endif %})
+    {%- endif -%}
 {%- endmacro %}
 
+{% macro test_case(case) -%}
+    {%- set operations = case.input.operations -%}
+    def test_{{ case.description | to_snake }}(self):
+        lst = LinkedList()
+        {%- for step in (operations[:-1] if case is error_case else operations) %}
+        {%- if "expected" in step %}
+        self.assertEqual({{ operation_call(step) }}, {{ step.expected | python_literal }})
+        {%- else %}
+        {{ operation_call(step) }}
+        {%- endif %}
+        {%- endfor %}
+        {%- if case is error_case %}
+        {{ macros.assert_error(
+            case,
+            operation_call(operations[-1]),
+            exception="ValueError" if operations[-1].operation == "delete" else "IndexError"
+        ) | indent(8) }}
+        {%- endif %}
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-        {{ test_case(case) }}
-    {% endfor %}
-    {% if additional_cases | length -%}
-
-    # Additional tests for this track
-    {% for case in additional_cases -%}
-    {{ test_case(case) }}
-    {% endfor %}
-    {%- endif %}
+    {{ macros.test_cases(cases, test_case, additional_cases) | trim }}
