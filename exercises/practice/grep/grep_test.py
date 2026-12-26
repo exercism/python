@@ -51,7 +51,6 @@ def open_mock(fname, *args, **kwargs):
 @mock.patch("io.StringIO", name="StringIO", wraps=io.StringIO)
 class GrepTest(unittest.TestCase):
     # Test grepping a single file
-
     def test_one_file_one_match_no_flags(self, mock_file, mock_open):
         self.assertMultiLineEqual(
             grep("Agamemnon", "", ["iliad.txt"]), "Of Atreus, Agamemnon, King of men.\n"
@@ -152,7 +151,6 @@ class GrepTest(unittest.TestCase):
         )
 
     # Test grepping multiple files at once
-
     def test_multiple_files_one_match_no_flags(self, mock_file, mock_open):
         self.assertMultiLineEqual(
             grep(
