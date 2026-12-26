@@ -3,8 +3,11 @@
 
 {{ macros.header(imports=['line_up']) }}
 
+{# Compatibility: canonical data names this property "format", but the Python
+   track exposes line_up(). Keep that public API when rendering the call. #}
+{% macro test_case(case) -%}
+    {{ macros.simple_path(dict(case, property="line_up"), ["name", "number"]) }}
+{%- endmacro %}
+
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        self.assertEqual(line_up("{{ case["input"]["name"] }}", {{ case["input"]["number"] }}), "{{ case["expected"] }}")
-    {% endfor -%}
+{{ macros.test_cases(cases, test_case) }}

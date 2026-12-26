@@ -1,57 +1,33 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(imports=["append", "concat", "foldl", "foldr", "length", "reverse", "filter as list_ops_filter", "map as list_ops_map"]) }}
+{{ macros.header(["append", "concat", "foldl", "foldr", "length", "reverse", "filter as list_ops_filter", "map as list_ops_map"]) }}
 
+{# Canonical function expressions become Python code; data uses python_literal. #}
 {% macro lambdify(function) -%}
-    {% set function = function.replace("(", "", 1).replace(")", "", 1).replace(" ->", ":") %}
-    {% set function = function.replace("modulo", "%") %}
-    lambda {{function}}
+lambda {{ function.replace("(", "", 1).replace(")", "", 1).replace(" ->", ":").replace("modulo", "%") }}
 {%- endmacro %}
 
-{% macro stringify(elem) -%}
-    {% if elem is string %}
-    "{{ elem }}"
-    {%- else -%}
-    {{ elem }}
-    {%- endif -%}
+{% macro test_call(case) -%}
+{{ "list_ops_" if case.property in ["filter", "map"] else "" }}{{ case.property | to_snake }}(
+    {%- if case.property == "append" %}
+    {{ case.input.list1 | python_literal }}, {{ case.input.list2 | python_literal }}
+    {%- elif case.property == "concat" %}
+    {{ case.input.lists | python_literal }}
+    {%- else %}
+    {% if "function" in case.input %}{{ lambdify(case.input.function) }}, {% endif %}{{ case.input.list | python_literal }}
+    {% if "initial" in case.input %}, {{ case.input.initial | python_literal }}{% endif %}
+    {%- endif %}
+)
 {%- endmacro %}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["property"] | to_snake }}_{{ case["description"] | to_snake }}(self):
+    def test_{{ case.property | to_snake }}_{{ case.description | to_snake }}(self):
         self.assertEqual(
-    {%- if case["property"] == "filter" or case["property"] == "map" -%}
-            list_ops_
-    {%- endif -%}
-        {{ case["property"] | to_snake }}(
-    {%- if case["property"] == "append" -%}
-            {{ input["list1"] }}, {{ input["list2"] }}
-    {%- elif case["property"] == "concat" -%}
-            {{ input["lists"] }}
-    {%- elif case["property"] == "filter" or case["property"] == "map" -%}
-            {{ lambdify(input["function"]) }}, {{ input["list"] }}
-    {%- elif case["property"] == "length" or case["property"] == "reverse" -%}
-            {{ input["list"] }}
-    {%- elif case["property"] == "foldl" or case["property"] == "foldr" -%}
-            {{ lambdify(input["function"]) }}, {{ input["list"] }}, {{ stringify(input["initial"]) }}
-    {%- endif -%}
-            ),
-            {{ stringify(case["expected"]) }}
+            {{ test_call(case) | indent(12) }},
+            {{ case.expected | python_literal }}
         )
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for casegroup in cases -%}
-    {% for case in casegroup["cases"] -%}
-    {{ test_case(case) }}
-    {% endfor %}
-    {% endfor %}
-    {% if additional_cases | length -%}
-
-    # Additional tests for this track
-
-    {% for case in additional_cases -%}
-    {{ test_case(case) }}
-    {% endfor %}
-    {%- endif %}
+    {{ macros.test_cases(cases, test_case, additional_cases) | trim }}
