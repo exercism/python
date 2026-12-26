@@ -103,6 +103,9 @@ Additionally, the following template filters are added for convenience:
   The helper checks the exception's exact type and its first argument against `case.expected.error`, serialized with `python_literal`.
   The exception defaults to `ValueError`; pass a Python exception name as the third argument, such as `"MeetupDayException"`, for a custom exception.
   The exception name is a Python identifier from the template, not data from a test case.
+  The message defaults to `case.expected.error`.
+  To preserve a track-specific message, supply `message="Strands must be of equal length."` as a keyword argument.
+  The override is still checked with `assertEqual`; it does not change the exception-type check.
   Keep any per-case setup before the helper and use the same `test_call` macro for successful assertions.
   `exercises/practice/affine-cipher/.meta/template.j2` shows both branches and nested case groups.
   Bowling and two-bucket retain local `assertRaisesRegex` checks for compatibility with existing solutions; their templates document these exceptions.
