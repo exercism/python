@@ -1,0 +1,37 @@
+# Expand this list as documentation is reviewed in later batches.
+# The pre-commit hook and CI both use these globs.
+globs:
+  - docs/GENERATOR.md
+  - docs/MARKDOWN.md
+
+# Keep these exclusions when expanding the reviewed batch.
+ignores:
+  # The repository landing page deliberately uses custom HTML formatting.
+  - README.md
+  # Review canonical prose in problem-specifications, not generated copies.
+  - exercises/practice/*/.docs/instructions.md
+  - exercises/practice/*/.docs/introduction.md
+
+customRules:
+  - markdownlint-rule-max-one-sentence-per-line
+
+config:
+  default: true
+  MD003:
+    style: atx
+  MD004:
+    style: dash
+  # Exercism uses one sentence per line instead of a fixed prose width.
+  MD013: false
+  # Inline HTML is supported by Exercism; prefer Markdown where possible.
+  MD033: false
+  # Exercism admonitions use tildes alongside ordinary backtick code fences.
+  MD048: false
+  MD053:
+    # Markdown comments are intentionally unused reference definitions.
+    ignored_definitions: ["//", "comment"]
+  MD054:
+    autolink: false
+    inline: false
+    url_inline: false
+  max-one-sentence-per-line: true

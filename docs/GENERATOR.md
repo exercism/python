@@ -2,22 +2,22 @@
 
 The Python track uses [Jinja][Jinja Documentation] templates to generate Python tests from Exercism's [canonical data][canonical data].
 The shared helpers live in [config/generator_macros.j2][macros].
-Start with the [complete template](#a-complete-simple-template), then use the [helper chooser](#choosing-a-helper) when an exercise needs something different.
+Start with the [complete template][section-a-complete-simple-template], then use the [helper chooser][section-choosing-a-helper] when an exercise needs something different.
 
 ## Contents
 
-- [Generating and checking tests](#generating-and-checking-tests)
-- [Template data](#template-data)
-- [Dot notation and formatting](#dot-notation-and-formatting)
-- [A complete simple template](#a-complete-simple-template)
-- [Choosing a helper](#choosing-a-helper)
-- [Function calls with simple_path](#function-calls-with-simple_path)
-- [Success and error cases together](#success-and-error-cases-together)
-- [Nested and additional cases](#nested-and-additional-cases)
-- [Python literals](#python-literals)
-- [Imports and other helpers](#imports-and-other-helpers)
-- [Whitespace and troubleshooting](#whitespace-and-troubleshooting)
-- [Learning Jinja](#learning-jinja)
+- [Generating and checking tests][section-generating-and-checking-tests]
+- [Template data][section-template-data]
+- [Dot notation and formatting][section-dot-notation-and-formatting]
+- [A complete simple template][section-a-complete-simple-template]
+- [Choosing a helper][section-choosing-a-helper]
+- [Function calls with simple_path][section-function-calls-with-simple_path]
+- [Success and error cases together][section-success-and-error-cases-together]
+- [Nested and additional cases][section-nested-and-additional-cases]
+- [Python literals][section-python-literals]
+- [Imports and other helpers][section-imports-and-other-helpers]
+- [Whitespace and troubleshooting][section-whitespace-and-troubleshooting]
+- [Learning Jinja][section-learning-jinja]
 
 ## Generating and checking tests
 
@@ -100,7 +100,7 @@ class {{ exercise | camel_case }}Test(unittest.TestCase):
 `with context` gives the imported helpers access to generator values such as `exercise` and `properties`.
 `test_case` renders one leaf case; `test_cases` handles the loops and nested groups.
 The call to `test_cases` starts at the left margin because the helper supplies the class-body indentation.
-For an exercise with error cases, use the [combined example](#success-and-error-cases-together) below.
+For an exercise with error cases, use the [combined example][section-success-and-error-cases-together] below.
 
 ## Choosing a helper
 
@@ -333,3 +333,15 @@ For additional introductions, see the [Primer on Jinja Templating][Primer on Jin
 [macros]: ../config/generator_macros.j2
 [problem-specifications]: https://github.com/exercism/problem-specifications
 [robot-template]: ../exercises/practice/robot-simulator/.meta/template.j2
+[section-a-complete-simple-template]: #a-complete-simple-template
+[section-choosing-a-helper]: #choosing-a-helper
+[section-generating-and-checking-tests]: #generating-and-checking-tests
+[section-template-data]: #template-data
+[section-dot-notation-and-formatting]: #dot-notation-and-formatting
+[section-function-calls-with-simple_path]: #function-calls-with-simple_path
+[section-success-and-error-cases-together]: #success-and-error-cases-together
+[section-nested-and-additional-cases]: #nested-and-additional-cases
+[section-python-literals]: #python-literals
+[section-imports-and-other-helpers]: #imports-and-other-helpers
+[section-whitespace-and-troubleshooting]: #whitespace-and-troubleshooting
+[section-learning-jinja]: #learning-jinja

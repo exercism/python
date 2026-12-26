@@ -10,16 +10,119 @@ on:
   pull_request:
 
 jobs:
-  housekeeping:
+  changes:
+    name: Detect required checks
+    runs-on: ubuntu-26.04
+    outputs:
+      exercise_checks: ${{ steps.changes.outputs.exercise_checks }}
+      markdown_checks: ${{ steps.changes.outputs.markdown_checks }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 2
+
+    - name: Detect required checks
+      id: changes
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+      run: |
+        exercise_checks=true
+        markdown_checks=true
+        if [[ "$EVENT_NAME" == "pull_request" || "$EVENT_NAME" == "push" ]] &&
+           [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+          # A push may contain several commits, so its previous tip can be outside the shallow checkout.
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          fi
+          # Compare the whole change with its base; include both paths of renames.
+          git diff --name-only --no-renames -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed-files"
+          if [[ -s "$RUNNER_TEMP/changed-files" ]]; then
+            exercise_checks=false
+            markdown_checks=false
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                *.md) markdown_checks=true ;;
+                .markdownlint-cli2.yaml|.pre-commit-config.yaml|requirements-markdown.txt|.github/workflows/ci-workflow.yml)
+                  exercise_checks=true
+                  markdown_checks=true
+                  ;;
+                *) exercise_checks=true ;;
+              esac
+            done < "$RUNNER_TEMP/changed-files"
+          fi
+        fi
+        echo "exercise_checks=$exercise_checks" >> "$GITHUB_OUTPUT"
+        echo "markdown_checks=$markdown_checks" >> "$GITHUB_OUTPUT"
+
+  markdown:
+    name: Markdown (contributor and tooling docs)
+    needs: changes
+    # Run and fail clearly if detection fails, instead of silently skipping this check.
+    if: ${{ !cancelled() && needs.changes.outputs.markdown_checks != 'false' }}
     runs-on: ubuntu-26.04
     steps:
+    - name: Verify change detection
+      env:
+        DETECTION_RESULT: ${{ needs.changes.result }}
+        MARKDOWN_CHECKS: ${{ needs.changes.outputs.markdown_checks }}
+      run: |
+        if [[ "$DETECTION_RESULT" != "success" || ! "$MARKDOWN_CHECKS" =~ ^(true|false)$ ]]; then
+          echo "Change detection failed; refusing to skip Markdown checks." >&2
+          exit 1
+        fi
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
         python-version: 3.15.2
+
+    - name: Cache Markdown hook environment
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/pre-commit
+        key: markdown-hooks-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.pre-commit-config.yaml', 'requirements-markdown.txt') }}
+
+    - name: Install Markdown tooling
+      run: python -m pip install -r requirements-markdown.txt
+
+    - name: Check Markdown
+      run: pre-commit run --all-files
+
+  housekeeping:
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-26.04
+    outputs:
+      exercise_checks: ${{ needs.changes.outputs.exercise_checks }}
+    steps:
+    # Propagate detection failures through the existing required check.
+    - name: Verify change detection
+      env:
+        DETECTION_RESULT: ${{ needs.changes.result }}
+        EXERCISE_CHECKS: ${{ needs.changes.outputs.exercise_checks }}
+      run: |
+        if [[ "$DETECTION_RESULT" != "success" || ! "$EXERCISE_CHECKS" =~ ^(true|false)$ ]]; then
+          echo "Change detection failed; refusing to skip exercise checks." >&2
+          exit 1
+        fi
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      if: needs.changes.outputs.exercise_checks == 'true'
+
+    - name: Skip exercise checks for documentation-only changes
+      if: needs.changes.outputs.exercise_checks == 'false'
+      run: echo "Only Markdown files changed; skipping generator, Python lint, and exercise tests."
+
+    - name: Set up Python
+      if: needs.changes.outputs.exercise_checks == 'true'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: 3.15.2
     - name: Download & Install dependencies
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements-generator.txt
@@ -30,10 +133,12 @@ jobs:
     #     ./bin/check-readmes.sh
 
     - name: Generate tests
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: |
        bin/generate_tests.py --verbose -p .problem-specifications --check
 
     - name: Lint with flake8
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: |
         # stop the build if there are Python syntax errors or undefined names
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
@@ -41,9 +146,11 @@ jobs:
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
         
     - name: Pull the Test Runner
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: docker pull exercism/python-test-runner:latest
 
     - name: Verify Test Runner Python Version
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: |
         docker run --rm  \
         --entrypoint python3 \
@@ -51,6 +158,7 @@ jobs:
         -c 'import sys; print(sys.version); assert sys.version_info[:3] ==  (3, 15, 2)'
 
     - name: Verify Exercises with Test Runner
+      if: needs.changes.outputs.exercise_checks == 'true'
       run: |
         docker run --rm \
         --network none \
@@ -63,6 +171,7 @@ jobs:
           /python/bin/test_exercises.py --runner test-runner
 
     - name:  Test template status
+      if: needs.changes.outputs.exercise_checks == 'true'
       continue-on-error: true
       run: |
         ./bin/template_status.py -v -p .problem-specifications
@@ -74,16 +183,24 @@ jobs:
       matrix:
         python-version: [3.11, 3.12, 3.13, 3.14]
     steps:
+    - name: Skip exercise checks for documentation-only changes
+      if: needs.housekeeping.outputs.exercise_checks == 'false'
+      run: echo "Only Markdown files changed; skipping exercise tests for this Python version."
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      if: needs.housekeeping.outputs.exercise_checks == 'true'
 
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      if: needs.housekeeping.outputs.exercise_checks == 'true'
       with:
         python-version: ${{ matrix.python-version }}
 
     - name: Install pytest
+      if: needs.housekeeping.outputs.exercise_checks == 'true'
       run: pip install pytest~=9.2.0
 
     - name: Check exercises
+      if: needs.housekeeping.outputs.exercise_checks == 'true'
       env:
         PY_VERSION: ${{ matrix.python-version }}
       run: |

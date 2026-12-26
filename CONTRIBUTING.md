@@ -89,7 +89,7 @@ We're leaving the track contributing docs below for our long-term collaborators 
     <br>
 
 1.  &nbsp;Run [`configlet-lint`][configlet-lint] if the track [config.json][config-json] has been modified.
-2.  &nbsp;Run [Prettier][prettier] on all markdown files.
+2.  &nbsp;Run the [Markdown checks][markdown-checks] for the documentation currently covered by linting.
 4.  &nbsp;Run [flake8][flake8] ([_config file_][.flake8]) & [pylint][pylint] ([_config file_][pylintrc]) to ensure all Python code files conform to general code style standards.
 5.  &nbsp;Run `test/check-exercises.py [EXERCISE]` to check if your test changes function correctly.
 6.  &nbsp;Use PyTest to run the `example.py` or `exemplar.py` file against the exercise test file to ensure that it passes without error.
@@ -110,7 +110,8 @@ We strive to watch [the words we use][the-words-that-we-use].
 When a word or phrase usage is contested/ambiguous, we default to what is best understood by our international community of learners, even if it "sounds a little weird" to a "native" American English speaker.
 
 Our documents use [Markdown][markdown-language], with certain [alterations][exercism-markdown-widgets] & [additions][exercism-internal-linking]. 
-Here is our full [Markdown Specification][exercism-markdown-specification]. We format/lint our Markdown with [Prettier][prettier].
+Here is our full [Markdown Specification][exercism-markdown-specification].
+We are introducing [Markdown checks][markdown-checks] in small batches; that guide explains the current scope and local setup.
 
 <br>
 <img align="left" width="70" height="65" src="https://github.com/exercism/website-icons/blob/main/tracks/python.svg">
@@ -421,7 +422,7 @@ configlet generate <path/to/track> --spec-path path/to/problem/specifications
 [pep8]: https://peps.python.org/pep-0008/
 [practice-exercises]: https://github.com/exercism/docs/tree/main/building/tracks/practice-exercises#practice-exercises
 [practice-exercise-files]: https://github.com/exercism/docs/tree/main/building/tracks/practice-exercises#exercise-files
-[prettier]: https://prettier.io/
+[markdown-checks]: docs/MARKDOWN.md
 [problem-specifications]: https://github.com/exercism/problem-specifications
 [pylint-disable-check]: https://pylint.readthedocs.io/en/stable/user_guide/messages/message_control.html#block-disables
 [pylint]: https://pylint.readthedocs.io/en/stable/user_guide/installation/index.html

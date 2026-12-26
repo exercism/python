@@ -1,0 +1,11 @@
+repos:
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: f9ea9a3fc0aa417e7aa0eef0d2477acbc75278c3 # v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+        language_version: 24.18.0
+        additional_dependencies:
+          - markdownlint-rule-max-one-sentence-per-line@0.1.0
+        # Scope lives in .markdownlint-cli2.yaml, shared with CI.
+        # A Markdown change checks the entire small batch, without fixing files.
+        pass_filenames: false
