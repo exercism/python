@@ -20,7 +20,7 @@ class GradeSchoolTest(unittest.TestCase):
         school = School()
         school.add_student(name="Aimee", grade=2)
         expected = [True]
-        self.assertEqual(school.add(), expected)
+        self.assertEqual(school.added(), expected)
 
     def test_student_is_added_to_the_roster(self):
         school = School()
@@ -34,7 +34,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=2)
         school.add_student(name="Paul", grade=2)
         expected = [True, True, True]
-        self.assertEqual(school.add(), expected)
+        self.assertEqual(school.added(), expected)
 
     def test_multiple_students_in_the_same_grade_are_added_to_the_roster(self):
         school = School()
@@ -51,7 +51,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=2)
         school.add_student(name="Paul", grade=2)
         expected = [True, True, False, True]
-        self.assertEqual(school.add(), expected)
+        self.assertEqual(school.added(), expected)
 
     def test_student_not_added_to_same_grade_in_the_roster_more_than_once(self):
         school = School()
@@ -67,7 +67,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="Chelsea", grade=3)
         school.add_student(name="Logan", grade=7)
         expected = [True, True]
-        self.assertEqual(school.add(), expected)
+        self.assertEqual(school.added(), expected)
 
     def test_students_in_multiple_grades_are_added_to_the_roster(self):
         school = School()
@@ -83,7 +83,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=3)
         school.add_student(name="Paul", grade=3)
         expected = [True, True, False, True]
-        self.assertEqual(school.add(), expected)
+        self.assertEqual(school.added(), expected)
 
     def test_student_not_added_to_multiple_grades_in_the_roster(self):
         school = School()
@@ -125,7 +125,7 @@ class GradeSchoolTest(unittest.TestCase):
     def test_grade_is_empty_if_no_students_in_the_roster(self):
         school = School()
         expected = []
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(1), expected)
 
     def test_grade_is_empty_if_no_students_in_that_grade(self):
         school = School()
@@ -134,7 +134,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="Alex", grade=2)
         school.add_student(name="Jim", grade=3)
         expected = []
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(1), expected)
 
     def test_student_not_added_to_same_grade_more_than_once(self):
         school = School()
@@ -143,7 +143,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=2)
         school.add_student(name="Paul", grade=2)
         expected = ["Blair", "James", "Paul"]
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(2), expected)
 
     def test_student_not_added_to_multiple_grades(self):
         school = School()
@@ -152,7 +152,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=3)
         school.add_student(name="Paul", grade=3)
         expected = ["Blair", "James"]
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(2), expected)
 
     def test_student_not_added_to_other_grade_for_multiple_grades(self):
         school = School()
@@ -161,7 +161,7 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="James", grade=3)
         school.add_student(name="Paul", grade=3)
         expected = ["Paul"]
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(3), expected)
 
     def test_students_are_sorted_by_name_in_a_grade(self):
         school = School()
@@ -169,4 +169,4 @@ class GradeSchoolTest(unittest.TestCase):
         school.add_student(name="Bradley", grade=5)
         school.add_student(name="Jeff", grade=1)
         expected = ["Bradley", "Franklin"]
-        self.assertEqual(school.grade(), expected)
+        self.assertEqual(school.grade(5), expected)

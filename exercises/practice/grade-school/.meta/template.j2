@@ -3,16 +3,17 @@
 
 {{ macros.header(["School"]) }}
 
-{%- macro test_case( case) -%}
+{# Canonical "add" cases use School.added(); add_student performs the additions. #}
+{%- macro test_case(case) -%}
     def test_{{ case.description | to_snake }}(self):
         school = School()
         {% for student, grade in case.input.students -%}
         school.add_student(name="{{ student }}", grade={{ grade }})
         {% endfor -%}
         expected = {{ case.expected }}
-        {%- if "desiredGrade" in input -%}
-        self.assertEqual(school.{{ case.property | to_snake }}({{ cas.input.desiredGrade }}), expected)
-        {%- elif "add" in property -%}
+        {%- if "desiredGrade" in case.input %}
+        self.assertEqual(school.{{ case.property | to_snake }}({{ case.input.desiredGrade }}), expected)
+        {%- elif "add" in case.property %}
         self.assertEqual(school.added(), expected)
         {%- else %}
         self.assertEqual(school.{{ case.property | to_snake }}(), expected)
