@@ -75,7 +75,9 @@ Additionally, the following template filters are added for convenience:
   Omit the third argument for canonical cases only. The additional-tests heading
   is emitted only when additional cases are supplied and nonempty.
   The helper recursively walks nested `cases` groups in their original order, including grouped additional cases.
-  Group descriptions are not emitted; keep custom loops when a template needs group headings or different rendering logic.
+  Group descriptions are omitted by default.
+  Pass `group_comments=true` to emit group descriptions as comments, including nested and additional groups.
+  This does not add group prefixes to test method names; keep custom loops when rendering needs the group context or different logic.
 - For a single function call followed by `assertEqual`, use `simple_path`:
   ```jinja2
   {% macro test_case(case) -%}
