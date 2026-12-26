@@ -41,10 +41,12 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 {%- endmacro %}
 
 {# render_case emits one class-level test method, as in the exercise templates. #}
-{% macro test_cases(cases, render_case, additional_cases=[]) -%}
+{% macro test_cases(cases, render_case, additional_cases=[], group_comments=false) -%}
     {% for case in cases %}
-    {% if case.cases is defined %}
-{{ test_cases(case.cases, render_case) }}
+    {% if case.cases is defined %}{% if group_comments %}
+    # {{ case.description }}
+    {% endif %}
+{{ test_cases(case.cases, render_case, group_comments=group_comments) }}
     {% else %}
     {{ render_case(case) }}
     {% endif %}
@@ -53,7 +55,7 @@ from {{ solution_module | default(exercise | to_snake) }} import ({% if imports 
 
     # Additional tests for this track
 
-{{ test_cases(additional_cases, render_case) }}
+{{ test_cases(additional_cases, render_case, group_comments=group_comments) }}
     {% endif %}
 {%- endmacro %}
 

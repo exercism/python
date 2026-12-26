@@ -1,6 +1,8 @@
-{% extends "complexnumbers_template.j2" %}
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
 
-{% set imports = ["ComplexNumber"] %}
+import math
+{{ macros.header(["ComplexNumber"]) }}
 
 {%- macro translate_math(item) -%}
 {{ item | replace("pi", "math.pi") | replace("e", "math.e") | replace("ln", "math.log") }}
@@ -58,3 +60,6 @@ self.assert
         {%- endif -%}
         {{ smartAssert(case) }}({{ actual }}, {{expected}})
 {%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case, additional_cases, group_comments=true) }}
