@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/house/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-26
 
 import unittest
 
@@ -10,6 +10,7 @@ from house import (
 
 
 class HouseTest(unittest.TestCase):
+
     def test_verse_one_the_house_that_jack_built(self):
         self.assertEqual(recite(1, 1), ["This is the house that Jack built."])
 

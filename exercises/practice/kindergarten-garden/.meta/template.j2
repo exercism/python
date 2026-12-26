@@ -3,45 +3,33 @@
 
 {{ macros.header(["Garden"]) }}
 
-{%- macro test_case(group_name, case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ group_name | to_snake }}_
-    {{- case["description"] | to_snake }}(self):
+{% macro test_case(group_name, case) -%}
+    def test_{{ group_name | to_snake }}_{{ case.description | to_snake }}(self):
         garden = Garden(
-            "{{ input["diagram"].replace("\n", "\\n") }}"
-            {%- if "students" in input -%}
-            , students={{ input["students"] }}
-            {%- endif %}
+            {{ case.input.diagram | python_literal }}
+            {%- if "students" in case.input %}, students={{ case.input.students | python_literal }}{% endif %}
         )
         self.assertEqual(
-            garden.{{- case["property"] | to_snake -}}
-            ("{{ input["student"] }}"),
-            [{% for val in case["expected"] -%}
-            "{{ val | camel_case }}"{{- "," if not loop.last }}
-            {% endfor %}]
+            garden.{{ case.property | to_snake }}({{ case.input.student | python_literal }}),
+            {{ case.expected | map("camel_case") | list | python_literal }}
         )
-{% endmacro %}
+{%- endmacro %}
+
+{# Keep each outer group's prefix while test_cases walks its nested cases. #}
+{% macro render_groups(groups) -%}
+    {% for group in groups %}
+        {% macro render_case(case) -%}
+            {{ test_case(group.description, case) }}
+        {%- endmacro %}
+{{ macros.test_cases(group.cases, render_case) }}
+    {% endfor %}
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for casegroup in cases %}
-    {%- set group_name = casegroup["description"] -%}
-    {%- for case in casegroup["cases"] %}
-    {%- if "input" in case %}
-        {{- test_case(group_name, case) }}
-    {%- elif "cases" in case %}
-    {%- for subcase in case["cases"] %}
-        {{- test_case(group_name, subcase) }}
-    {% endfor %}
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-    {%- if additional_cases | length %}
+    {{ render_groups(cases) | trim }}
+    {% if additional_cases %}
 
     # Additional tests for this track
 
-    {% for casegroup in additional_cases -%}
-    {% for case in casegroup["cases"] -%}
-    {{ test_case(casegroup["description"], case) }}
-    {% endfor %}
-    {%- endfor %}
-    {%- endif %}
+    {{ render_groups(additional_cases) | trim }}
+    {% endif %}
