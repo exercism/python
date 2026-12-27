@@ -1,0 +1,11 @@
+name: Test Runner
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-runner:
+    uses: exercism/github-actions/.github/workflows/test-runner.yml@main
