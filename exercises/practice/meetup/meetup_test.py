@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/meetup/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-28
 
 from datetime import date
 import unittest
@@ -12,6 +12,7 @@ from meetup import (
 
 
 class MeetupTest(unittest.TestCase):
+
     def test_when_teenth_monday_is_the_13th_the_first_day_of_the_teenth_week(self):
         self.assertEqual(meetup(2013, 5, "teenth", "Monday"), date(2013, 5, 13))
 

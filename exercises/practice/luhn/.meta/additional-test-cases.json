@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "description": "is valid can be called repeatedly",
+      "property": "called twice",
+      "input": {
+        "value": "055 444 285"
+      },
+      "expected": true
+    }
+  ]
+}
