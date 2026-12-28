@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/perfect-numbers/canonical-data.json
-# File last updated on 2026-02-25
+# File last updated on 2026-12-28
 
 import unittest
 
@@ -10,6 +10,7 @@ from perfect_numbers import (
 
 
 class PerfectNumbersTest(unittest.TestCase):
+
     def test_smallest_perfect_number_is_classified_correctly(self):
         self.assertEqual(classify(6), "perfect")
 
@@ -19,8 +20,6 @@ class PerfectNumbersTest(unittest.TestCase):
     def test_large_perfect_number_is_classified_correctly(self):
         self.assertEqual(classify(33550336), "perfect")
 
-
-class AbundantNumbersTest(unittest.TestCase):
     def test_smallest_abundant_number_is_classified_correctly(self):
         self.assertEqual(classify(12), "abundant")
 
@@ -33,8 +32,6 @@ class AbundantNumbersTest(unittest.TestCase):
     def test_perfect_square_abundant_number_is_classified_correctly(self):
         self.assertEqual(classify(196), "abundant")
 
-
-class DeficientNumbersTest(unittest.TestCase):
     def test_smallest_prime_deficient_number_is_classified_correctly(self):
         self.assertEqual(classify(2), "deficient")
 
@@ -50,8 +47,6 @@ class DeficientNumbersTest(unittest.TestCase):
     def test_edge_case_no_factors_other_than_itself_is_classified_correctly(self):
         self.assertEqual(classify(1), "deficient")
 
-
-class InvalidInputsTest(unittest.TestCase):
     def test_zero_is_rejected_as_it_is_not_a_positive_integer(self):
         with self.assertRaises(ValueError) as err:
             classify(0)

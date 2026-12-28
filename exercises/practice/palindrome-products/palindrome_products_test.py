@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/palindrome-products/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-28
 
 import unittest
 
@@ -11,6 +11,7 @@ from palindrome_products import (
 
 
 class PalindromeProductsTest(unittest.TestCase):
+
     def test_find_the_smallest_palindrome_from_single_digit_factors(self):
         value, factors = smallest(min_factor=1, max_factor=9)
         self.assertEqual(value, 1)

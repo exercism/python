@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/pangram/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-28
 
 import unittest
 
@@ -10,6 +10,7 @@ from pangram import (
 
 
 class PangramTest(unittest.TestCase):
+
     def test_empty_sentence(self):
         self.assertIs(is_pangram(""), False)
 

@@ -4,33 +4,29 @@
 {{ macros.header()}}
 
 {%- macro value_factor_unpacking(case) -%}
-    {%- set input = case["input"] -%}
-    value, factors = {{ case["property"] }}(min_factor={{ input["min"] }}, max_factor={{ input["max"] }})
+    value, factors = {{ case.property }}(min_factor={{ case.input.min }}, max_factor={{ case.input.max }})
 {%- endmacro -%}
 
 {%- macro test_case(case) -%}
-    {%- set expected = case["expected"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
+    def test_{{ case.description | to_snake }}(self):
     {%- if case is error_case %}
         with self.assertRaises(ValueError) as err:
             {{ value_factor_unpacking(case) }}
         self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
+        self.assertEqual(err.exception.args[0], {{ case.expected.error | python_literal }})
     {%- else %}
         {{ value_factor_unpacking(case) }}
-        {%- if expected["value"] is none %}
+        {%- if case.expected.value is none %}
         self.assertIsNone(value)
         {%- else %}
-        self.assertEqual(value, {{ expected["value"] }})
+        self.assertEqual(value, {{ case.expected.value }})
         {%- endif %}
-        self.assertFactorsEqual(factors, {{ expected["factors"] }})
+        self.assertFactorsEqual(factors, {{ case.expected.factors }})
     {%- endif %}
 {% endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    {{ test_case(case) }}
-    {% endfor -%}    
+{{ macros.test_cases(cases, test_case) }}
 
     def assertFactorsEqual(self, actual, expected):
         self.assertEqual(set(map(frozenset, actual)), set(map(frozenset, expected)))
