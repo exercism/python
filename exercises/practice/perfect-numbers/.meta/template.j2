@@ -3,25 +3,18 @@
 
 {{ macros.header()}}
 
+{% macro test_call(case) -%}
+{{ case.property | to_snake }}({{ case.input.number | python_literal }})
+{%- endmacro %}
+
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
-    {%- if case["expected"]["error"] is string %}
-        with self.assertRaises(ValueError) as err:
-            {{ case["property"] | to_snake }}({{input["number"]}})
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
-    {% else %}
-        self.assertEqual(
-            {{ case["property"] | to_snake }}({{input["number"]}}),
-            "{{ case["expected"] }}"
-        )
+    {%- if case is error_case -%}
+    def test_{{ case.description | to_snake }}(self):
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+    {%- else -%}
+    {{ macros.simple_path(case, ["number"]) }}
     {% endif %}
 {%- endmacro %}
 
-{% for case in cases -%}
-class {{ case["description"] | camel_case }}Test(unittest.TestCase):
-    {% for subcase in case["cases"] -%}
-    {{ test_case(subcase) }}
-    {% endfor %}
-{% endfor %}
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case) }}
