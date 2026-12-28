@@ -2,11 +2,17 @@
 {{ macros.canonical_ref() }}
 
 {{ macros.header()}}
+{##}
+{#class {{ exercise | camel_case }}Test(unittest.TestCase):#}
+{#    {% for case in cases -%}#}
+{#    def test_{{ case["description"] | to_snake }}(self):#}
+{#        {%- set value = case["input"]["value"] %}#}
+{#        {%- set expected = case["expected"] %}#}
+{#        self.assertEqual({{ case["property"] | to_snake }}({{ "{!r}".format(value) }}), {{ expected }})#}
+{#    {% endfor %}#}
+{% macro test_case(case) -%}
+    {{ macros.simple_path(case, ["value"], assert_is=true) }}
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {%- set value = case["input"]["value"] %}
-        {%- set expected = case["expected"] %}
-        self.assertEqual({{ case["property"] | to_snake }}({{ "{!r}".format(value) }}), {{ expected }})
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}
