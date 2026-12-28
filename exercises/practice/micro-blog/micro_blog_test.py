@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/micro-blog/canonical-data.json
-# File last updated on 2026-12-23
+# File last updated on 2026-12-28
 
 import unittest
 
@@ -10,6 +10,7 @@ from micro_blog import (
 
 
 class MicroBlogTest(unittest.TestCase):
+
     def test_english_language_short(self):
         self.assertEqual(truncate("Hi"), "Hi")
 
@@ -88,16 +89,16 @@ class MicroBlogTest(unittest.TestCase):
         self.assertEqual(truncate("ខ្ញុំគឺជាស្តេចនៃសត្វមាន់។"), "ខ្ញុំគឺជាស្តេច")
 
     def test_english_with_ascii_whitespace(self):
-        self.assertEqual(truncate(" I	 "), " I")
+        self.assertEqual(truncate(" I\t "), " I")
 
     def test_english_with_unicode_whitespace(self):
-        self.assertEqual(truncate("  I  "), "  I")
+        self.assertEqual(truncate("\u2003\u2006I\u200a\u202f"), "\u2003\u2006I")
 
     def test_amharic_with_unicode_whitespace(self):
-        self.assertEqual(truncate(" እኔ  "), " እኔ")
+        self.assertEqual(truncate("\u205fእኔ\u2004\u2008"), "\u205fእኔ")
 
     def test_urdu_with_unicode_whitespace(self):
-        self.assertEqual(truncate(" میں　"), "میں　")
+        self.assertEqual(truncate("\u2007میں\u3000"), "میں\u3000")
 
     def test_hebrew_with_ascii_whitespace(self):
-        self.assertEqual(truncate(" אני	"), "אני	")
+        self.assertEqual(truncate(" אני\t"), "אני\t")

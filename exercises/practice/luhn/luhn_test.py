@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/luhn/canonical-data.json
-# File last updated on 2026-02-19
+# File last updated on 2026-12-28
 
 import unittest
 
@@ -82,9 +82,8 @@ class LuhnTest(unittest.TestCase):
     # Additional tests for this track
 
     def test_is_valid_can_be_called_repeatedly(self):
-        # This test was added, because we saw many implementations
+        # This test was added because we saw many implementations
         # in which the first call to valid() worked, but the
         # second call failed().
-        number = Luhn("055 444 285")
-        self.assertIs(number.valid(), True)
-        self.assertIs(number.valid(), True)
+        self.assertIs(Luhn("055 444 285").valid(), True)
+        self.assertIs(Luhn("055 444 285").valid(), True)
