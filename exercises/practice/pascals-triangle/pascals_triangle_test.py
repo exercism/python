@@ -74,4 +74,3 @@ class PascalsTriangleTest(unittest.TestCase):
             rows(sys.getrecursionlimit() + 10)
         self.assertEqual(type(err.exception), RecursionError)
         self.assertEqual(err.exception.args[0][:32], "maximum recursion depth exceeded")
-
