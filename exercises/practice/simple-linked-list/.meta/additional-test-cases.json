@@ -1,0 +1,244 @@
+{
+  "comments": [
+    "Preserves the prior Python tests whose inputs or assertion sequences differed from canonical cases, plus node traversal and singleton conversion checks.",
+    "Canonical cases are selected in tests.toml; plugins.py adapts their Python call shapes without replacing canonical values or expectations.",
+    "position is the original zero-based test-method position and interleaves canonical and local cases without changing execution order.",
+    "test_name preserves each published Python test method name.",
+    "default_constructor retains LinkedList() where the original test omitted the values argument.",
+    "input.initialRange generates range(count) for the existing traversal test; initialValues contains ordinary constructor values.",
+    "Operations use canonical count/push/pop/peek/toList names where possible; head returns the node, next checks head().next(), reversedToList checks list(sut.reversed()), and traverse walks node links.",
+    "The Python API is LIFO; FIFO canonical alternatives are deliberately excluded."
+  ],
+  "cases": [
+    {
+      "description": "can push to non empty list",
+      "test_name": "can_push_to_non_empty_list",
+      "position": 6,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1,
+          2,
+          3
+        ],
+        "operations": [
+          {
+            "operation": "push",
+            "value": 4
+          },
+          {
+            "operation": "count",
+            "expected": 4
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "pushing to empty list changes head",
+      "test_name": "pushing_to_empty_list_changes_head",
+      "position": 7,
+      "property": "list",
+      "input": {
+        "initialValues": [],
+        "operations": [
+          {
+            "operation": "push",
+            "value": 5
+          },
+          {
+            "operation": "count",
+            "expected": 1
+          },
+          {
+            "operation": "peek",
+            "expected": 5
+          }
+        ]
+      },
+      "expected": {},
+      "default_constructor": true
+    },
+    {
+      "description": "can pop from non empty list",
+      "test_name": "can_pop_from_non_empty_list",
+      "position": 8,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          3,
+          4,
+          5
+        ],
+        "operations": [
+          {
+            "operation": "pop",
+            "expected": 5
+          },
+          {
+            "operation": "count",
+            "expected": 2
+          },
+          {
+            "operation": "peek",
+            "expected": 4
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "pop from singleton list removes head",
+      "test_name": "pop_from_singleton_list_removes_head",
+      "position": 9,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1
+        ],
+        "operations": [
+          {
+            "operation": "pop",
+            "expected": 1
+          },
+          {
+            "operation": "head",
+            "expected": {
+              "error": "The list is empty."
+            }
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "push and pop",
+      "test_name": "push_and_pop",
+      "position": 11,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1,
+          2
+        ],
+        "operations": [
+          {
+            "operation": "push",
+            "value": 3
+          },
+          {
+            "operation": "count",
+            "expected": 3
+          },
+          {
+            "operation": "pop",
+            "expected": 3
+          },
+          {
+            "operation": "pop",
+            "expected": 2
+          },
+          {
+            "operation": "pop",
+            "expected": 1
+          },
+          {
+            "operation": "count",
+            "expected": 0
+          },
+          {
+            "operation": "push",
+            "value": 4
+          },
+          {
+            "operation": "count",
+            "expected": 1
+          },
+          {
+            "operation": "peek",
+            "expected": 4
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "singleton list head has no next",
+      "test_name": "singleton_list_head_has_no_next",
+      "position": 12,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1
+        ],
+        "operations": [
+          {
+            "operation": "next",
+            "expected": null
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "non empty list traverse",
+      "test_name": "non_empty_list_traverse",
+      "position": 13,
+      "property": "list",
+      "input": {
+        "initialRange": 10,
+        "operations": [
+          {
+            "operation": "traverse",
+            "count": 10
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "singleton linked list to list list with singular element",
+      "test_name": "singleton_linked_list_to_list_list_with_singular_element",
+      "position": 15,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1
+        ],
+        "operations": [
+          {
+            "operation": "toList",
+            "expected": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {}
+    },
+    {
+      "description": "reverse non empty list",
+      "test_name": "reverse_non_empty_list",
+      "position": 19,
+      "property": "list",
+      "input": {
+        "initialValues": [
+          1,
+          2,
+          3
+        ],
+        "operations": [
+          {
+            "operation": "reversedToList",
+            "expected": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "expected": {}
+    }
+  ]
+}
