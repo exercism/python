@@ -196,7 +196,12 @@ The [stub][simple-linked-list-stub] and [tests][simple-linked-list-tests] use `l
 `head()` returns a node exposing `value()` and `next()`, which the tests use to traverse the linked structure.
 Empty `head()` and `pop()` calls require the exact exception type `EmptyListException` and the message `The list is empty.`.
 
-Treat the linked-list explanation as implementation guidance and the tested Python interfaces as compatibility requirements.
+The [template][simple-linked-list-template] uses 11 selected canonical cases and nine [track-specific cases][simple-linked-list-data] to preserve the existing 20 Python methods.
+The [exercise adapter][simple-linked-list-adapter] retains their names, ordering, default-constructor calls, and reversal call shapes.
+The [case selection][simple-linked-list-selection] excludes `FIFO` alternatives and canonical scenarios that would change the current test sequences.
+Adding those scenarios is a separate coverage change.
+
+Treat the `linked-list` explanation as implementation guidance and the tested Python interfaces as compatibility requirements.
 Preserve both when editing the exercise, without describing the appends teaching material as a canonical deviation.
 
 ## Sum of Multiples
@@ -250,88 +255,92 @@ Link the committed tests and any instructions that explain the public interface.
 Record a historical reason or decision link when it is known; distinguish it from a reason inferred from the current code.
 Update these notes alongside an intentional compatibility change so they continue to describe the exercised behavior.
 
-[generator-guide]: GENERATOR.md
-[grade-school-template]: ../exercises/practice/grade-school/.meta/template.j2
-[grade-school-tests]: ../exercises/practice/grade-school/grade_school_test.py
-[grade-school-stub]: ../exercises/practice/grade-school/grade_school.py
-[line-up-template]: ../exercises/practice/line-up/.meta/template.j2
-[line-up-tests]: ../exercises/practice/line-up/line_up_test.py
-[hamming-template]: ../exercises/practice/hamming/.meta/template.j2
-[hamming-tests]: ../exercises/practice/hamming/hamming_test.py
-[hamming-selection]: ../exercises/practice/hamming/.meta/tests.toml
 [bowling-template]: ../exercises/practice/bowling/.meta/template.j2
 [bowling-tests]: ../exercises/practice/bowling/bowling_test.py
-[two-bucket-template]: ../exercises/practice/two-bucket/.meta/template.j2
-[two-bucket-tests]: ../exercises/practice/two-bucket/two_bucket_test.py
-[dot-dsl-instructions]: ../exercises/practice/dot-dsl/.docs/instructions.append.md
-[dot-dsl-selection]: ../exercises/practice/dot-dsl/.meta/tests.toml
-[dot-dsl-data]: ../exercises/practice/dot-dsl/.meta/additional-test-cases.json
-[dot-dsl-template]: ../exercises/practice/dot-dsl/.meta/template.j2
-[dot-dsl-tests]: ../exercises/practice/dot-dsl/dot_dsl_test.py
-[forth-template]: ../exercises/practice/forth/.meta/template.j2
-[forth-tests]: ../exercises/practice/forth/forth_test.py
-[etl-template]: ../exercises/practice/etl/.meta/template.j2
-[etl-tests]: ../exercises/practice/etl/etl_test.py
-[proverb-append]: ../exercises/practice/proverb/.docs/instructions.append.md
-[proverb-template]: ../exercises/practice/proverb/.meta/template.j2
-[proverb-tests]: ../exercises/practice/proverb/proverb_test.py
-[secret-handshake-append]: ../exercises/practice/secret-handshake/.docs/instructions.append.md
-[secret-handshake-template]: ../exercises/practice/secret-handshake/.meta/template.j2
-[secret-handshake-tests]: ../exercises/practice/secret-handshake/secret_handshake_test.py
-[pythagorean-triplet-append]: ../exercises/practice/pythagorean-triplet/.docs/instructions.append.md
-[pythagorean-triplet-template]: ../exercises/practice/pythagorean-triplet/.meta/template.j2
-[pythagorean-triplet-tests]: ../exercises/practice/pythagorean-triplet/pythagorean_triplet_test.py
-[sum-of-multiples-append]: ../exercises/practice/sum-of-multiples/.docs/instructions.append.md
-[sum-of-multiples-template]: ../exercises/practice/sum-of-multiples/.meta/template.j2
-[sum-of-multiples-tests]: ../exercises/practice/sum-of-multiples/sum_of_multiples_test.py
-[grade-school-append]: ../exercises/practice/grade-school/.docs/instructions.append.md
-[luhn-stub]: ../exercises/practice/luhn/luhn.py
-[luhn-tests]: ../exercises/practice/luhn/luhn_test.py
-[high-scores-stub]: ../exercises/practice/high-scores/high_scores.py
-[high-scores-tests]: ../exercises/practice/high-scores/high_scores_test.py
-[matrix-stub]: ../exercises/practice/matrix/matrix.py
-[matrix-tests]: ../exercises/practice/matrix/matrix_test.py
-[matrix-append]: ../exercises/practice/matrix/.docs/instructions.append.md
-[kindergarten-garden-stub]: ../exercises/practice/kindergarten-garden/kindergarten_garden.py
-[kindergarten-garden-tests]: ../exercises/practice/kindergarten-garden/kindergarten_garden_test.py
-[kindergarten-garden-append]: ../exercises/practice/kindergarten-garden/.docs/instructions.append.md
-[relative-distance-stub]: ../exercises/practice/relative-distance/relative_distance.py
-[relative-distance-tests]: ../exercises/practice/relative-distance/relative_distance_test.py
-[relative-distance-append]: ../exercises/practice/relative-distance/.docs/instructions.append.md
-[space-age-stub]: ../exercises/practice/space-age/space_age.py
-[space-age-tests]: ../exercises/practice/space-age/space_age_test.py
-[space-age-append]: ../exercises/practice/space-age/.docs/instructions.append.md
+[circular-buffer-append]: ../exercises/practice/circular-buffer/.docs/instructions.append.md
+[circular-buffer-stub]: ../exercises/practice/circular-buffer/circular_buffer.py
+[circular-buffer-template]: ../exercises/practice/circular-buffer/.meta/template.j2
+[circular-buffer-tests]: ../exercises/practice/circular-buffer/circular_buffer_test.py
+[clock-append]: ../exercises/practice/clock/.docs/instructions.append.md
 [clock-stub]: ../exercises/practice/clock/clock.py
 [clock-tests]: ../exercises/practice/clock/clock_test.py
-[clock-append]: ../exercises/practice/clock/.docs/instructions.append.md
 [complex-numbers-stub]: ../exercises/practice/complex-numbers/complex_numbers.py
 [complex-numbers-tests]: ../exercises/practice/complex-numbers/complex_numbers_test.py
+[dot-dsl-data]: ../exercises/practice/dot-dsl/.meta/additional-test-cases.json
+[dot-dsl-instructions]: ../exercises/practice/dot-dsl/.docs/instructions.append.md
+[dot-dsl-selection]: ../exercises/practice/dot-dsl/.meta/tests.toml
+[dot-dsl-template]: ../exercises/practice/dot-dsl/.meta/template.j2
+[dot-dsl-tests]: ../exercises/practice/dot-dsl/dot_dsl_test.py
+[etl-template]: ../exercises/practice/etl/.meta/template.j2
+[etl-tests]: ../exercises/practice/etl/etl_test.py
+[forth-template]: ../exercises/practice/forth/.meta/template.j2
+[forth-tests]: ../exercises/practice/forth/forth_test.py
+[generator-guide]: GENERATOR.md
+[grade-school-append]: ../exercises/practice/grade-school/.docs/instructions.append.md
+[grade-school-stub]: ../exercises/practice/grade-school/grade_school.py
+[grade-school-template]: ../exercises/practice/grade-school/.meta/template.j2
+[grade-school-tests]: ../exercises/practice/grade-school/grade_school_test.py
+[hamming-selection]: ../exercises/practice/hamming/.meta/tests.toml
+[hamming-template]: ../exercises/practice/hamming/.meta/template.j2
+[hamming-tests]: ../exercises/practice/hamming/hamming_test.py
+[high-scores-stub]: ../exercises/practice/high-scores/high_scores.py
+[high-scores-tests]: ../exercises/practice/high-scores/high_scores_test.py
+[kindergarten-garden-append]: ../exercises/practice/kindergarten-garden/.docs/instructions.append.md
+[kindergarten-garden-stub]: ../exercises/practice/kindergarten-garden/kindergarten_garden.py
+[kindergarten-garden-tests]: ../exercises/practice/kindergarten-garden/kindergarten_garden_test.py
+[line-up-template]: ../exercises/practice/line-up/.meta/template.j2
+[line-up-tests]: ../exercises/practice/line-up/line_up_test.py
+[linked-list-append]: ../exercises/practice/linked-list/.docs/instructions.append.md
 [linked-list-stub]: ../exercises/practice/linked-list/linked_list.py
 [linked-list-tests]: ../exercises/practice/linked-list/linked_list_test.py
-[linked-list-append]: ../exercises/practice/linked-list/.docs/instructions.append.md
-[simple-linked-list-stub]: ../exercises/practice/simple-linked-list/simple_linked_list.py
-[simple-linked-list-tests]: ../exercises/practice/simple-linked-list/simple_linked_list_test.py
-[simple-linked-list-append]: ../exercises/practice/simple-linked-list/.docs/instructions.append.md
-[split-second-stopwatch-stub]: ../exercises/practice/split-second-stopwatch/split_second_stopwatch.py
-[split-second-stopwatch-tests]: ../exercises/practice/split-second-stopwatch/split_second_stopwatch_test.py
-[split-second-stopwatch-append]: ../exercises/practice/split-second-stopwatch/.docs/instructions.append.md
-[triangle-stub]: ../exercises/practice/triangle/triangle.py
-[triangle-tests]: ../exercises/practice/triangle/triangle_test.py
+[luhn-stub]: ../exercises/practice/luhn/luhn.py
+[luhn-tests]: ../exercises/practice/luhn/luhn_test.py
+[matrix-append]: ../exercises/practice/matrix/.docs/instructions.append.md
+[matrix-stub]: ../exercises/practice/matrix/matrix.py
+[matrix-tests]: ../exercises/practice/matrix/matrix_test.py
+[meetup-append]: ../exercises/practice/meetup/.docs/instructions.append.md
+[meetup-data]: ../exercises/practice/meetup/.meta/additional-test-cases.json
+[meetup-stub]: ../exercises/practice/meetup/meetup.py
+[meetup-template]: ../exercises/practice/meetup/.meta/template.j2
+[meetup-tests]: ../exercises/practice/meetup/meetup_test.py
 [pascals-triangle-append]: ../exercises/practice/pascals-triangle/.docs/instructions.append.md
 [pascals-triangle-data]: ../exercises/practice/pascals-triangle/.meta/additional-test-cases.json
 [pascals-triangle-template]: ../exercises/practice/pascals-triangle/.meta/template.j2
 [pascals-triangle-tests]: ../exercises/practice/pascals-triangle/pascals_triangle_test.py
-[track-build-status]: https://exercism.org/tracks/python/build
-[meetup-append]: ../exercises/practice/meetup/.docs/instructions.append.md
-[meetup-stub]: ../exercises/practice/meetup/meetup.py
-[meetup-data]: ../exercises/practice/meetup/.meta/additional-test-cases.json
-[meetup-template]: ../exercises/practice/meetup/.meta/template.j2
-[meetup-tests]: ../exercises/practice/meetup/meetup_test.py
-[circular-buffer-append]: ../exercises/practice/circular-buffer/.docs/instructions.append.md
-[circular-buffer-template]: ../exercises/practice/circular-buffer/.meta/template.j2
-[circular-buffer-tests]: ../exercises/practice/circular-buffer/circular_buffer_test.py
-[circular-buffer-stub]: ../exercises/practice/circular-buffer/circular_buffer.py
+[proverb-append]: ../exercises/practice/proverb/.docs/instructions.append.md
+[proverb-template]: ../exercises/practice/proverb/.meta/template.j2
+[proverb-tests]: ../exercises/practice/proverb/proverb_test.py
+[pythagorean-triplet-append]: ../exercises/practice/pythagorean-triplet/.docs/instructions.append.md
+[pythagorean-triplet-template]: ../exercises/practice/pythagorean-triplet/.meta/template.j2
+[pythagorean-triplet-tests]: ../exercises/practice/pythagorean-triplet/pythagorean_triplet_test.py
+[relative-distance-append]: ../exercises/practice/relative-distance/.docs/instructions.append.md
+[relative-distance-stub]: ../exercises/practice/relative-distance/relative_distance.py
+[relative-distance-tests]: ../exercises/practice/relative-distance/relative_distance_test.py
 [save-the-cow-append]: ../exercises/practice/save-the-cow/.docs/instructions.append.md
+[save-the-cow-example]: ../exercises/practice/save-the-cow/.meta/example.py
 [save-the-cow-template]: ../exercises/practice/save-the-cow/.meta/template.j2
 [save-the-cow-tests]: ../exercises/practice/save-the-cow/save_the_cow_test.py
-[save-the-cow-example]: ../exercises/practice/save-the-cow/.meta/example.py
+[secret-handshake-append]: ../exercises/practice/secret-handshake/.docs/instructions.append.md
+[secret-handshake-template]: ../exercises/practice/secret-handshake/.meta/template.j2
+[secret-handshake-tests]: ../exercises/practice/secret-handshake/secret_handshake_test.py
+[simple-linked-list-adapter]: ../exercises/practice/simple-linked-list/.meta/plugins.py
+[simple-linked-list-append]: ../exercises/practice/simple-linked-list/.docs/instructions.append.md
+[simple-linked-list-data]: ../exercises/practice/simple-linked-list/.meta/additional-test-cases.json
+[simple-linked-list-selection]: ../exercises/practice/simple-linked-list/.meta/tests.toml
+[simple-linked-list-stub]: ../exercises/practice/simple-linked-list/simple_linked_list.py
+[simple-linked-list-template]: ../exercises/practice/simple-linked-list/.meta/template.j2
+[simple-linked-list-tests]: ../exercises/practice/simple-linked-list/simple_linked_list_test.py
+[space-age-append]: ../exercises/practice/space-age/.docs/instructions.append.md
+[space-age-stub]: ../exercises/practice/space-age/space_age.py
+[space-age-tests]: ../exercises/practice/space-age/space_age_test.py
+[split-second-stopwatch-append]: ../exercises/practice/split-second-stopwatch/.docs/instructions.append.md
+[split-second-stopwatch-stub]: ../exercises/practice/split-second-stopwatch/split_second_stopwatch.py
+[split-second-stopwatch-tests]: ../exercises/practice/split-second-stopwatch/split_second_stopwatch_test.py
+[sum-of-multiples-append]: ../exercises/practice/sum-of-multiples/.docs/instructions.append.md
+[sum-of-multiples-template]: ../exercises/practice/sum-of-multiples/.meta/template.j2
+[sum-of-multiples-tests]: ../exercises/practice/sum-of-multiples/sum_of_multiples_test.py
+[track-build-status]: https://exercism.org/tracks/python/build
+[triangle-stub]: ../exercises/practice/triangle/triangle.py
+[triangle-tests]: ../exercises/practice/triangle/triangle_test.py
+[two-bucket-template]: ../exercises/practice/two-bucket/.meta/template.j2
+[two-bucket-tests]: ../exercises/practice/two-bucket/two_bucket_test.py

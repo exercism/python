@@ -1,6 +1,13 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/simple-linked-list/canonical-data.json
+# File last updated on 2026-12-29
+
 import unittest
 
-from simple_linked_list import LinkedList, EmptyListException
+from simple_linked_list import (
+    LinkedList,
+    EmptyListException,
+)
 
 
 class SimpleLinkedListTest(unittest.TestCase):

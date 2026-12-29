@@ -1,0 +1,56 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header(["LinkedList", "EmptyListException"]) }}
+
+{# Keep the established 20 Python methods, including their names and order.
+   plugins.adapt_cases maps selected canonical operations to this API;
+   additional-test-cases.json holds the existing Python-specific scenarios.
+   Iteration is LIFO. FIFO alternatives and new canonical coverage are separate changes. #}
+
+{% macro operation_call(operation) -%}
+{%- if operation.operation == "push" -%}
+sut.push({{ operation.value | python_literal }})
+{%- else -%}
+{{ {
+    "count": "len(sut)",
+    "pop": "sut.pop()",
+    "head": "sut.head()",
+    "peek": "sut.head().value()",
+    "next": "sut.head().next()",
+    "toList": "list(sut)",
+    "reversedToList": "list(sut.reversed())"
+}[operation.operation] }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+def test_{{ case.test_name }}(self):
+        {% if case.default_constructor | default(false) -%}
+        sut = LinkedList()
+        {%- elif case.input.initialRange is defined -%}
+        sut = LinkedList(range({{ case.input.initialRange }}))
+        {%- else -%}
+        sut = LinkedList({{ case.input.initialValues | python_literal }})
+        {%- endif -%}
+        {%- for operation in case.input.operations %}
+        {%- if operation.operation == "traverse" %}
+        current = sut.head()
+        for i in range({{ operation.count }}):
+            self.assertEqual(current.value(), {{ operation.count - 1 }} - i)
+            current = current.next()
+        self.assertIsNone(current)
+        {%- elif operation.expected is defined and operation.expected is mapping and "error" in operation.expected %}
+        {{ macros.assert_error(dict(expected=operation.expected), operation_call(operation), exception="EmptyListException", message="The list is empty.") | indent(8) }}
+        {%- elif operation.expected is defined and operation.expected is none %}
+        self.assertIsNone({{ operation_call(operation) }})
+        {%- elif operation.expected is defined %}
+        self.assertEqual({{ operation_call(operation) }}, {{ operation.expected | python_literal }})
+        {%- else %}
+        {{ operation_call(operation) }}
+        {%- endif %}
+        {%- endfor %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {{ macros.test_cases(plugins.adapt_cases(cases, additional_cases), test_case) | trim }}
