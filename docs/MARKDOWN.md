@@ -11,6 +11,7 @@ The reviewed batch covers these files:
 - [Test generator guide][generator-guide]
 - This Markdown tooling guide
 - [Python track compatibility notes][track-deviations]
+- [Generator diagnostics test guide][generator-test-guide]
 
 `CONTRIBUTING.md` has special formatting and needs a separate review before it is added.
 Student-facing documentation, exercise documents, and generated content are outside this reviewed batch.
@@ -147,6 +148,7 @@ For exercise documents, identify which files are generated and change the source
 Keep any new rule exceptions narrow and explain their purpose in the configuration.
 
 [generator-guide]: GENERATOR.md
+[generator-test-guide]: ../tests/README.md
 [hook-config]: ../.pre-commit-config.yaml
 [lint-config]: ../.markdownlint-cli2.yaml
 [markdown-specification]: https://exercism.org/docs/building/markdown/markdown
