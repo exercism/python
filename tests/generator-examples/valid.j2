@@ -1,0 +1,6 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+
+def test_generated():
+    assert {{ cases[0].input.value | python_literal }}=={{ cases[0].expected | python_literal }}
