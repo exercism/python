@@ -3,6 +3,7 @@
 The Python track uses [Jinja][Jinja Documentation] templates to generate Python tests from Exercism's [canonical data][canonical data].
 The shared helpers live in [config/generator_macros.j2][macros].
 Start with the [complete template][section-a-complete-simple-template], then use the [helper chooser][section-choosing-a-helper] when an exercise needs something different.
+Check the [Python track compatibility notes][track-deviations] before replacing exercise-specific API mappings or error assertions.
 
 ## Contents
 
@@ -345,3 +346,4 @@ For additional introductions, see the [Primer on Jinja Templating][Primer on Jin
 [section-imports-and-other-helpers]: #imports-and-other-helpers
 [section-whitespace-and-troubleshooting]: #whitespace-and-troubleshooting
 [section-learning-jinja]: #learning-jinja
+[track-deviations]: TRACK-DEVIATIONS.md
