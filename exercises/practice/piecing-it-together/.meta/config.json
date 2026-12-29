@@ -1,0 +1,19 @@
+{
+  "authors": [
+    "BethanyG"
+  ],
+  "files": {
+    "solution": [
+      "piecing_it_together.py"
+    ],
+    "test": [
+      "piecing_it_together_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Fill in missing jigsaw puzzle details from partial data.",
+  "source": "atk just started another 1000-pieces jigsaw puzzle when this idea hit him",
+  "source_url": "https://github.com/exercism/problem-specifications/pull/2554"
+}
