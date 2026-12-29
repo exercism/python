@@ -1,0 +1,19 @@
+{
+  "authors": [
+    "BethanyG"
+  ],
+  "files": {
+    "solution": [
+      "intergalactic_transmission.py"
+    ],
+    "test": [
+      "intergalactic_transmission_test.py"
+    ],
+    "example": [
+      ".meta/example.py"
+    ]
+  },
+  "blurb": "Add parity bits to a message for transmission.",
+  "source": "Kah Goh",
+  "source_url": "https://github.com/exercism/problem-specifications/pull/2543"
+}

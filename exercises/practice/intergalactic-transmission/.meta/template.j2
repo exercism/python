@@ -1,0 +1,29 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{# Canonical hexadecimal arrays become native bytes through the local adapter.
+   Prefix names with the property because both groups repeat descriptions.
+   bytes and bytearray can compare equal, so check the result type as well. #}
+{% macro byte_sequence(hex_values) -%}
+bytes.fromhex({{ plugins.to_bytes(hex_values).hex(" ") | python_literal }})
+{%- endmacro %}
+
+{% macro test_call(case) -%}
+{{ case.property | to_snake }}({{ byte_sequence(case.input.message) }})
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+def test_{{ case.property | to_snake }}_{{ case.description | to_snake }}(self):
+        {%- if case is error_case %}
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+        {%- else %}
+        result = {{ test_call(case) }}
+        self.assertIsInstance(result, bytes)
+        self.assertEqual(result, {{ byte_sequence(case.expected) }})
+        {%- endif %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {{ macros.test_cases(cases, test_case) | trim }}

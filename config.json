@@ -2318,6 +2318,26 @@
         "difficulty": 5
       },
       {
+        "slug": "intergalactic-transmission",
+        "name": "Intergalactic Transmission",
+        "uuid": "30b7f912-b487-4692-b8e7-d01de78c8111",
+        "practices": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "classes",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "sets",
+          "strings",
+          "string-methods"
+        ],
+        "difficulty": 5
+      },
+      {
         "slug": "split-second-stopwatch",
         "name": "Split-Second Stopwatch",
         "uuid": "1a36cb69-e35c-4e12-9440-0612c990a216",
