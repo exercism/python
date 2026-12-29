@@ -1,0 +1,64 @@
+{
+  "comments": [
+    "Adds direct-dimension inference, a puzzle without interior pieces, validation of contradictory counts, and orientation ambiguity."
+  ],
+  "cases": [
+    {
+      "description": "puzzle with rows and columns supplied",
+      "property": "jigsawData",
+      "input": {
+        "rows": 3,
+        "columns": 4
+      },
+      "expected": {
+        "pieces": 12,
+        "border": 10,
+        "inside": 2,
+        "rows": 3,
+        "columns": 4,
+        "aspectRatio": 1.3333333333333333,
+        "format": "landscape"
+      }
+    },
+    {
+      "description": "two row puzzle with no inside pieces",
+      "property": "jigsawData",
+      "input": {
+        "rows": 2,
+        "columns": 5
+      },
+      "expected": {
+        "pieces": 10,
+        "border": 10,
+        "inside": 0,
+        "rows": 2,
+        "columns": 5,
+        "aspectRatio": 2.5,
+        "format": "landscape"
+      }
+    },
+    {
+      "description": "puzzle with contradictory piece count",
+      "property": "jigsawData",
+      "input": {
+        "rows": 3,
+        "columns": 4,
+        "pieces": 13
+      },
+      "expected": {
+        "error": "Contradictory data"
+      }
+    },
+    {
+      "description": "puzzle with ambiguous orientation",
+      "property": "jigsawData",
+      "input": {
+        "pieces": 300,
+        "border": 70
+      },
+      "expected": {
+        "error": "Insufficient data"
+      }
+    }
+  ]
+}

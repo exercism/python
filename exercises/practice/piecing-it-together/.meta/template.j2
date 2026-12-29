@@ -1,0 +1,27 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% macro test_call(case) -%}
+jigsaw_data({{ plugins.python_fields(case.input) | python_literal }})
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+def test_{{ case.description | to_snake }}(self):
+        {%- if case is error_case %}
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+        {%- else %}
+        result = {{ test_call(case) }}
+        expected = {{ plugins.python_fields(case.expected) | python_literal }}
+        self.assertEqual(result.keys(), expected.keys())
+        for field, value in expected.items():
+            if field == "aspect_ratio":
+                self.assertAlmostEqual(result[field], value, delta=1e-7)
+            else:
+                self.assertEqual(result[field], value, field)
+        {%- endif %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    {{ macros.test_cases(cases, test_case, additional_cases) | trim }}

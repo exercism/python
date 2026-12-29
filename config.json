@@ -2502,6 +2502,26 @@
         "difficulty": 6
       },
       {
+        "slug": "piecing-it-together",
+        "name": "Piecing It Together",
+        "uuid": "590bd470-8410-439e-9255-59071d84d35c",
+        "practices": [],
+        "prerequisites": [
+          "basics",
+          "bools",
+          "conditionals",
+          "dicts",
+          "lists",
+          "list-methods",
+          "loops",
+          "numbers",
+          "strings",
+          "string-methods",
+          "tuples"
+        ],
+        "difficulty": 6
+      },
+      {
         "slug": "react",
         "name": "React",
         "uuid": "4c0d0d6b-347e-40ae-9b51-08555fe76cb9",
