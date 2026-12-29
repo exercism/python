@@ -1,6 +1,6 @@
 {
   "comments": [
-    "Preserve the existing Python tests whose inputs or assertion sequences differ from canonical cases, plus node traversal and singleton conversion checks.",
+    "Preserves the prior Python tests whose inputs or assertion sequences differed from canonical cases, plus node traversal and singleton conversion checks.",
     "Canonical cases are selected in tests.toml; plugins.py adapts their Python call shapes without replacing canonical values or expectations.",
     "position is the original zero-based test-method position and interleaves canonical and local cases without changing execution order.",
     "test_name preserves each published Python test method name.",
