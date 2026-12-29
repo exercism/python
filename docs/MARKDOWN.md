@@ -6,13 +6,14 @@ Link checking is separate from these formatting checks.
 
 ## Current scope
 
-The initial batch covers these files:
+The reviewed batch covers these files:
 
 - [Test generator guide][generator-guide]
 - This Markdown tooling guide
+- [Python track compatibility notes][track-deviations]
 
 `CONTRIBUTING.md` has special formatting and needs a separate review before it is added.
-Student-facing documentation, exercise documents, and generated content are outside this initial batch.
+Student-facing documentation, exercise documents, and generated content are outside this reviewed batch.
 Add more files to the `globs` list in `.markdownlint-cli2.yaml` as they are reviewed.
 The hook runs the entire small batch whenever Markdown files are committed.
 CI checks the batch when a pull request or push to `main` changes Markdown files or the Markdown tooling configuration.
@@ -154,3 +155,4 @@ Keep any new rule exceptions narrow and explain their purpose in the configurati
 [rule-reference]: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
 [sentence-rule]: https://github.com/aepfli/markdownlint-rule-max-one-sentence-per-line
 [style-guide]: https://exercism.org/docs/building/markdown/style-guide
+[track-deviations]: TRACK-DEVIATIONS.md
