@@ -18,7 +18,7 @@ The tests allow an absolute difference of up to `0.0000001` in the aspect ratio.
 
 ## Exception Messages
 
-[Raise a `ValueError`][value-error] with a meaningful message when the supplied details do not determine a unique puzzle:
+You should [raise a `ValueError`][value-error] with a **meaningful message** when the supplied details do not determine a unique puzzle:
 
 - If more than one puzzle fits the supplied details, raise `ValueError("Insufficient data")`.
 - If no puzzle fits all the supplied details, raise `ValueError("Contradictory data")`.
@@ -28,5 +28,7 @@ For example, a puzzle cannot have three rows, four columns, and thirteen pieces:
 ```python
 raise ValueError("Contradictory data")
 ```
+
+The tests will check exact error messages, so review the expected results carefully.
 
 [value-error]: https://docs.python.org/3/library/exceptions.html#ValueError
