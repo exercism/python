@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {
+      "description": "a Unicode value",
+      "property": "identity",
+      "input": {"value": "🐍 café"},
+      "expected": "🐍 café"
+    }
+  ]
+}

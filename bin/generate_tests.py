@@ -18,8 +18,6 @@ Usage:
 """
 import sys
 
-from githelp import Repo
-
 _py = sys.version_info
 if _py.major < 3 or (_py.major == 3 and _py.minor < 11):
     print("Python version must be at least 3.11")
@@ -42,7 +40,7 @@ from subprocess import CalledProcessError, check_call
 from tempfile import NamedTemporaryFile
 from textwrap import wrap
 import tomllib
-from typing import Any, Dict, List, NoReturn, Union
+from typing import Any, Dict, List, Union
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, UndefinedError
 from dateutil.parser import parse
 
@@ -305,7 +303,7 @@ def load_additional_tests(exercise: Path) -> List[TypeJSON]:
         return []
 
 
-def format_file(path: Path) -> NoReturn:
+def format_file(path: Path) -> None:
     """
     Runs black auto-formatter on file at path
     """
@@ -313,17 +311,10 @@ def format_file(path: Path) -> NoReturn:
 
 
 def check_template(slug: str, tests_path: Path, tmpfile: Path):
-    """Generate a new test file and diff against existing file.
+    """Compare formatted tests, ignoring the three generated header lines.
 
-    Note:  The timestamp in each test file creates issues with
-           Python difflib, so it is skipped when being prepped
-           for diff.
-
-           You can see this "skipping" on lines 281 & 283.
-           However, this rather crude method creates
-           an empty "false positive" diff.  This empty diff is
-           then skipped in lines 293 & 294, so that it can be
-           considered a pass..
+    Log a diff for content mismatches when verbose logging is enabled,
+    and remove the temporary render after checking.
     """
 
     try:
@@ -496,6 +487,9 @@ def generate(
     env.tests["error_case"] = error_case
     result = True
     for exercise in sorted(Path("exercises/practice").glob(exercise_glob)):
+        if not exercise.is_dir():
+            logger.debug(f"{exercise.name}: not an exercise directory; skipping")
+            continue
         if not generate_exercise(env, spec_path, exercise, check, keep_rendered):
             result = False
             if stop_on_failure:

@@ -1,10 +1,10 @@
-# Markdown checks
+# Markdown Checks
 
 We use [`markdownlint-cli2`][markdownlint-cli2] to check documentation against the [Exercism Markdown specification][markdown-specification].
 The same pinned [`pre-commit hook`][hook-config] runs locally and in CI, using [one shared configuration][lint-config].
 Link checking is separate from these formatting checks.
 
-## Current scope
+## Current Scope
 
 The reviewed batch covers these files:
 
@@ -20,7 +20,7 @@ The hook runs the entire small batch whenever Markdown files are committed.
 CI checks the batch when a pull request or push to `main` changes Markdown files or the Markdown tooling configuration.
 The checks report problems without rewriting files.
 
-### Documentation-only changes
+### Documentation-Only Changes
 
 The Exercises check workflow first detects which checks a change needs.
 Markdown and exercise checks can then run independently.
@@ -40,7 +40,7 @@ They still run when `.markdownlint-cli2.yaml`, `.pre-commit-config.yaml`, `requi
 This verifies changes to the lint rules, dependencies, and CI setup themselves.
 CI caches the hook environment by runner operating system, architecture, and pinned tooling files, so unchanged hook dependencies can be reused.
 
-### Explicit exclusions
+### Explicit Exclusions
 
 The root `README.md` is excluded because it is a GitHub landing page with intentional custom HTML formatting, not a document rendered on the Exercism website.
 Practice-exercise `.docs/instructions.md` and `.docs/introduction.md` files are also excluded so the check does not report formatting problems in generated copies of canonical prose.
@@ -51,7 +51,7 @@ Python-specific `.docs/instructions.append.md` and `.docs/introduction.append.md
 They can be added in a future exercise-documentation batch after review.
 Track-only exercises may also have locally authored instructions; review their source and generation process separately before deciding how to check them.
 
-## Local setup
+## Local Setup
 
 From the repository root, install the pinned tooling in your Python environment:
 
@@ -70,7 +70,7 @@ You do not need a separate global installation of `markdownlint` or `Node.js`.
 The first run needs network access; later runs reuse the installed environment.
 These dependencies are for documentation checks and are not part of the exercise test runner.
 
-## Running checks
+## Running Checks
 
 Run the same command used in CI:
 
@@ -84,7 +84,7 @@ If a check fails, use the reported file, line number, and rule name to make the 
 For a commit, stage the corrected files and commit again.
 Rule explanations are in the [markdownlint rule reference][rule-reference].
 
-### Reading a failure
+### Reading a Failure
 
 Look for lines containing `error`, such as:
 
@@ -102,7 +102,7 @@ That optional flag prints the current `Git` diff, including pre-existing edits u
 Lines beginning with `+` or `-` in that diff are changes, not additional lint findings.
 **The Markdown hook does not rewrite files.**
 
-## Formatting conventions
+## Formatting Conventions
 
 - Start each document with one level-one heading and use `#` headings throughout.
 - Follow heading levels in order without skipping levels, and use at most four heading levels.
@@ -123,7 +123,7 @@ Some conventions still need review: the sentence rule permits a sentence split a
 These are not automatically corrected by this setup.
 Wording and other editorial guidance remain part of human review, following [Exercism's style guide][style-guide].
 
-### Exercism admonitions
+### Exercism Admonitions
 
 Exercism renders fenced `exercism/note`, `exercism/caution`, and `exercism/advanced` blocks separately.
 A link used inside one of these blocks needs its definition inside the same block:
@@ -140,7 +140,7 @@ Keep that definition inside the block even when the surrounding document has ref
 `Markdownlint` treats these blocks as fenced code rather than checking their contents as Markdown prose.
 Review their internal formatting and reference scope manually, including the rendered result when changing them.
 
-## Adding another batch
+## Adding Another Batch
 
 Clean up and review a small set of documents, then add their paths to `.markdownlint-cli2.yaml`.
 Run the local check before opening the PR and review the rendered Markdown as well as the source diff.
