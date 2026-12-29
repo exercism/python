@@ -38,7 +38,7 @@ import re
 import shutil
 from itertools import repeat
 from string import punctuation, whitespace
-from subprocess import check_call
+from subprocess import CalledProcessError, check_call
 from tempfile import NamedTemporaryFile
 from textwrap import wrap
 import tomllib
@@ -367,7 +367,13 @@ def check_template(slug: str, tests_path: Path, tmpfile: Path):
     return True
 
 
-def generate_exercise(env: Environment, spec_path: Path, exercise: Path, check: bool = False):
+def generate_exercise(
+    env: Environment,
+    spec_path: Path,
+    exercise: Path,
+    check: bool = False,
+    keep_rendered: bool = False,
+):
     """
     Renders test suite for exercise and if check is:
     True: verifies that current tests file matches rendered
@@ -409,15 +415,33 @@ def generate_exercise(env: Environment, spec_path: Path, exercise: Path, check: 
             spec[plugins_name] = plugins_module
         logger.debug(f"{slug}: attempting render")
         rendered = template.render(**spec)
-        with NamedTemporaryFile("w", delete=False) as tmp:
+        with NamedTemporaryFile(
+            "w", prefix=f"{slug}-", suffix=".py", encoding="utf-8", delete=False
+        ) as tmp:
             logger.debug(f"{slug}: writing render to tmp file {tmp.name}")
             tmpfile = Path(tmp.name)
             tmp.write(rendered)
+        raw_path = None
+        if keep_rendered:
+            raw_path = tmpfile.with_suffix(".raw.py")
+            raw_path.write_text(rendered, encoding="utf-8")
+            print(f"{slug}: unformatted rendered Python saved to {raw_path}", file=sys.stderr)
         try:
             logger.debug(f"{slug}: formatting tmp file {tmpfile}")
             format_file(tmpfile)
-        except FileNotFoundError as e:
-            logger.error(f"{slug}: the black utility must be installed")
+        except (CalledProcessError, FileNotFoundError) as error:
+            if raw_path is None:
+                # Preserve the original render even if the formatter changed its input.
+                tmpfile.write_text(rendered, encoding="utf-8")
+                raw_path = tmpfile
+            else:
+                tmpfile.unlink()
+            reason = (
+                f"Black failed (exit status {error.returncode})"
+                if isinstance(error, CalledProcessError)
+                else "the black utility must be installed"
+            )
+            logger.error(f"{slug}: {reason}; unformatted rendered Python kept at {raw_path}")
             return False
 
         if check:
@@ -444,6 +468,7 @@ def generate(
     spec_path: Path = DEFAULT_SPEC_LOCATION,
     stop_on_failure: bool = False,
     check: bool = False,
+    keep_rendered: bool = False,
     **_,
 ):
     """
@@ -471,7 +496,7 @@ def generate(
     env.tests["error_case"] = error_case
     result = True
     for exercise in sorted(Path("exercises/practice").glob(exercise_glob)):
-        if not generate_exercise(env, spec_path, exercise, check):
+        if not generate_exercise(env, spec_path, exercise, check, keep_rendered):
             result = False
             if stop_on_failure:
                 break
@@ -502,6 +527,11 @@ if __name__ == "__main__":
         "--check",
         action="store_true",
         help="check if tests are up-to-date, but do not modify test files",
+    )
+    parser.add_argument(
+        "--keep-rendered",
+        action="store_true",
+        help="keep and report an unformatted temporary Python copy, even when formatting succeeds",
     )
     opts = parser.parse_args()
     if opts.verbose:

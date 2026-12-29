@@ -4,6 +4,7 @@ globs:
   - docs/GENERATOR.md
   - docs/MARKDOWN.md
   - docs/TRACK-DEVIATIONS.md
+  - tests/README.md
 
 # Keep these exclusions when expanding the reviewed batch.
 ignores:

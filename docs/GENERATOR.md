@@ -45,6 +45,47 @@ python bin/generate_tests.py binary-search --spec-path ../problem-specifications
 Use `python bin/generate_tests.py --help` for all available options.
 The exercise argument also accepts a quoted glob, such as `'[a-z]*'` for all practice exercise directories.
 
+### Checking Generator Changes
+
+Before submitting any change to the generator, its supporting modules, shared macros, or generator test fixtures, run:
+
+```sh
+python -m pytest -q tests/test_generate_tests.py
+```
+
+These focused regression checks are run explicitly rather than automatically in CI.
+They use temporary fixture projects and do not rewrite real exercise files.
+See the [generator diagnostics test guide][generator-test-guide] for details.
+
+### Inspecting Rendered Python
+
+Use `--keep-rendered` to save a separate, unformatted copy of the rendered Python before Black runs:
+
+```sh
+python bin/generate_tests.py meetup --spec-path ../problem-specifications --check --keep-rendered
+```
+
+The generator prints the raw file's full path, including when formatting and checking succeed.
+The raw copy is a temporary `.raw.py` file outside the exercise directory, so it does not replace the committed tests.
+Open that file in your editor to inspect indentation and whitespace before formatting.
+Without `--check`, successful generation still replaces the exercise test file with Black's formatted output.
+
+When Black fails, the generator preserves the unformatted render even without `--keep-rendered`.
+For syntax and indentation errors, Black's own diagnostic identifies the rendered Python line and column; the generator then names the exercise, formatter exit status, and retained file:
+
+```text
+ERROR:generator:meetup: Black failed (exit status 123); unformatted rendered Python kept at /tmp/meetup-example.py
+```
+
+That path is an example; use the actual path printed by your run.
+The line numbers refer to the rendered Python, not the Jinja template.
+The committed exercise tests remain untouched, and the command exits unsuccessfully without a subprocess traceback.
+For a batch, other exercises continue unless `--stop-on-failure` is set.
+A successful render that differs from the committed tests still fails `--check`; use `--keep-rendered` if you also want its raw copy.
+
+Temporary files can be removed by operating-system cleanup.
+Copy a render elsewhere if you need to retain it, and delete debug copies when you are finished.
+
 ## Template data
 
 The generator selects canonical cases using each exercise's `.meta/tests.toml` and makes these values available to the template:
@@ -307,7 +348,7 @@ A custom `test_case` should follow the examples' four-space method indentation a
 
 | Symptom | Check |
 | --- | --- |
-| Black reports an indentation or syntax error. | Check whether a whole method was placed inside another method, or whitespace trimming joined lines. |
+| Black reports an indentation or syntax error. | Open the preserved raw render at the reported line; check whether a whole method was placed inside another method, or whitespace trimming joined lines. |
 | An input becomes `Undefined`. | Check the field name and whether that case has a different signature, such as a no-argument total case. |
 | The generated call uses the canonical name instead of the Python API name. | Override the case property or render the call locally; changing imports alone is insufficient. |
 | A zero or empty value disappears. | Check field presence rather than truthiness. |
@@ -347,3 +388,4 @@ For additional introductions, see the [Primer on Jinja Templating][Primer on Jin
 [section-whitespace-and-troubleshooting]: #whitespace-and-troubleshooting
 [section-learning-jinja]: #learning-jinja
 [track-deviations]: TRACK-DEVIATIONS.md
+[generator-test-guide]: ../tests/README.md
