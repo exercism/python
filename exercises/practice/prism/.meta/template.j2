@@ -1,13 +1,24 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header()}}
+{{ macros.header() }}
+
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        start = {{ case.input.start | python_literal }}
+        prisms = {{ case.input.prisms | python_literal }}
+        {%- if case.expected.sequence | length > 12 %}
+        # Keep long paths in readable rows instead of one prism ID per line.
+        # fmt: off
+        expected = [
+{% for row in case.expected.sequence | batch(12) %}            {{ row | map('python_literal') | join(', ') }},
+{% endfor %}        ]
+        # fmt: on
+        {%- else %}
+        expected = {{ case.expected.sequence | python_literal }}
+        {%- endif %}
+        self.assertEqual({{ case.property | to_snake }}(start, prisms), expected)
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {%- set value = case["input"]["start"] %}
-        {%- set prisms = case["input"]["prisms"] %}
-        {%- set expected = case["expected"]["sequence"] %}
-        self.assertEqual({{ case["property"] | to_snake }}({{ "{!r}".format(value) }}, {{ "{!r}".format(prisms) }}), {{ expected }})
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}
