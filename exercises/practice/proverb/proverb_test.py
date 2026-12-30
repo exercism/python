@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/proverb/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-30
 
 import unittest
 
@@ -14,6 +14,7 @@ from proverb import (
 
 
 class ProverbTest(unittest.TestCase):
+
     def test_zero_pieces(self):
         input_data = []
         self.assertEqual(proverb(*input_data, qualifier=None), [])
@@ -72,7 +73,7 @@ class ProverbTest(unittest.TestCase):
             ],
         )
 
-    # Track-specific tests
+    # Additional tests for this track
 
     def test_an_optional_qualifier_can_be_added(self):
         input_data = ["nail"]

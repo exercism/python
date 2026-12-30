@@ -1,47 +1,30 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(imports=['Queen']) }}
+{{ macros.header(["Queen"]) }}
+
+{% macro queen(position) -%}
+Queen({{ position.row | python_literal }}, {{ position.column | python_literal }})
+{%- endmacro %}
+
+{% macro test_call(case) -%}
+{% if case.property == "canAttack" -%}
+{{ queen(case.input.white_queen.position) }}.can_attack({{ queen(case.input.black_queen.position) }})
+{%- else -%}
+{{ queen(case.input.queen.position) }}
+{%- endif %}
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        {% if case is error_case -%}
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+        {% elif case.property == "canAttack" -%}
+        self.assertIs({{ test_call(case) }}, {{ case.expected | python_literal }})
+        {% else -%}
+        {{ test_call(case) }}
+        {% endif %}
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-{% set suite_tests = cases -%}
-
-{%- macro test_case(case) -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {% if case["property"] == "canAttack" -%}
-        {% set white_queen = case["input"]["white_queen"]["position"] -%}
-        {% set black_queen = case["input"]["black_queen"]["position"] -%}
-        {% if case is error_case -%}
-        with self.assertRaises(ValueError) as err:
-            Queen({{ white_queen["row"] }}, {{ white_queen["column"] }}).can_attack(Queen({{ black_queen["row"] }}, {{ black_queen["column"] }}))
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
-        {% else -%}
-        self.assertIs(Queen({{ white_queen["row"] }}, {{ white_queen["column"] }}).can_attack(Queen({{ black_queen["row"] }}, {{ black_queen["column"] }})), {{ case["expected"] }})
-        {% endif %}
-        {% else -%}
-        {% set queen = case["input"]["queen"]["position"] -%}
-        {% if case is error_case -%}
-        with self.assertRaises(ValueError) as err:
-            Queen({{ queen["row"] }}, {{ queen["column"] }})
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
-        {% else -%}
-        Queen({{ queen["row"] }}, {{ queen["column"] }})
-        {% endif %}
-        {% endif %}
-{%- endmacro -%}
-
-{% for cases in suite_tests -%}
-    # {{ cases["description"] }}
-    {% for case in cases["cases"] -%}
-    {{ test_case(case) }}
-    {% endfor %}
-
-{% endfor %}
-    {% if additional_cases | length -%}
-    # Track-specific tests
-    {% for case in additional_cases -%}
-    {{ test_case(case) }}
-    {% endfor %}
-    {% endif %}
+{{ macros.test_cases(cases, test_case, additional_cases, group_comments=true) }}
