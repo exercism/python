@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/pov/canonical-data.json
-# File last updated on 2026-02-19
+# File last updated on 2026-12-30
 
 import unittest
 
@@ -79,6 +79,7 @@ class PovTest(unittest.TestCase):
 
     def test_errors_if_target_does_not_exist_in_a_singleton_tree(self):
         tree = Tree("x")
+
         with self.assertRaises(ValueError) as err:
             tree.from_pov("nonexistent")
         self.assertEqual(type(err.exception), ValueError)
@@ -93,6 +94,7 @@ class PovTest(unittest.TestCase):
                 Tree("sibling-1"),
             ],
         )
+
         with self.assertRaises(ValueError) as err:
             tree.from_pov("nonexistent")
         self.assertEqual(type(err.exception), ValueError)
@@ -148,10 +150,10 @@ class PovTest(unittest.TestCase):
                 Tree("sibling-1"),
             ],
         )
+
         with self.assertRaises(ValueError) as err:
             tree.path_to("x", "nonexistent")
         self.assertEqual(type(err.exception), ValueError)
-
         self.assertEqual(err.exception.args[0], "No path found")
 
     def test_errors_if_source_does_not_exist(self):
@@ -163,10 +165,10 @@ class PovTest(unittest.TestCase):
                 Tree("sibling-1"),
             ],
         )
+
         with self.assertRaises(ValueError) as err:
             tree.path_to("nonexistent", "x")
         self.assertEqual(type(err.exception), ValueError)
-
         self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
 
     # Custom Utility Functions
