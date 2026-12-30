@@ -8,8 +8,8 @@ from proverb import (
     proverb,
 )
 
-# PLEASE TAKE NOTE: Expected result lists for these test cases use **implicit line joining.**
-# A new line in a result list below **does not** always equal a new list element.
+# PLEASE TAKE NOTE: Adjacent string literals are implicitly concatenated.
+# A new line in a result list does not always mean a new list element.
 # Check comma placement carefully!
 
 

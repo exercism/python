@@ -181,7 +181,21 @@ To use `assertIs()` rather than `assertEqual()`, pass the optional flag:
 For Boolean results, identity assertions distinguish `True` and `False` from equal values such as `1` and `0`.
 Choose the assertion that matches existing tests.
 
-### Adapting input or property names
+### Adapting Input, Expected Values, or Property Names
+
+Read `dict(case, expected=...)` as "copy this case, replacing its `expected` field."
+Fields not named in the override carry over unchanged.
+The original case is not modified; nested values are shared rather than deeply copied.
+
+`simple_path` handles nested lists and dictionaries as values, but compares against the whole `case.expected` value.
+When canonical data wraps the expected result in an object, replace that field in the copy:
+
+```jinja2
+{{ macros.simple_path(dict(case, expected=case.expected.sequence), ["start", "prisms"]) }}
+```
+
+This extracts Prism's expected sequence without changing its inputs or property.
+The same copy-and-replace pattern works for `input` and `property`.
 
 `simple_path` reads top-level input fields; it does not interpret dotted field paths.
 When **all** arguments belong to a nested object, pass a copy of the case with that object as its input:
@@ -340,7 +354,14 @@ Use `python_literal` for ordinary data values.
 
 The examples above use whitespace controls deliberately.
 `{%-` removes whitespace before a tag, while `-%}` removes whitespace after it, including newlines and tabs.
+Whitespace-control markers are intentionally asymmetric; do not add or remove hyphens just to make tags look balanced.
+Each marker changes the rendered output, even when the edit looks cosmetic in the template.
 Copy a working layout before adjusting these controls; removing a newline can inadvertently join two Python statements you don't intend to have joined.
+Prefer preserving whitespace initially, then trim where the rendered Python needs it.
+
+After changing whitespace controls, regenerate the exercise and compare its tests with the committed version.
+Use `--keep-rendered` to inspect the Python before Black formats it, as described in [Generating and checking tests][section-generating-and-checking-tests].
+Keep the `class` declaration at column zero and follow the indentation examples above; whitespace trimming can hide mistakes in the template's apparent layout.
 
 Jinja's `indent(8)` indents **_subsequent_** lines, but leaves the first line alone by default.
 In the error example, the eight spaces before `{{ macros.assert_error(...) }}` indent the **first line**, and `indent(8)` aligns the rest of the block.
@@ -355,6 +376,28 @@ A custom `test_case` should follow the examples' four-space method indentation a
 | Expected types or error messages change. | Keep the exercise's conversion or compatibility override. |
 | Tests disappear despite valid generated Python. | Check for duplicate method names after flattening groups. |
 
+### Readable Generated Data
+
+A short template should still produce readable student-facing tests.
+For large inputs or expected results, use named variables and a short assertion instead of nesting all the data inside `simple_path`.
+Black controls layout but cannot choose those meaningful divisions for you.
+
+The [Prism template][prism-template] keeps one prism dictionary per line and groups long expected paths into rows of twelve IDs.
+It uses Jinja's `batch(12)` filter to form those rows and limits `# fmt: off` / `# fmt: on` to the expected-list assignment:
+
+```python
+# fmt: off
+expected = [
+    43, 44, 66, 45, 52, 35, 49, 13, 3, 69, 46, 28,
+    20, 11, 24, 38, 19, 42, 15, 10, 63, 25, 59, 1,
+]
+# fmt: on
+self.assertEqual(find_sequence(start, prisms), expected)
+```
+
+Use formatting exceptions only where a deliberate data layout improves readability.
+Check that regeneration preserves all inputs, expected values, and assertions; a layout cleanup should not strengthen or weaken the tests.
+
 ## Learning Jinja
 
 The [Jinja documentation][Jinja Documentation] explains macros, filters, tests, lookups, and whitespace control.
@@ -368,24 +411,25 @@ For additional introductions, see the [Primer on Jinja Templating][Primer on Jin
 [custom-set-template]: ../exercises/practice/custom-set/.meta/template.j2
 [etl-template]: ../exercises/practice/etl/.meta/template.j2
 [garden-template]: ../exercises/practice/kindergarten-garden/.meta/template.j2
+[generator-test-guide]: ../tests/README.md
 [generator]: ../bin/generate_tests.py#L458
 [hamming-template]: ../exercises/practice/hamming/.meta/template.j2
 [killer-sudoku-template]: ../exercises/practice/killer-sudoku-helper/.meta/template.j2
 [line-up-template]: ../exercises/practice/line-up/.meta/template.j2
 [macros]: ../config/generator_macros.j2
+[prism-template]: ../exercises/practice/prism/.meta/template.j2
 [problem-specifications]: https://github.com/exercism/problem-specifications
 [robot-template]: ../exercises/practice/robot-simulator/.meta/template.j2
 [section-a-complete-simple-template]: #a-complete-simple-template
 [section-choosing-a-helper]: #choosing-a-helper
-[section-generating-and-checking-tests]: #generating-and-checking-tests
-[section-template-data]: #template-data
 [section-dot-notation-and-formatting]: #dot-notation-and-formatting
 [section-function-calls-with-simple_path]: #function-calls-with-simple_path
-[section-success-and-error-cases-together]: #success-and-error-cases-together
+[section-generating-and-checking-tests]: #generating-and-checking-tests
+[section-imports-and-other-helpers]: #imports-and-other-helpers
+[section-learning-jinja]: #learning-jinja
 [section-nested-and-additional-cases]: #nested-and-additional-cases
 [section-python-literals]: #python-literals
-[section-imports-and-other-helpers]: #imports-and-other-helpers
+[section-success-and-error-cases-together]: #success-and-error-cases-together
+[section-template-data]: #template-data
 [section-whitespace-and-troubleshooting]: #whitespace-and-troubleshooting
-[section-learning-jinja]: #learning-jinja
 [track-deviations]: TRACK-DEVIATIONS.md
-[generator-test-guide]: ../tests/README.md
