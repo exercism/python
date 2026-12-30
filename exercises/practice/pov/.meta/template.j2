@@ -3,62 +3,44 @@
 
 {{ macros.header(["Tree"]) }}
 
-{% macro test_case(case) %}
-    def test_{{ case["description"] | to_snake }}(self):
-        tree = {{ write_tree(case["input"]["tree"]) }}
-        {% if case["property"] == "fromPov" -%}
-        {{ test_from_pov(case) }}
-        {%- elif case["property"] == "pathTo" -%}
-        {{ test_path_to(case) }}
-        {%- endif -%}
-{% endmacro %}
+{% macro write_tree(tree) -%}
+Tree({{ tree.label | python_literal }}{% if tree.children %}, [
+    {% for child in tree.children -%}
+    {{ write_tree(child) }}{{ "," if not loop.last }}
+    {% endfor -%}
+]{% endif %})
+{%- endmacro %}
 
-{%- macro test_from_pov(case) -%}
-        {% if case["expected"] -%}
-        expected = {{ write_tree(case["expected"]) }}
-        self.assertTreeEquals(tree.{{ case["property"] | to_snake }}("{{ case["input"]["from"] }}"), expected)
-        {% else -%}
-        with self.assertRaises(ValueError) as err:
-            tree.{{ case["property"] | to_snake }}("{{ case["input"]["from"] }}")
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
-        {% endif -%}
-{% endmacro %}
+{% macro test_call(case) -%}
+tree.{{ case.property | to_snake }}(
+    {{ case.input.from | python_literal }}
+    {%- if case.property == "pathTo" %}, {{ case.input.to | python_literal }}{% endif %}
+)
+{%- endmacro %}
 
-{%- macro test_path_to(case) -%}
-        {% if case["expected"] -%}
-        expected = {{ case["expected"] }}
-        self.assertEqual(tree.{{ case["property"] | to_snake }}("{{ case["input"]["from"] }}", "{{ case["input"]["to"]}}"), expected)
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        tree = {{ write_tree(case.input.tree) }}
+        {%- if case.expected is none %}
+        {# POV uses null for errors; retain the existing Python error messages. #}
+        {% set message = "No path found" if case.property == "pathTo"
+            and case.description != "Errors if source does not exist"
+            else "Tree could not be reoriented" -%}
+        {{ macros.assert_error(case, test_call(case), message=message) | indent(8) }}
+        {%- else %}
+        {% if case.property == "fromPov" -%}
+        expected = {{ write_tree(case.expected) }}
+        self.assertTreeEquals({{ test_call(case) }}, expected)
         {% else -%}
-        with self.assertRaises(ValueError) as err:
-            tree.{{ case["property"] | to_snake }}("{{ case["input"]["from"] }}", "{{ case["input"]["to"]}}")
-        self.assertEqual(type(err.exception), ValueError)
-        {% if  "Errors if source does not exist" == case["description"] %}
-        self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
-        {% else %}
-        self.assertEqual(err.exception.args[0], "No path found")
+        expected = {{ case.expected | python_literal }}
+        self.assertEqual({{ test_call(case) }}, expected)
         {% endif %}
-        {% endif -%}
-{% endmacro -%}
-
-{%- macro write_tree(tree) -%}
-    Tree("{{ tree["label"] }}"
-    {%- if tree["children"] %}, [
-        {%- for child_tree in tree["children"] %}
-        {{ write_tree(child_tree) | indent(4,True,True) }}{{- "," if not loop.last }}
-        {%- endfor %}
-        ]{% endif %})
-{%- endmacro -%}
+        {%- endif %}
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for supercase in cases -%}
-    {%- for case in supercase["cases"] %}
-    {{- test_case(case) }}
-    {%- endfor %}
-    {%- endfor %}
+{{ macros.test_cases(cases, test_case) }}
 
-# Custom Utility Functions
+    # Custom Utility Functions
     def assertTreeEquals(self, result, expected):
-          self.assertEqual(result, expected,
-                           '{} != {}'.format(result, expected))
-
+        self.assertEqual(result, expected, '{} != {}'.format(result, expected))

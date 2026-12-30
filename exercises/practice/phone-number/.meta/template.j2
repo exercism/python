@@ -5,29 +5,33 @@
 {{ macros.header([class]) }}
 
 
-class {{ class }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {% if "error" in case["expected"] -%}
-        with self.assertRaises(ValueError) as err:
-            {{ class }}("{{ case["input"]["phrase"] }}")
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
-        {% else -%}
-        number = {{ class }}("{{ case["input"]["phrase"] }}").number
-        self.assertEqual(number, "{{ case["expected"] }}")
-        {% endif %}
-    {% endfor %}
+{% macro test_call(case) -%}
+{{ class }}({{ case.input.phrase | python_literal }})
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+    {%- if case is error_case -%}
+    def test_{{ case.description | to_snake }}(self):
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+    {%- else -%}
+    def test_{{ case.description | to_snake }}(self):
+        number = {{ class }}({{ case.input.phrase | python_literal }}).number
+        self.assertEqual(number, {{ case.expected | python_literal }})
+    {% endif %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case) }}
 
     # Additional tests for this track
     {% for case in additional_cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {% set property = case["property"] -%}
+    def test_{{ case.description | to_snake }}(self):
+        {% set property = case.property -%}
         {% if property == "area_code" -%}
         {% set method = "" -%}
         {% else -%}
         {% set method = "()" -%}
         {% endif -%}
-        number = {{ class }}("{{ case["input"]["phrase"] }}")
-        self.assertEqual(number.{{ case["property"] }}{{ method }}, "{{ case["expected"] }}")
+        number = {{ class }}({{ case.input.phrase  | python_literal }})
+        self.assertEqual(number.{{ property }}{{ method }}, {{ case.expected | python_literal }})
     {% endfor %}
