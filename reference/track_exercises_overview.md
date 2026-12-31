@@ -280,7 +280,19 @@
 
 ```mermaid
 flowchart TD
-%%{init: {"theme": "base", "themeVariables": { "fontFamily": "Victor Mono, San Francisco, Roboto", "fontSize" : "18px", "primaryColor": "#D9D7FF", "nodeBorder": "#9F80DF", "lineColor": "#AFAC6A"}}}%%
+%%{init: {
+  "flowchart": {
+    "curve": "basis"
+  },
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Victor Mono, San Francisco, Roboto",
+    "fontSize": "18px",
+    "primaryColor": "#D9D7FF",
+    "nodeBorder": "#9F80DF",
+    "lineColor": "#AFAC6A"
+  }
+}}%%
 classDef TBD-F fill:#C4D7FF,stroke:#97ACF5,stroke-width:4px,stroke-dasharray: 5 5, color: #5055C4;
 classDef TBD fill:#D9D7FF,stroke:#9F80DF,stroke-width:4px,stroke-dasharray: 5 5, color: #734CC4;
 classDef Beta fill:#F5DE90,stroke:#F6B303,stroke-width:2px, color:#525952;
