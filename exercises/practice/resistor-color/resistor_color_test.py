@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/resistor-color/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-31
 
 import unittest
 
@@ -11,6 +11,7 @@ from resistor_color import (
 
 
 class ResistorColorTest(unittest.TestCase):
+
     def test_black(self):
         self.assertEqual(color_code("black"), 0)
 
@@ -21,16 +22,18 @@ class ResistorColorTest(unittest.TestCase):
         self.assertEqual(color_code("orange"), 3)
 
     def test_colors(self):
-        expected = [
-            "black",
-            "brown",
-            "red",
-            "orange",
-            "yellow",
-            "green",
-            "blue",
-            "violet",
-            "grey",
-            "white",
-        ]
-        self.assertEqual(colors(), expected)
+        self.assertEqual(
+            colors(),
+            [
+                "black",
+                "brown",
+                "red",
+                "orange",
+                "yellow",
+                "green",
+                "blue",
+                "violet",
+                "grey",
+                "white",
+            ],
+        )

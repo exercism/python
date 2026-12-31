@@ -3,16 +3,9 @@
 
 {{ macros.header()}}
 
+{% macro test_case(case) -%}
+    {{ macros.simple_path(case, ["color"] if "color" in case.input else []) }}
+{%- endmacro %}
+
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    {%- if "cases" in case -%}
-    {% for subcase in case["cases"] -%}
-    def test_{{ subcase["description"] | to_snake }}(self):
-        self.assertEqual({{ subcase["property"] | to_snake }}("{{ subcase["input"]["color"] }}"), {{ subcase["expected"] }})
-    {% endfor %}
-    {%- else -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        expected = {{ case["expected"] }}
-        self.assertEqual({{ case["property"] | to_snake }}(), expected)
-    {%- endif -%}
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}
