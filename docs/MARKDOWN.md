@@ -8,6 +8,7 @@ Link checking is separate from these formatting checks.
 
 The reviewed batch covers these files:
 
+- [Repository guidance for coding agents][agent-guidance]
 - [Test generator guide][generator-guide]
 - This Markdown tooling guide
 - [Python track compatibility notes][track-deviations]
@@ -147,6 +148,7 @@ Run the local check before opening the PR and review the rendered Markdown as we
 For exercise documents, identify which files are generated and change the source rather than editing generated output directly.
 Keep any new rule exceptions narrow and explain their purpose in the configuration.
 
+[agent-guidance]: ../AGENTS.md
 [generator-guide]: GENERATOR.md
 [generator-test-guide]: ../tests/README.md
 [hook-config]: ../.pre-commit-config.yaml
