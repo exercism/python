@@ -1,18 +1,18 @@
 [
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://docs.python.org/3/tutorial/introduction.html#lists",
+    "description": "Python Tutorial: Lists, including examples of slice assignment and shallow copying"
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://nedbatchelder.com/blog/201308/names_and_values_making_a_game_board",
+    "description": "Ned Batchelder: Names and values — a visual explanation of shared references in nested lists"
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range",
+    "description": "Python Documentation: Sequence types and their common operations"
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://mathspp.com/blog/pydonts/idiomatic-sequence-slicing",
+    "description": "Mathspp Pydon't: Idiomatic sequence slicing, with visual explanations of boundaries and negative indexes"
   }
 ]

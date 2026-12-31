@@ -200,6 +200,20 @@
         "status": "beta"
       },
       {
+        "slug": "thallias-tram-troubles",
+        "name": "Thallia's Tram Troubles",
+        "uuid": "d1cf6301-d8fe-47a8-95a8-5ec0765aef7b",
+        "concepts": [
+          "sequences"
+        ],
+        "prerequisites": [
+          "strings",
+          "lists",
+          "tuples"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "inventory-management",
         "name": "Inventory Management",
         "uuid": "0558b66c-f2c8-4ff3-846a-4ac87a8660d9",
