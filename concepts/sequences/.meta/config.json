@@ -1,5 +1,9 @@
 {
-  "blurb": "TODO: add blurb for this concept",
-  "authors": ["bethanyg", "cmccandless"],
+  "blurb": "Work across strings, lists, tuples, and other types using Python's shared sequence operations.",
+  "authors": [
+    "bethanyg",
+    "cmccandless",
+    "meatball133"
+  ],
   "contributors": []
 }
