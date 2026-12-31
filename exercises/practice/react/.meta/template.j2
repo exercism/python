@@ -2,63 +2,62 @@
 {{ macros.canonical_ref() }}
 
 from functools import partial
-{{ macros.header(["InputCell", "ComputeCell"])}}
+{{ macros.header(["InputCell", "ComputeCell"]) }}
+
+{% macro write_cell(cell) -%}
+{% if cell.type == "input" -%}
+{{ cell.name }} = InputCell({{ cell.initial_value | python_literal }})
+{% else -%}
+{# The canonical conditional uses "if ... then ... else ...", rather than Python syntax. -#}
+{{ cell.name }} = ComputeCell([{{ cell.inputs | join(", ") }}], lambda inputs:
+    {{ "111 if inputs[0] < 3 else 222" if "if" in cell.compute_function else cell.compute_function }})
+{% endif -%}
+{%- endmacro %}
+
+{% macro write_operation(operation, callback_count) -%}
+{% if operation.type in ["add_callback", "remove_callback"] -%}
+{{ operation.cell }}.{{ operation.type }}({{ operation.name }})
+{% elif operation.type == "expect_cell_value" -%}
+self.assertEqual({{ operation.cell }}.value, {{ operation.value | python_literal }})
+{% elif operation.type == "set_value" -%}
+{{ operation.cell }}.value = {{ operation.value | python_literal }}
+{% if operation.expect_callbacks_not_to_be_called -%}
+{# Preserve the historical checks, including one earlier notification in the three-callback case. -#}
+{% if callback_count == 3 -%}
+self.assertEqual(len(cb{{ operation.expect_callbacks_not_to_be_called[0][-1] }}_observer), 1)
+{% else -%}
+self.assertEqual(cb{{ operation.expect_callbacks_not_to_be_called[0][-1] }}_observer, [])
+{% endif -%}
+{% endif -%}
+{% for callback in operation.expect_callbacks -%}
+self.assertEqual(cb{{ callback[-1] }}_observer[-1], {{ operation.expect_callbacks[callback] | python_literal }})
+{% endfor -%}
+{% endif -%}
+{%- endmacro %}
 
 {% macro test_case(case) -%}
-    {%- set input = case["input"] -%}
-    {%- set callback = [] -%}
-    {%- for operation in input["operations"] -%}
-        {%- if operation["type"] == "add_callback" -%}
-            {% set callback = callback.append(operation["name"]) %}
-        {%- endif -%}
-    {%- endfor -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        {%- for cell in input["cells"] -%}
-            {%- if cell["type"] == "input" %}
-        {{ cell["name"] }} = InputCell({{ cell["initial_value"] }})
-            {%- elif cell["type"] == "compute" -%}
-                {%- if "if" in cell["compute_function"] %}
-        output = ComputeCell([input], lambda inputs: 111 if inputs[0] < 3 else 222)
-                {%- else %}
-        {{ cell["name"] }} = ComputeCell([{%- for input in cell["inputs"] -%}{{ input }},{%- endfor -%}], lambda inputs: {{ cell["compute_function"] }})
-                {%- endif -%}
-            {%- endif -%}
-        {%- endfor -%}
-        {%- if callback -%}
-        {%- for _ in callback %}
-        cb{{ loop.index0 +1 }}_observer = []
-        {%- endfor -%}
-        {%- endif %}
-        {% for sub_callback in callback -%}
-        {{ sub_callback }} = self.callback_factory(cb{{ loop.index0 + 1 }}_observer)
+    {% set callbacks = case.input.operations
+        | selectattr("type", "equalto", "add_callback")
+        | map(attribute="name") | list -%}
+    def test_{{ case.description | to_snake }}(self):
+        {% for cell in case.input.cells -%}
+        {{ write_cell(cell) | trim | indent(8) }}
         {% endfor -%}
-        {%- for operation in input["operations"] -%}
-            {%- if operation["type"] == "add_callback" or  operation["type"] == "remove_callback" -%}
-                {{ operation["cell"] }}.{{ operation["type"] }}({{ operation["name"] }})
-            {%- elif operation["type"] == "expect_cell_value" -%}
-                self.assertEqual({{ operation["cell"] }}.value, {{ operation["value"] }})
-            {%- elif operation["type"] == "set_value" -%}
-                {{ operation["cell"] }}.value = {{ operation["value"] }}
-                {%- if operation["expect_callbacks_not_to_be_called"] %}
-                    {%- if callback | length == 3 %}
-        self.assertEqual(len(cb{{ operation["expect_callbacks_not_to_be_called"][0][-1] }}_observer), 1)
-                    {%- else %}
-        self.assertEqual(cb{{ operation["expect_callbacks_not_to_be_called"][0][-1] }}_observer, [])
-                    {%- endif %}
-                {%- endif -%}
-                {%- for exp_callback in operation["expect_callbacks"] %}
-        self.assertEqual(cb{{ exp_callback[-1] }}_observer[-1], {{ operation["expect_callbacks"][exp_callback] }})
-                {%- endfor -%}
-            {%- endif %}
+        {% for callback in callbacks -%}
+        cb{{ loop.index }}_observer = []
+        {% endfor -%}
+        {% for callback in callbacks -%}
+        {{ callback }} = self.callback_factory(cb{{ loop.index }}_observer)
+        {% endfor -%}
+        {% for operation in case.input.operations -%}
+        {{ write_operation(operation, callbacks | length) | trim | indent(8) }}
         {% endfor -%}
 {%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-        {{ test_case(case) }}
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}
 
-     # Utility functions.
+    # Utility functions.
     def callback_factory(self, observer):
         def callback(observer, value):
             observer.append(value)
