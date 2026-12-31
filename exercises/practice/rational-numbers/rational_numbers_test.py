@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/rational-numbers/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-31
 
 import unittest
 
@@ -11,7 +11,7 @@ from rational_numbers import (
 
 class RationalNumbersTest(unittest.TestCase):
 
-    # Tests of type: Arithmetic
+    # Arithmetic
 
     # Addition
 
@@ -75,7 +75,7 @@ class RationalNumbersTest(unittest.TestCase):
     def test_divide_a_rational_number_by_1(self):
         self.assertEqual(Rational(1, 2) / Rational(1, 1), Rational(1, 2))
 
-    # Tests of type: Absolute value
+    # Absolute value
 
     def test_absolute_value_of_a_positive_rational_number(self):
         self.assertEqual(abs(Rational(1, 2)), Rational(1, 2))
@@ -99,7 +99,7 @@ class RationalNumbersTest(unittest.TestCase):
     def test_absolute_value_of_a_rational_number_is_reduced_to_lowest_terms(self):
         self.assertEqual(abs(Rational(2, 4)), Rational(1, 2))
 
-    # Tests of type: Exponentiation of a rational number
+    # Exponentiation of a rational number
 
     def test_raise_a_positive_rational_number_to_a_positive_integer_power(self):
         self.assertEqual(Rational(1, 2) ** 3, Rational(1, 8))
@@ -128,7 +128,7 @@ class RationalNumbersTest(unittest.TestCase):
     def test_raise_a_negative_rational_number_to_the_power_of_zero(self):
         self.assertEqual(Rational(-1, 2) ** 0, Rational(1, 1))
 
-    # Tests of type: Exponentiation of a real number to a rational number
+    # Exponentiation of a real number to a rational number
 
     def test_raise_a_real_number_to_a_positive_rational_number(self):
         self.assertAlmostEqual(8 ** Rational(4, 3), 16.0, places=8)
@@ -139,7 +139,7 @@ class RationalNumbersTest(unittest.TestCase):
     def test_raise_a_real_number_to_a_zero_rational_number(self):
         self.assertAlmostEqual(2 ** Rational(0, 1), 1.0, places=8)
 
-    # Tests of type: Reduction to lowest terms
+    # Reduction to lowest terms
 
     def test_reduce_a_positive_rational_number_to_lowest_terms(self):
         self.assertEqual(Rational(2, 4), Rational(1, 2))

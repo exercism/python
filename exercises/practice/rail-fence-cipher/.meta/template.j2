@@ -3,14 +3,13 @@
 
 {{ macros.header()}}
 
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        self.assertMultiLineEqual({{ case.property }}(
+    {{ case.input.msg | python_literal  }},
+    {{ case.input.rails }}),
+    {{ case.expected | python_literal}})
+{%- endmacro %}
+
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for supercase in cases %}
-        {% for case in supercase["cases"] -%}
-        def test_{{ case["description"] | to_snake }}(self):
-            {%- set msg = case["input"]["msg"] %}
-            {%- set rails = case["input"]["rails"] %}
-            {%- set expected = case["expected"] %}
-            self.assertMultiLineEqual({{ case["property"] }}('{{ msg }}', {{ rails }}), '{{ expected }}')
-            
-        {% endfor %}
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}

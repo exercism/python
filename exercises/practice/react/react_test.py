@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/react/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-31
 
 from functools import partial
 import unittest
@@ -12,6 +12,7 @@ from react import (
 
 
 class ReactTest(unittest.TestCase):
+
     def test_input_cells_have_a_value(self):
         input = InputCell(10)
         self.assertEqual(input.value, 10)
@@ -23,57 +24,27 @@ class ReactTest(unittest.TestCase):
 
     def test_compute_cells_calculate_initial_value(self):
         input = InputCell(1)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         self.assertEqual(output.value, 2)
 
     def test_compute_cells_take_inputs_in_the_right_order(self):
         one = InputCell(1)
         two = InputCell(2)
-        output = ComputeCell(
-            [
-                one,
-                two,
-            ],
-            lambda inputs: inputs[0] + inputs[1] * 10,
-        )
+        output = ComputeCell([one, two], lambda inputs: inputs[0] + inputs[1] * 10)
         self.assertEqual(output.value, 21)
 
     def test_compute_cells_update_value_when_dependencies_are_changed(self):
         input = InputCell(1)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         input.value = 3
         self.assertEqual(output.value, 4)
 
     def test_compute_cells_can_depend_on_other_compute_cells(self):
         input = InputCell(1)
-        times_two = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] * 2,
-        )
-        times_thirty = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] * 30,
-        )
+        times_two = ComputeCell([input], lambda inputs: inputs[0] * 2)
+        times_thirty = ComputeCell([input], lambda inputs: inputs[0] * 30)
         output = ComputeCell(
-            [
-                times_two,
-                times_thirty,
-            ],
-            lambda inputs: inputs[0] + inputs[1],
+            [times_two, times_thirty], lambda inputs: inputs[0] + inputs[1]
         )
         self.assertEqual(output.value, 32)
         input.value = 3
@@ -81,12 +52,7 @@ class ReactTest(unittest.TestCase):
 
     def test_compute_cells_fire_callbacks(self):
         input = InputCell(1)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         cb1_observer = []
         callback1 = self.callback_factory(cb1_observer)
         output.add_callback(callback1)
@@ -106,12 +72,7 @@ class ReactTest(unittest.TestCase):
 
     def test_callbacks_do_not_report_already_reported_values(self):
         input = InputCell(1)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         cb1_observer = []
         callback1 = self.callback_factory(cb1_observer)
         output.add_callback(callback1)
@@ -122,18 +83,8 @@ class ReactTest(unittest.TestCase):
 
     def test_callbacks_can_fire_from_multiple_cells(self):
         input = InputCell(1)
-        plus_one = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
-        minus_one = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] - 1,
-        )
+        plus_one = ComputeCell([input], lambda inputs: inputs[0] + 1)
+        minus_one = ComputeCell([input], lambda inputs: inputs[0] - 1)
         cb1_observer = []
         cb2_observer = []
         callback1 = self.callback_factory(cb1_observer)
@@ -146,12 +97,7 @@ class ReactTest(unittest.TestCase):
 
     def test_callbacks_can_be_added_and_removed(self):
         input = InputCell(11)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         cb1_observer = []
         cb2_observer = []
         cb3_observer = []
@@ -174,12 +120,7 @@ class ReactTest(unittest.TestCase):
         self,
     ):
         input = InputCell(1)
-        output = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
+        output = ComputeCell([input], lambda inputs: inputs[0] + 1)
         cb1_observer = []
         cb2_observer = []
         callback1 = self.callback_factory(cb1_observer)
@@ -197,30 +138,11 @@ class ReactTest(unittest.TestCase):
         self,
     ):
         input = InputCell(1)
-        plus_one = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
-        minus_one1 = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] - 1,
-        )
-        minus_one2 = ComputeCell(
-            [
-                minus_one1,
-            ],
-            lambda inputs: inputs[0] - 1,
-        )
+        plus_one = ComputeCell([input], lambda inputs: inputs[0] + 1)
+        minus_one1 = ComputeCell([input], lambda inputs: inputs[0] - 1)
+        minus_one2 = ComputeCell([minus_one1], lambda inputs: inputs[0] - 1)
         output = ComputeCell(
-            [
-                plus_one,
-                minus_one2,
-            ],
-            lambda inputs: inputs[0] * inputs[1],
+            [plus_one, minus_one2], lambda inputs: inputs[0] * inputs[1]
         )
         cb1_observer = []
         callback1 = self.callback_factory(cb1_observer)
@@ -232,24 +154,10 @@ class ReactTest(unittest.TestCase):
         self,
     ):
         input = InputCell(1)
-        plus_one = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] + 1,
-        )
-        minus_one = ComputeCell(
-            [
-                input,
-            ],
-            lambda inputs: inputs[0] - 1,
-        )
+        plus_one = ComputeCell([input], lambda inputs: inputs[0] + 1)
+        minus_one = ComputeCell([input], lambda inputs: inputs[0] - 1)
         always_two = ComputeCell(
-            [
-                plus_one,
-                minus_one,
-            ],
-            lambda inputs: inputs[0] - inputs[1],
+            [plus_one, minus_one], lambda inputs: inputs[0] - inputs[1]
         )
         cb1_observer = []
         callback1 = self.callback_factory(cb1_observer)
