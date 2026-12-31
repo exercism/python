@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/resistor-color-trio/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2026-12-31
 
 import unittest
 
@@ -10,6 +10,7 @@ from resistor_color_trio import (
 
 
 class ResistorColorTrioTest(unittest.TestCase):
+
     def test_orange_and_orange_and_black(self):
         self.assertEqual(label(["orange", "orange", "black"]), "33 ohms")
 

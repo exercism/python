@@ -4,21 +4,22 @@
 import json
 {{ macros.header(imports=["RestAPI"]) }}
 
-class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for casegroup in cases -%}{%- for case in casegroup["cases"] -%}
-    {%- set input = case["input"] -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        database = {{ input["database"] }}
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        database = {{ case.input.database }}
         api = RestAPI(database)
-        {% if "payload" in input -%}
-        payload = json.dumps({{ input["payload"] }})
+        {% if "payload" in case.input -%}
+        payload = json.dumps({{ case.input.payload }})
         {%- endif %}
-        response = api.{{ case["property"] }}(
-            "{{ input["url"] }}"
-            {%- if "payload" in input %}
+        response = api.{{ case.property }}(
+            {{ case.input.url | python_literal }}
+            {%- if "payload" in case.input %}
             , payload
             {%- endif %}
         )
-        expected = {{ case["expected"] }}
+        expected = {{ case.expected }}
         self.assertDictEqual(json.loads(response), expected)
-    {% endfor %}{% endfor %}
+{% endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case) }}

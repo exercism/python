@@ -4,11 +4,11 @@
       "description": "person A not in tree",
       "property": "degreeOfSeparation",
       "input": {
-        "family_tree": {
+        "familyTree": {
           "Priya": ["Rami"]
         },
-        "person_a": "Kaito",
-        "person_b": "Priya"
+        "personA": "Kaito",
+        "personB": "Priya"
       },
       "expected":  {"error": "Person A not in family tree."}
     },
@@ -16,11 +16,11 @@
       "description": "person B not in tree",
       "property": "degreeOfSeparation",
       "input": {
-        "family_tree": {
+        "familyTree": {
           "Priya": ["Rami"]
         },
-        "person_a": "Priya",
-        "person_b": "Kaito"
+        "personA": "Priya",
+        "personB": "Kaito"
       },
       "expected":  {"error": "Person B not in family tree."}
     },
@@ -28,12 +28,12 @@
       "description": "no connection between individuals",
       "property": "degreeOfSeparation",
       "input": {
-        "family_tree": {
+        "familyTree": {
           "Priya": ["Rami"],
           "Kaito": ["Elif"]
         },
-        "person_a": "Priya",
-        "person_b": "Kaito"
+        "personA": "Priya",
+        "personB": "Kaito"
       },
       "expected":  {"error": "No connection between person A and person B."}
     }

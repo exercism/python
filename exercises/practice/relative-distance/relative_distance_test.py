@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/relative-distance/canonical-data.json
-# File last updated on 2026-01-30
+# File last updated on 2026-12-31
 
 import unittest
 
@@ -10,6 +10,7 @@ from relative_distance import (
 
 
 class RelativeDistanceTest(unittest.TestCase):
+
     def test_direct_parent_child_relation(self):
         family_tree = {
             "Vera": ["Tomoko"],
@@ -214,7 +215,8 @@ class RelativeDistanceTest(unittest.TestCase):
             RelativeDistance(family_tree).degree_of_separation("Wyatt", "Xia"), 12
         )
 
-    # Additional track-specific tests
+    # Additional tests for this track
+
     def test_person_a_not_in_tree(self):
         family_tree = {
             "Priya": ["Rami"],
