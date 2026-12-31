@@ -1,6 +1,7 @@
 # Expand this list as documentation is reviewed in later batches.
 # The pre-commit hook and CI both use these globs.
 globs:
+  - AGENTS.md
   - docs/GENERATOR.md
   - docs/MARKDOWN.md
   - docs/TRACK-DEVIATIONS.md
