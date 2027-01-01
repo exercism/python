@@ -2,9 +2,24 @@
 # The pre-commit hook and CI both use these globs.
 globs:
   - AGENTS.md
+  - concepts/list-methods/about.md
+  - concepts/list-methods/introduction.md
+  - concepts/lists/about.md
+  - concepts/lists/introduction.md
+  - concepts/string-methods/about.md
+  - concepts/string-methods/introduction.md
+  - concepts/strings/about.md
+  - concepts/strings/introduction.md
+  - concepts/tuples/about.md
+  - concepts/tuples/introduction.md
   - docs/GENERATOR.md
   - docs/MARKDOWN.md
   - docs/TRACK-DEVIATIONS.md
+  - exercises/concept/card-games/.docs/introduction.md
+  - exercises/concept/chaitanas-colossal-coaster/.docs/introduction.md
+  - exercises/concept/little-sisters-essay/.docs/introduction.md
+  - exercises/concept/little-sisters-vocab/.docs/introduction.md
+  - exercises/concept/tisbury-treasure-hunt/.docs/introduction.md
   - tests/README.md
 
 # Keep these exclusions when expanding the reviewed batch.

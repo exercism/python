@@ -1,15 +1,20 @@
 # Introduction
 
-A [list][list] is a mutable collection of items in _sequence_.
- Lists can hold reference to any (or multiple) data type(s) - including other lists or data structures such as [tuples][tuples], [sets][sets], or [dicts][dicts].
- Content can be iterated over using `for item in <list>` construct.
- If indexes are needed with the content, `for index, item in enumerate(<list>)` can be used.
- Elements within a `list` can be accessed via `0-based index` number from the left, or `-1-based index` number from the right.
- Lists can be copied in whole or in part using  _slice notation_ or `<list>.copy()`.
- Python provides many useful and convenient [methods][list-methods] for working with lists.
+A [`list`][list] is a mutable collection of items in _sequence_.
+You have already used lists to store and access items.
+Python's [list methods][list-methods] provide additional ways to add, remove, find, and rearrange those items.
 
-[dicts]: https://github.com/exercism/python/tree/main/concepts/dicts
-[list-methods]: https://docs.python.org/3/tutorial/datastructures.html#more-on-lists
+Python's built-in collections follow a [design convention][mutating-methods]: methods that only modify a collection in place return `None` rather than the modified collection.
+For example, `<list>.sort()` changes the order of the original list and returns `None`.
+`append()` also adds an item and returns `None`, while `pop()` breaks the rule by removing an item and returning it.
+Methods such as `count()` and `index()` return information about the list.
+
+If you need to preserve the original list, you can make a [shallow copy][list-copy] with `<list>.copy()` before changing it.
+The copy is a separate list, but the items it contains are still shared with the original.
+Using the built-in [`sorted()`][sorted] function also leaves the original list unchanged and returns a new, sorted list.
+
 [list]: https://docs.python.org/3/library/stdtypes.html#list
-[sets]: https://github.com/exercism/python/tree/main/concepts/sets
-[tuples]: https://github.com/exercism/python/tree/main/concepts/tuples
+[list-copy]: https://docs.python.org/3/tutorial/datastructures.html#more-on-lists
+[list-methods]: https://docs.python.org/3/tutorial/datastructures.html#more-on-lists
+[mutating-methods]: https://docs.python.org/3/tutorial/datastructures.html#more-on-lists
+[sorted]: https://docs.python.org/3/library/functions.html#sorted

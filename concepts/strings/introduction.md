@@ -1,21 +1,26 @@
 # Introduction
 
 A `str` in Python is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-These could include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line break characters, and more.
+These include letters, numbers, punctuation, spaces, emoji, and more.
 
-Strings implement all [common sequence operations][common sequence operations], and can be iterated through using `for item in <string>` or `for index, item in enumerate(<string>)` syntax.
+Strings are _immutable_: their contents cannot be changed in place.
+Operations that transform text return a string containing the result, leaving the original unchanged.
+To use that result later, assign it to a name or return it from a function.
 
-Strings can be concatenated with `<str> + <other str>` or `<str>.join(<iterable>)` and split via `<str>.split(<separator>)`.
-They also offer multiple additional formatting, assembly, and templating options.
+String literals use single `'` or double `"` quotes, while triple quotes `"""` allow text to span multiple lines.
 
-Being immutable, a `str` object's value in memory doesn't change; methods that appear to modify a string return a new copy or instance of `str`.
+The `+` operator can concatenate a few strings together.
+For larger collections, a better option is [`<str>.join(<iterable>)`][str-join], which efficiently builds one string with a consistent separator between its elements.
+You can use [`<str>.split(<separator>)`][str-split] to break a string into a list of smaller strings.
 
-For a deep dive on what information a string encodes (or, _"how does a computer know how to translate zeroes and ones into letters?"_), [this blog post is enduringly helpful][joel-on-text].
-The Python docs also provide a very detailed [unicode HOWTO][unicode how-to] that discusses Python's support for the Unicode specification in the `str`, `bytes` and `re` modules, considerations for locales, and some common issues with encoding and translation.
+You can access parts of a string using [indexing and slicing][common sequence operations].
+Indexing retrieves an individual code point as a string of length 1, while slicing selects a substring.
+Indexes start at `0` from the left or `-1` from the right.
 
+Strings also offer multiple additional formatting, assembly, and templating options.
 
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
-[joel-on-text]: https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/
+[str-join]: https://docs.python.org/3/library/stdtypes.html#str.join
+[str-split]: https://docs.python.org/3/library/stdtypes.html#str.split
 [text sequence]: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str
 [unicode code points]: https://stackoverflow.com/questions/27331819/whats-the-difference-between-a-character-a-code-point-a-glyph-and-a-grapheme
-[unicode how-to]: https://docs.python.org/3/howto/unicode.html

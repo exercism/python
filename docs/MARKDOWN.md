@@ -13,9 +13,19 @@ The reviewed batch covers these files:
 - This Markdown tooling guide
 - [Python track compatibility notes][track-deviations]
 - [Generator diagnostics test guide][generator-test-guide]
+- Lists [concept introduction][lists-introduction] and [full concept document][lists-about]
+- List Methods [concept introduction][list-methods-introduction] and [full concept document][list-methods-about]
+- [Card Games exercise introduction][card-games-introduction]
+- [Chaitana's Colossal Coaster exercise introduction][coaster-introduction]
+- Strings [concept introduction][strings-introduction] and [full concept document][strings-about]
+- String Methods [concept introduction][string-methods-introduction] and [full concept document][string-methods-about]
+- [Little Sister's Vocab exercise introduction][vocab-introduction]
+- [Little Sister's Essay exercise introduction][essay-introduction]
+- Tuples [concept introduction][tuples-introduction] and [full concept document][tuples-about]
+- [Tisbury Treasure Hunt exercise introduction][tisbury-introduction]
 
 `CONTRIBUTING.md` has special formatting and needs a separate review before it is added.
-Student-facing documentation, exercise documents, and generated content are outside this reviewed batch.
+Other student-facing documentation, exercise documents, and generated content remain outside this reviewed batch.
 Add more files to the `globs` list in `.markdownlint-cli2.yaml` as they are reviewed.
 The hook runs the entire small batch whenever Markdown files are committed.
 CI checks the batch when a pull request or push to `main` changes Markdown files or the Markdown tooling configuration.
@@ -150,14 +160,29 @@ For exercise documents, identify which files are generated and change the source
 Keep any new rule exceptions narrow and explain their purpose in the configuration.
 
 [agent-guidance]: ../AGENTS.md
+[card-games-introduction]: ../exercises/concept/card-games/.docs/introduction.md
+[coaster-introduction]: ../exercises/concept/chaitanas-colossal-coaster/.docs/introduction.md
+[essay-introduction]: ../exercises/concept/little-sisters-essay/.docs/introduction.md
 [generator-guide]: GENERATOR.md
 [generator-test-guide]: ../tests/README.md
 [hook-config]: ../.pre-commit-config.yaml
 [lint-config]: ../.markdownlint-cli2.yaml
+[list-methods-about]: ../concepts/list-methods/about.md
+[list-methods-introduction]: ../concepts/list-methods/introduction.md
+[lists-about]: ../concepts/lists/about.md
+[lists-introduction]: ../concepts/lists/introduction.md
 [markdown-specification]: https://exercism.org/docs/building/markdown/markdown
 [markdownlint-cli2]: https://github.com/DavidAnson/markdownlint-cli2
 [problem-specifications]: https://github.com/exercism/problem-specifications
 [rule-reference]: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
 [sentence-rule]: https://github.com/aepfli/markdownlint-rule-max-one-sentence-per-line
+[string-methods-about]: ../concepts/string-methods/about.md
+[string-methods-introduction]: ../concepts/string-methods/introduction.md
+[strings-about]: ../concepts/strings/about.md
+[strings-introduction]: ../concepts/strings/introduction.md
 [style-guide]: https://exercism.org/docs/building/markdown/style-guide
+[tisbury-introduction]: ../exercises/concept/tisbury-treasure-hunt/.docs/introduction.md
 [track-deviations]: TRACK-DEVIATIONS.md
+[tuples-about]: ../concepts/tuples/about.md
+[tuples-introduction]: ../concepts/tuples/introduction.md
+[vocab-introduction]: ../exercises/concept/little-sisters-vocab/.docs/introduction.md

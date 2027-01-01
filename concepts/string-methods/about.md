@@ -1,15 +1,9 @@
 # String Methods
 
 A `str` is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-This may include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line breaks, and more.
-
-Strings implement all [common sequence operations][common sequence operations] and can be iterated through using `for item in <str>` or `for index, item in enumerate(<str>)` syntax.
- Individual code points (_strings of length 1_) can be referenced by `0-based index` number from the left, or `-1-based index` number from the right.
-
-  Strings can be concatenated using `<str> + <other str>` or `<str>.join(<iterable>)` and split via `<str>.split(<separator>)`.
-   They also offer multiple other formatting and assembly options.
-
- To further work with strings, Python provides a rich set of [string methods][str-methods] for searching, cleaning, transforming, translating, and many other operations.
+Python provides [string methods][str-methods] for searching, cleaning, transforming, translating, and many other operations.
+Strings are immutable, so these methods leave the original string unchanged.
+Methods that transform text return a string containing the result, while others return information such as `True` or `False`.
 
 Some of the more commonly used `str` methods include:
 
@@ -17,9 +11,6 @@ Some of the more commonly used `str` methods include:
 - Altering string casing with methods like `<str>.title()`, `<str>.upper()`/`<str>.lower()`, and `<str>.swapcase()`
 - Removing leading or trailing characters from a string using `<str>.strip(<chars>)`, `<str>.lstrip(<chars>)`, or `<str>.rstrip(<chars>)`
 - Replacing substrings with the `<str>.replace(<old>, <new>)` method
-
-Being _immutable_, a `str` object's value in memory cannot change; methods that appear to modify a string return a new copy or instance of that `str` object.
-
 
 [`<str>.endswith(<suffix>)`][str-endswith] returns `True` if the string ends with `<suffix>`, `False` otherwise.
 
@@ -38,10 +29,9 @@ False
 False
 ```
 
-[`<str>.title()`][str-title] parses a string and capitalizes the first "character" of each "word" found.
-In Python, this is very dependent on the [language codec][codecs] used and how the particular language represents words and characters.
-There may also be [locale][locale] rules in place for a language or character set.
-
+[`<str>.title()`][str-title] returns a string with the first cased character of each word capitalized and the remaining cased characters made lowercase.
+It uses Unicode casing rules and a language-independent definition of a word, rather than the computer's locale or a language-specific title style.
+Languages without uppercase and lowercase characters are left unchanged.
 
 ```python
 >>> man_in_hat_th = 'ผู้ชายใส่หมวก'
@@ -58,19 +48,17 @@ There may also be [locale][locale] rules in place for a language or character se
 >>> man_in_hat_ko.title()
 '모자를 쓴 남자'
 
->> man_in_hat_en.title()
+>>> man_in_hat_en.title()
 'The Man In The Hat.'
 ```
-
 
 [`<str>.strip(<chars>)`][str-strip] returns a copy of the `str` with leading and trailing `<chars>` removed.
 The code points specified in `<chars>` are not a prefix or suffix - **all combinations** of the code points will be removed starting from **both ends** of the string.
  If nothing is specified for `<chars>`, all combinations of whitespace code points will be removed.
  If only left-side or right-side removal is wanted, `<str>.lstrip(<chars>)` and `<str>.rstrip(<chars>)` can be used.
 
-
- ```python
-# This will remove "https://", because it can be formed from "/stph:". 
+```python
+# This will remove "https://", because it can be formed from "/stph:".
 >>> 'https://unicode.org/emoji/'.strip('/stph:')
 'unicode.org/emoji'
 
@@ -88,41 +76,39 @@ The code points specified in `<chars>` are not a prefix or suffix - **all combin
 
 >>> '  unaddressed  '.strip('dnue ')
 'address'
- ```
-
+```
 
 [`<str>.replace(<substring>, <replacement substring>)`][str-replace] returns a copy of the string with all occurrences of `<substring>` replaced with `<replacement substring>`.
-
 
 The quote used below is from [The Hunting of the Snark][The Hunting of the Snark] by [Lewis Carroll][Lewis Carroll]
 
 ```python
 # The Hunting of the Snark, by Lewis Carroll
 >>> quote = '''
-"Just the place for a Snark!" the Bellman cried,
-   As he landed his crew with care;
-Supporting each man on the top of the tide
-   By a finger entwined in his hair.
-
-"Just the place for a Snark! I have said it twice:
-   That alone should encourage the crew.
-Just the place for a Snark! I have said it thrice:
-   What I tell you three times is true."
-'''
+... "Just the place for a Snark!" the Bellman cried,
+...    As he landed his crew with care;
+... Supporting each man on the top of the tide
+...    By a finger entwined in his hair.
+...
+... "Just the place for a Snark! I have said it twice:
+...    That alone should encourage the crew.
+... Just the place for a Snark! I have said it thrice:
+...    What I tell you three times is true."
+... '''
 
 >>> quote.replace('Snark', '🐲')
-...
 '\n"Just the place for a 🐲!" the Bellman cried,\n   As he landed his crew with care;\nSupporting each man on the top of the tide\n   By a finger entwined in his hair.\n\n"Just the place for a 🐲! I have said it twice:\n   That alone should encourage the crew.\nJust the place for a 🐲! I have said it thrice:\n   What I tell you three times is true."\n'
 
 >>> 'bookkeeper'.replace('kk', 'k k')
 'book keeper'
 ```
 
-🌟**Newly added in Python `3.9`**
+## Removing Prefixes and Suffixes
 
-Python `3.9` introduces two new string methods that make removing prefixes and suffixes much easier.
+Use `<str>.removeprefix(<prefix>)` or `<str>.removesuffix(<suffix>)` to remove a complete prefix or suffix, rather than stripping a set of individual characters.
 
-[`<str>.removeprefix(<substring>)`][removeprefix] returns the string without the prefix (`string[len(<substring>):]`). If the `<substring>` isn't present, a copy of the original string will be returned.
+[`<str>.removeprefix(<prefix>)`][removeprefix] returns the string without the specified prefix.
+If the prefix is absent, the string is returned unchanged.
 
 ```python
 # removing a prefix
@@ -132,7 +118,8 @@ Python `3.9` introduces two new string methods that make removing prefixes and s
 'keeper'
 ```
 
-[`<str>.removesuffix(<substring>)`][removesuffix] returns the string without the suffix (`string[:-len(substring)]`). If the `<substring>` isn't present, a copy of the original string will be returned.
+[`<str>.removesuffix(<suffix>)`][removesuffix] returns the string without the specified suffix.
+If the suffix is absent or empty, the string is returned unchanged.
 
 ```python
 # removing a suffix
@@ -147,20 +134,16 @@ For more examples and methods the [informal tutorial][informal tutorial] is a ni
 
 Python also supports regular expressions via the `re` module, which will be covered in a future concept.
 
-
-[Lewis Carroll]: https://www.poetryfoundation.org/poets/lewis-carroll
-[The Hunting of the Snark]: https://www.poetryfoundation.org/poems/43909/the-hunting-of-the-snark
-[codecs]: https://docs.python.org/3/library/codecs.html
-[common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
 [howto unicode]: https://docs.python.org/3/howto/unicode.html
 [informal tutorial]: https://docs.python.org/3/tutorial/introduction.html#strings
-[locale]: https://docs.python.org/3/library/locale.html#module-locale
-[removeprefix]: https://docs.python.org/3.9/library/stdtypes.html#str.removeprefix
-[removesuffix]: https://docs.python.org/3.9/library/stdtypes.html#str.removesuffix
+[Lewis Carroll]: https://www.poetryfoundation.org/poets/lewis-carroll
+[removeprefix]: https://docs.python.org/3/library/stdtypes.html#str.removeprefix
+[removesuffix]: https://docs.python.org/3/library/stdtypes.html#str.removesuffix
 [str-endswith]: https://docs.python.org/3/library/stdtypes.html#str.endswith
 [str-methods]: https://docs.python.org/3/library/stdtypes.html#string-methods
 [str-replace]: https://docs.python.org/3/library/stdtypes.html#str.replace
 [str-strip]: https://docs.python.org/3/library/stdtypes.html#str.strip
 [str-title]: https://docs.python.org/3/library/stdtypes.html#str.title
 [text sequence]: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str
+[The Hunting of the Snark]: https://www.poetryfoundation.org/poems/43909/the-hunting-of-the-snark
 [unicode code points]: https://stackoverflow.com/questions/27331819/whats-the-difference-between-a-character-a-code-point-a-glyph-and-a-grapheme
