@@ -1,0 +1,52 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+import random
+{{ macros.header(["Robot"]) }}
+
+{# Each case checks a stateful invariant, preserving the existing assertions. #}
+{% macro test_case(case) -%}
+    def test_{{ case.description | to_snake }}(self):
+        {%- if case.property == "name" %}
+        self.assertRegex(Robot().name, self.name_re)
+        {%- elif case.property == "nameSticks" %}
+        robot = Robot()
+        robot.name
+        self.assertEqual(robot.name, robot.name)
+        {%- elif case.property == "differentNames" %}
+        self.assertNotEqual(Robot().name, Robot().name)
+        {%- elif case.property == "reset" %}
+        # Set a seed
+        seed = {{ case.input.seed | python_literal }}
+
+        # Initialize RNG using the seed
+        random.seed(seed)
+
+        # Call the generator
+        robot = Robot()
+        name = robot.name
+
+        # Reinitialize RNG using seed
+        random.seed(seed)
+
+        # Call the generator again
+        robot.reset()
+        name2 = robot.name
+        self.assertNotEqual(name, name2)
+        self.assertRegex(name2, self.name_re)
+        {%- endif %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    # assertRegex() alias to address DeprecationWarning
+    # assertRegexpMatches got renamed in version 3.2
+    if not hasattr(unittest.TestCase, "assertRegex"):
+        assertRegex = unittest.TestCase.assertRegexpMatches
+
+    name_re = {{ name_pattern | python_literal }}
+
+{{ macros.test_cases(cases, test_case) }}
+
+
+if __name__ == "__main__":
+    unittest.main()

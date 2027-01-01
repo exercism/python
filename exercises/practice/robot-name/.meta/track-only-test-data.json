@@ -1,0 +1,40 @@
+{
+  "exercise": "robot-name",
+  "comments": [
+    "Robot Name has no canonical test data. These cases preserve the Python track tests.",
+    "Each expected true describes an invariant checked with the existing regex or equality assertions."
+  ],
+  "name_pattern": "^[A-Z]{2}\\d{3}$",
+  "cases": [
+    {
+      "uuid": "f5d75d02-c325-4ad0-8648-7bc741b8d301",
+      "description": "has name",
+      "property": "name",
+      "input": {},
+      "expected": true
+    },
+    {
+      "uuid": "b67f2003-8bff-454c-9d73-20b49fe1f327",
+      "description": "name sticks",
+      "property": "nameSticks",
+      "input": {},
+      "expected": true
+    },
+    {
+      "uuid": "d6b19065-274f-409c-a9d0-8b6c326aff27",
+      "description": "different robots have different names",
+      "property": "differentNames",
+      "input": {},
+      "expected": true
+    },
+    {
+      "uuid": "b5c76641-44f3-488a-9cef-3fdacb4cf2be",
+      "description": "reset name",
+      "property": "reset",
+      "input": {
+        "seed": "Totally random."
+      },
+      "expected": true
+    }
+  ]
+}

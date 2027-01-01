@@ -1,7 +1,13 @@
-import unittest
-import random
+# These tests are auto-generated with test data from:
+# exercises/practice/robot-name/.meta/track-only-test-data.json
+# File last updated on 2027-01-01
 
-from robot_name import Robot
+import random
+import unittest
+
+from robot_name import (
+    Robot,
+)
 
 
 class RobotNameTest(unittest.TestCase):
@@ -10,7 +16,7 @@ class RobotNameTest(unittest.TestCase):
     if not hasattr(unittest.TestCase, "assertRegex"):
         assertRegex = unittest.TestCase.assertRegexpMatches
 
-    name_re = r'^[A-Z]{2}\d{3}$'
+    name_re = "^[A-Z]{2}\\d{3}$"
 
     def test_has_name(self):
         self.assertRegex(Robot().name, self.name_re)
@@ -21,10 +27,7 @@ class RobotNameTest(unittest.TestCase):
         self.assertEqual(robot.name, robot.name)
 
     def test_different_robots_have_different_names(self):
-        self.assertNotEqual(
-            Robot().name,
-            Robot().name
-        )
+        self.assertNotEqual(Robot().name, Robot().name)
 
     def test_reset_name(self):
         # Set a seed
@@ -47,5 +50,5 @@ class RobotNameTest(unittest.TestCase):
         self.assertRegex(name2, self.name_re)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
