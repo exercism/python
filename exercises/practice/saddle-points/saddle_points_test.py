@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/saddle-points/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-01
 
 import unittest
 
@@ -14,6 +14,7 @@ def sorted_points(point_list):
 
 
 class SaddlePointsTest(unittest.TestCase):
+
     def test_can_identify_single_saddle_point(self):
         matrix = [[9, 8, 7], [5, 3, 2], [6, 6, 7]]
         self.assertEqual(

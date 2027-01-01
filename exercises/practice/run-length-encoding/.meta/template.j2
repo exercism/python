@@ -1,35 +1,20 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(['encode','decode'])}}
+{{ macros.header(["encode", "decode"]) }}
 
-{% macro test_case(case, tmod) -%}
-    {%- set input = case["input"] -%}
-    def test_{{ tmod }}{{ case["description"] | to_snake }}(self):
+{% macro test_case(case) -%}
+    {%- set prefix = "" if case.property == "consistency" else case.property ~ "_" -%}
+    def test_{{ prefix }}{{ case.description | to_snake }}(self):
         self.assertMultiLineEqual(
-            {% if case["property"] == "consistency" -%}
-            decode(encode("{{ ', '.join(input.values()) }}")),
+            {% if case.property == "consistency" -%}
+            decode(encode({{ case.input.string | python_literal }})),
             {% else -%}
-            {{ case["property"] | to_snake }}("{{ ', '.join(input.values()) }}"),
+            {{ case.property | to_snake }}({{ case.input.string | python_literal }}),
             {% endif -%}
-            "{{ case["expected"] }}"
+            {{ case.expected | python_literal }}
         )
 {%- endmacro %}
 
-
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for supercase in cases -%}
-    
-    {%- set title_modifier = "" -%}
-    {%- if "encode" in supercase["description"] -%}
-    {%- set title_modifier = "encode_" -%}
-    {%- endif -%}
-    {%- if "decode" in supercase["description"] -%}
-    {% if title_modifier -%}{% set title_modifier = "" -%}{% else -%}
-    {%- set title_modifier = "decode_" -%}{% endif -%}{# if both encode and decode, no modifier #}
-    {%- endif -%}
-
-    {% for case in supercase["cases"] -%}
-    {{ test_case(case, title_modifier) }}
-    {% endfor %}
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}

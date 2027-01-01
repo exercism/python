@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/run-length-encoding/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-01
 
 import unittest
 
@@ -11,6 +11,7 @@ from run_length_encoding import (
 
 
 class RunLengthEncodingTest(unittest.TestCase):
+
     def test_encode_empty_string(self):
         self.assertMultiLineEqual(encode(""), "")
 
