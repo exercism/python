@@ -107,6 +107,7 @@ class ExerciseFiles:
     solution: List[str]
     test: List[str]
     editor: List[str] = None
+    invalidator: List[str] = None
     exemplar: List[str] = None
 
 
