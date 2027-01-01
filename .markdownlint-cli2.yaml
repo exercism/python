@@ -30,6 +30,8 @@ config:
   MD033: false
   # Exercism admonitions use tildes alongside ordinary backtick code fences.
   MD048: false
+  # Both underscore and asterisk emphasis are valid authoring conventions.
+  MD049: false
   MD053:
     # Markdown comments are intentionally unused reference definitions.
     ignored_definitions: ["//", "comment"]

@@ -1,0 +1,26 @@
+{
+  "authors": [
+    "BethanyG"
+  ],
+  "files": {
+    "solution": [
+      "walrus_operator.py"
+    ],
+    "test": [
+      "walrus_operator_test.py"
+    ],
+    "exemplar": [
+      ".meta/exemplar.py"
+    ],
+    "editor": [
+      "stand_support.py",
+      "flavor_data.py"
+    ],
+    "invalidator": [
+      "stand_support.py",
+      "flavor_data.py"
+    ]
+  },
+  "icon": "linked-list",
+  "blurb": "Learn about assignment expressions while bringing some order to an automated ice-cream stand."
+}

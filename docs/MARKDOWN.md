@@ -116,6 +116,7 @@ Lines beginning with `+` or `-` in that diff are changes, not additional lint fi
 
 The lint configuration disables the fixed line-length rule (`MD013`) and the HTML prohibition (`MD033`), as recommended by the Exercism specification.
 The configuration also allows mixed tilde/backtick fences (`MD048`) for Exercism admonitions and exempts Markdown comment labels from unused-reference checks (`MD053`).
+The emphasis-style rule (`MD049`) is disabled so both `_italics_` and `*italics*` are accepted, including within the same document.
 The link-style rule (`MD054`) requires reference links instead of inline links and bare autolinks.
 An additional [sentence rule][sentence-rule] detects multiple sentences on the same prose line.
 It ignores code and tables and supports exceptions for abbreviations.

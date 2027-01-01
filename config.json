@@ -292,6 +292,22 @@
         "status": "beta"
       },
       {
+        "slug": "awkward-ice-cream-stand",
+        "name": "Awkward Ice-Cream Stand",
+        "uuid": "c5287c84-1dba-4359-96c1-a6dd2dce7527",
+        "concepts": [
+          "walrus-operator"
+        ],
+        "prerequisites": [
+          "classes",
+          "dict-methods",
+          "list-methods",
+          "sets",
+          "string-methods"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "plane-tickets",
         "name": "Plane Tickets",
         "uuid": "3ba3fc89-3e1b-48a5-aff0-5aeaba8c8810",
