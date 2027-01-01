@@ -1,18 +1,26 @@
 [
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://docs.python.org/3/reference/expressions.html#assignment-expressions",
+    "description": "Python's language reference explains assignment expressions, their values, and parentheses requirements."
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://runestone.academy/ns/books/published/fopp/SimplePythonData/StatementsandExpressions.html",
+    "description": "A refresher on statements and expressions, with examples of how expressions evaluate to values."
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://martinheinz.dev/blog/79",
+    "description": "Martin Heinz explores practical uses of the walrus operator, including conditional lookups, comprehensions, and common pitfalls."
   },
   {
-    "url": "http://example.com/",
-    "description": "TODO:  add new link (above) and write a short description here of the resource."
+    "url": "https://nedbatchelder.com/text/names",
+    "description": "Supplemental reading: Ned Batchelder explains Python names, values, assignment, and mutability."
+  },
+  {
+    "url": "https://peps.python.org/pep-0572/",
+    "description": "For deeper reading, PEP 572 describes the rationale, scope rules, and design of assignment expressions."
+  },
+  {
+    "url": "https://github.com/django/django/blob/14a3c5c6b40889774f06c3bdbec75f6c0e4ae365/django/db/models/query.py#L1657-L1664",
+    "description": "Walrus in the wild: Django generates a field alias, checks for a name collision, and retains the first unused name. This source snapshot illustrates the same candidate-selection pattern used in this concept."
   }
 ]
