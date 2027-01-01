@@ -1,0 +1,55 @@
+# Commands run from the repository root after the workflow checks out the repository.
+# Template status remains advisory and runs after the required checks.
+name: Check generated tests, Python lint, and exercises using the production runner
+description: Check generated tests, Python lint, and exercises using the production runner
+runs:
+  using: composite
+  steps:
+  - name: Set up Python
+    uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+    with:
+      python-version: 3.15.2
+  - name: Download & Install dependencies
+    run: |
+      python -m pip install --upgrade pip
+      pip install -r requirements-generator.txt
+      git clone https://github.com/exercism/problem-specifications .problem-specifications
+    shell: bash
+  - name: Generate tests
+    run: |
+      bin/generate_tests.py --verbose -p .problem-specifications --check
+    shell: bash
+  - name: Lint with flake8
+    run: |
+      # stop the build if there are Python syntax errors or undefined names
+      flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+      # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
+      flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+    shell: bash
+  - name: Pull the Test Runner
+    run: docker pull exercism/python-test-runner:latest
+    shell: bash
+  - name: Verify Test Runner Python Version
+    run: |
+      docker run --rm  \
+      --entrypoint python3 \
+      exercism/python-test-runner:latest \
+      -c 'import sys; print(sys.version); assert sys.version_info[:3] ==  (3, 15, 2)'
+    shell: bash
+  - name: Verify Exercises with Test Runner
+    run: |
+      docker run --rm \
+      --network none \
+      --read-only \
+      --mount type=bind,src="$GITHUB_WORKSPACE",dst=/python,readonly \
+        --mount type=tmpfs,dst=/tmp \
+        --workdir /python \
+        --entrypoint python3  \
+        exercism/python-test-runner:latest \
+        /python/bin/test_exercises.py --runner test-runner
+    shell: bash
+  - name: Test template status
+    continue-on-error: true
+    run: |
+      ./bin/template_status.py -v -p .problem-specifications
+    shell: bash
