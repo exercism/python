@@ -1,4 +1,6 @@
-# Generator Diagnostics Tests
+# Tooling Regression Tests
+
+## Generator Diagnostics
 
 Run these checks from the repository root with the dependencies in `requirements-generator.txt` installed:
 
@@ -21,3 +23,27 @@ The checks cover generation and `--check`, default and `--keep-rendered` behavio
 The valid fixture includes Unicode and deliberately unformatted spacing so the retained raw copy can be distinguished from Black's output.
 Debug files and Black's cache are redirected into each temporary project.
 No actual exercise templates, examples, or tests are rewritten by these checks.
+
+## CI Routing
+
+Run these checks before changing `.github/scripts/detect_checks.py` or the CI routing policy:
+
+```sh
+python -m unittest discover -s tests -p test_ci_routing.py -v
+```
+
+These focused checks run locally, rather than adding another test suite to every exercise PR.
+They require Python and Git, with no additional packages or network access.
+Each check uses temporary Git repositories to exercise real diffs, including deleted files, renames, an advanced PR base, and a shallow checkout of a multi-commit push.
+An unavailable comparison commit must fail without publishing skip outputs.
+
+The workflow selects documentation checks for Markdown and the explicitly listed Markdown tooling files.
+Other changes select full exercise checks, with CI infrastructure and the root track configuration selecting both suites.
+Mixed changes select both suites too.
+If a new documentation checker introduces Python scripts or other non-Markdown files, add its paths to the documentation-tooling policy and extend these checks.
+If a pre-commit hook begins checking code, update the routing policy accordingly.
+
+Required exercise checks run in housekeeping before the Python-version matrix starts.
+Local composite actions under `.github/actions` group the existing commands behind one condition per suite.
+Every eligible exercise runs on each version, except for that exact version's exclusions in `.github/workflows/skip-versions-check-config.json`.
+The advisory template-status report remains part of housekeeping.

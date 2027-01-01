@@ -1,0 +1,37 @@
+# Commands run from the repository root after the workflow checks out the repository.
+# Apply skips only to this disposable CI checkout, for exactly the requested version.
+name: Test all eligible exercises on one Python version
+description: Test all eligible exercises on one Python version
+inputs:
+  python-version:
+    description: Python version used for setup and exact skip matching
+    required: true
+runs:
+  using: composite
+  steps:
+  - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+    with:
+      python-version: ${{ inputs.python-version }}
+  - name: Install pytest
+    run: pip install pytest~=9.2.0
+    shell: bash
+  - name: Check exercises
+    env:
+      PY_VERSION: ${{ inputs.python-version }}
+    run: |
+      SKIPS=$(jq -r --arg ver "$PY_VERSION" '
+        .[] | .[] | select(."python-version" == $ver) | .exercise
+      ' .github/workflows/skip-versions-check-config.json)
+
+      for slug in $SKIPS; do
+        echo "Skipping $slug on Python $PY_VERSION"
+        [ -d "exercises/practice/$slug" ] && mv "exercises/practice/$slug" /tmp/
+        [ -d "exercises/concept/$slug" ] && mv "exercises/concept/$slug" /tmp/
+        jq --arg s "$slug" '
+          .exercises.practice |= map(select(.slug != $s)) |
+          .exercises.concept |= map(select(.slug != $s))
+        ' config.json > config.json.tmp && mv config.json.tmp config.json
+      done
+
+      ./bin/test_exercises.py
+    shell: bash
