@@ -1,146 +1,93 @@
 # Introduction
 
 In Python, a [tuple][tuple] is an _immutable_ collection of items in _sequence_.
-Like most collections, `tuples` can hold any (or multiple) data type(s) -- including other `tuples`.
-Tuples support all [common sequence operations][common sequence operations], but **do not** support [mutable sequence operations][mutable sequence operations].
+Like `lists`, tuples can contain items of different types, including other collections.
+Like strings, tuples do not let you add, remove, or replace their elements.
+A tuple's structure is fixed, but any underlying mutable objects it contains can still change.
 
-The elements of a tuple can be iterated over using the `for item in <tuple>` construct.
-If both element index and value are needed, `for index, item in enumerate(<tuple>)` can be used.
-Like any sequence, elements within `tuples` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
-Tuples can also be copied in whole or in part using slice notation (_`<tuple>[<start>:<stop>:<step>]`_).
+Tuples support the [common sequence operations][common sequence operations] you have used with `strings` and `lists`, including indexing, slicing, iteration, and membership checks.
+Being _immutable_, `tuples` **do not** support [mutable sequence operations][mutable sequence operations].
 
+Tuples are useful for grouping related values into a record, such as a name, a collection of interests, and an age.
+You can retrieve each value by its position, or build a new tuple from existing values.
 
 ## Tuple Construction
 
-Tuples can be formed in multiple ways, using either the `tuple(<iterable>)` class constructor or the `tuple` literal declaration.
-
-### Using the `tuple()` constructor empty or with an _iterable_:
+The commas — not the parentheses — make a nonempty tuple literal.
+Parentheses are usually included for readability, or when needed to make the grouping unambiguous.
+An empty tuple is written `()`, and a one-item tuple needs a trailing comma.
+Without the comma, parentheses simply group an expression.
 
 ```python
->>> no_elements = tuple()
-()
+>>> empty = ()
+>>> one_item = ("Mango",)
+>>> one_item
+('Mango',)
 
-# The constructor *requires* an iterable, so single elements must be passed in a list or another tuple.
->>> one_element = tuple([16])
-(16,)
+>>> just_a_string = ("Mango")
+>>> just_a_string
+'Mango'
 ```
 
-Strings are iterable, so using a single `str` as an argument to the `tuple()` constructor can have surprising results:
+The `tuple()` constructor builds a tuple from the elements of another iterable, such as a list or string.
+For a string, each code point becomes a separate element.
 
 ```python
-# String elements (characters) are iterated through and added to the tuple
->>> multiple_elements_string = tuple("Timbuktu")
-('T', 'i', 'm', 'b', 'u', 'k', 't', 'u')
+>>> tuple(["Mango", "Guava", "Papaya"])
+('Mango', 'Guava', 'Papaya')
+
+>>> tuple("AB")
+('A', 'B')
 ```
 
-Single iterables have their elements added one by one:
+## Accessing Tuple Elements
+
+As with strings and lists, indexes start at `0` from the left or `-1` from the right.
+If an element is itself a collection, a second index accesses an element inside that collection.
 
 ```python
->>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
-("Parrot", "Bird", 334782)
+>>> student = ("Alyssa", ("painting", "swimming"), 8)
+>>> student[0]
+'Alyssa'
 
->>> multiple_elements_set = tuple({2, 3, 5, 7, 11})
-(2,3,5,7,11)
-```
-
-#### Declaring a tuple as a _literal_ :
-
-Because the `tuple(<iterable>)` constructor only takes _iterables_ (or nothing) as arguments, it is much easier to create
- a one-tuple via the literal method.
-
-```python
->>> no_elements = ()
-()
-
->>> one_element = ("Guava",)
-("Guava",)
-```
-
-Nested data structures can be included as `tuple` elements, including other `tuples`:
-
-```python
->>> nested_data_structures = ({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
-({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
-
->>> nested_data_structures_1 = (["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
-(["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
-```
-
-## Tuple Concatenation
-
-Tuples can be concatenated using plus `+` operator, which unpacks each `tuple` creating a new, combined `tuple`.
-
-```python
->>> new_via_concatenate = ("George", 5) + ("cat", "Tabby")
-("George", 5, "cat", "Tabby")
-
-#likewise, using the multiplication operator * is the equivalent of using + n times
->>> first_group = ("cat", "dog", "elephant")
-
->>> multiplied_group = first_group * 3
-('cat', 'dog', 'elephant', 'cat', 'dog', 'elephant', 'cat', 'dog', 'elephant')
-```
-
-## Accessing Elements Inside a Tuple
-
-Elements within a `tuple` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
-
-```python
-student_info = ("Alyssa", "grade 3", "female", 8 )
-
-#gender is at index 2 or index -2
->>> student_gender = student_info[2]
-'female'
-
->>> student_gender = student_info[-2]
-'female'
-
-#name is at index 0 or index -4
->>> student_name = student_info[0]
-Alyssa
-
->>> student_name = student_info[-4]
-Alyssa
-```
-
-## Iterating Over a Tuples Elements
-
-Elements inside a `tuple` can be _iterated over_ in a loop using `for item in <tuple>` syntax.
-If both indexes and values are needed, `for index, item in enumerate(<tuple>)` can be used.
-
-```python
->>> student_info = ("Alyssa", "grade 3", "female", 8 )
->>> for item in student_info:
-...   print(item)
-
-...
-Alyssa
-grade 3
-female
+>>> student[-1]
 8
 
->>> for index, item in enumerate(student_info):
-...  print("Index is: " + str(index) + ", value is: " + str(item) +".")
-
-...
-Index is: 0, value is: Alyssa.
-Index is: 1, value is: grade 3.
-Index is: 2, value is: female.
-Index is: 3, value is: 8.
+>>> student[1][0]
+'painting'
 ```
 
-## Checking Membership in a Tuple
+You can also check membership with `in`, just as you do with a list.
 
-The `in` operator can be used to check membership in a `tuple`.
+## Combining Tuples
+
+The `+` operator creates a new tuple containing the elements of both operands in order.
+The original tuples remain unchanged.
 
 ```python
->>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
-("Parrot", "Bird", 334782)
-
->>> "Parrot" in multiple_elements_list
-True
+>>> name = ("Alyssa",)
+>>> details = (("painting", "swimming"), 8)
+>>> name + details
+('Alyssa', ('painting', 'swimming'), 8)
 ```
 
+## Iterating Over Tuple Records
+
+A `for` loop visits each element of a tuple in order, just as it does with a list.
+When the elements are themselves tuples, each iteration retrieves one inner tuple.
+
+```python
+>>> students = (("Alyssa", 8), ("Ravi", 9))
+>>> for student in students:
+...     print(student[0])
+...
+Alyssa
+Ravi
+```
+
+If you need both the index and the element, [`enumerate(<tuple>)`][enumerate] behaves just as it does with lists.
+
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
+[enumerate]: https://docs.python.org/3/library/functions.html#enumerate
 [mutable sequence operations]: https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
 [tuple]: https://docs.python.org/3/library/stdtypes.html#tuple

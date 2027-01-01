@@ -2,35 +2,32 @@
 
 A [tuple][tuple] is an _immutable_ collection of items in _sequence_.
 
-
-Like most collections (_see the built-ins [`list`][list], [`dict`][dict] and [`set`][set]_), `tuples` can hold any (or multiple) data type(s) -- including other `tuples`.
+Like most collections (_see the built-ins [`list`][list], [`dict`][dict] and [`set`][set]_), `tuples` can hold any (or multiple) data type(s) — including other `tuples`.
 The elements of a tuple can be iterated over using the `for item in <tuple>` construct.
 If both element index and value are needed, `for index, item in enumerate(<tuple>)` can be used.
 
-
 Like any [sequence][sequence], elements within `tuples` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
-Tuples can be copied in whole or in part via _slice notation_ or `<tuple>.copy()`, and support all [common sequence operations][common sequence operations].
+Tuples support all [common sequence operations][common sequence operations], including selecting elements with _slice notation_.
 Being _immutable_, `tuples` **do not** support [mutable sequence operations][mutable sequence operations].
 
-
-Tuples take up very little memory space compared to other collection types and have constant (_O(1)_) access time when using an index.
-However, they cannot be resized, sorted, or altered once created, so are less flexible when frequent changes or updates to data are needed.
-If frequent updates or expansions are required, a `list`, `collections.deque`, or `array.array` might be a better data structure.
-
-<br>
+In CPython, `tuples` typically use less memory than lists containing the same elements and have constant (_O(1)_) access time when using an index.
+Their elements cannot be added, removed, replaced, or reordered in place, so tuples are less flexible when frequent changes or updates are needed.
+If frequent updates or expansions are required, a `list`, `collections.deque`, or `array.array` might be a better data structure choice.
 
 ## Tuple Construction
 
 Tuples can be formed in multiple ways, using either the `tuple` class constructor or the `(<element_1>, <element_2>)` (_`tuple` literal_) declaration.
 
-### Using the `tuple()` constructor empty or with an _iterable_:
+### The `tuple()` Constructor
 
 ```python
 >>> no_elements = tuple()
+>>> no_elements
 ()
 
 # The constructor *requires* an iterable, so single elements must be passed in a list or another tuple.
 >>> one_element = tuple([16])
+>>> one_element
 (16,)
 ```
 
@@ -39,78 +36,107 @@ Strings are iterable, so using a single `str` as an argument to the `tuple()` co
 ```python
 # String elements (characters) are iterated through and added to the tuple
 >>> multiple_elements_string = tuple("Timbuktu")
+>>> multiple_elements_string
 ('T', 'i', 'm', 'b', 'u', 'k', 't', 'u')
 ```
 
-Other iterables also have their elements added one by one:
+Other iterables also have their elements added one by one.
+For sets, the iteration order is not guaranteed.
+A list preserves its element order when converted:
 
 ```python
 >>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
-("Parrot", "Bird", 334782)
+>>> multiple_elements_list
+('Parrot', 'Bird', 334782)
 
->>> multiple_elements_set = tuple({2, 3, 5, 7, 11})
-(2,3,5,7,11)
 ```
 
 The iteration default for `dict` is over the **keys**.
 To include both keys and values in a tuple made from a dictionary, use `<dict>.items()`,
-which will return an iterator of (`key`, `value`) `tuples`.
+which returns a view that can be iterated over as (`key`, `value`) tuples.
 
 ```python
 >>> source_data = {"fish": "gold", "monkey": "brown"}
 
 >>> multiple_elements_dict_1 = tuple(source_data)
+>>> multiple_elements_dict_1
 ('fish', 'monkey')
 
 >>> multiple_elements_dict_2 = tuple(source_data.items())
+>>> multiple_elements_dict_2
 (('fish', 'gold'), ('monkey', 'brown'))
 ```
 
-#### Declaring a tuple as a _literal_ :
+### Tuple Literals
 
-Because the `tuple()` constructor only takes _iterables_ (or nothing) as arguments, it is much easier to create
- a one-tuple via the literal method.
+A tuple literal is a convenient way to group values without converting another iterable.
+The _commas_ make a nonempty tuple literal, not the parentheses.
+Parentheses usually make the grouping clearer.
+An empty tuple is written `()`, and a one-item tuple needs a trailing comma.
 
 ```python
 >>> no_elements = ()
+>>> no_elements
 ()
 
 >>> one_element = ("Guava",)
-("Guava",)
+>>> one_element
+('Guava',)
 ```
 
-Note that generally parentheses are **not** required to create a `tuple` literal - only commas.
-However, using `(<element_1>, <element_2>)` is considered more readable in most circumstances.
-Parentheses are also required in cases of ambiguity, such as an empty or one-item tuple or where a function takes a tuple as an argument.
+Parentheses are required for an empty tuple and needed in places to avoid ambiguity — such as passing a tuple as one argument to a function.
+A one-item tuple can be written as `item,` or `(item,)`.
 
 ```python
->>> elements_separated_with_commas = "Parrot", "Bird", 334782
-("Parrot", "Bird", 334782)
+>>> without_parentheses = "Parrot", "Bird", 334782
 
->>> elements_with_commas_and_parentheses = ("Triangle", 60, 60, 60)
-("Triangle", 60, 60, 60)
+>>> without_parentheses
+('Parrot', 'Bird', 334782)
+
+>>> with_parentheses = ("Triangle", 60, 60, 60)
+
+>>> with_parentheses
+('Triangle', 60, 60, 60)
 ```
 
 Other data structures can be included as `tuple` elements, including other `tuples`.
 
-```python
->>> nested_data_structures = ({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
-({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
+For a more readable display of nested tuples, use [`pprint()`][pprint].
 
->>> nested_data_structures_1 = (["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
-(["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
+```python
+>>> from pprint import pprint
+
+>>> nested_data_structures = (
+...     {"fish": "gold", "monkey": "brown", "parrot": "grey"},
+...     ("fish", "mammal", "bird"),
+... )
+
+>>> pprint(nested_data_structures, width=60)
+({'fish': 'gold', 'monkey': 'brown', 'parrot': 'grey'},
+ ('fish', 'mammal', 'bird'))
+
+>>> nested_data_structures_1 = (
+...     ["fish", "gold", "monkey", "brown", "parrot", "grey"],
+...     ("fish", "mammal", "bird"),
+... )
+
+>>> pprint(nested_data_structures_1, width=60)
+(['fish', 'gold', 'monkey', 'brown', 'parrot', 'grey'],
+ ('fish', 'mammal', 'bird'))
 ```
 
-Tuples can be concatenated using plus `+` operator, which unpacks each `tuple`, creating a new, combined `tuple`.
+Like `lists`, using the `+` operator with two tuples creates a new tuple containing the elements of both.
 
 ```python
 >>> new_via_concatenate = ("George", 5) + ("cat", "Tabby")
-("George", 5, "cat", "Tabby")
+>>> new_via_concatenate
+('George', 5, 'cat', 'Tabby')
 
-#likewise, using the multiplication operator * is the equivalent of using + n times
+# The * operator repeats the elements of a tuple.
 >>> first_group = ("cat", "dog", "elephant")
 
 >>> multiplied_group = first_group * 3
+>>> multiplied_group
 ('cat', 'dog', 'elephant', 'cat', 'dog', 'elephant', 'cat', 'dog', 'elephant')
 ```
 
@@ -118,23 +144,29 @@ Tuples can be concatenated using plus `+` operator, which unpacks each `tuple`, 
 
 Elements inside tuples (_like the other sequence types `str` and `list`_), can be accessed via _bracket notation_.
 Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`** --> **`left`** (_starting at -1_).
-Tuples can also be copied in whole or in part via _slice notation_ or using `<tuple>.copy()`.
+A slice selects elements using `<tuple>[start:stop]`, just as it does for strings and lists.
+Tuples have no `copy()` method.
+Because a tuple is _immutable_, a full slice may return the original tuple rather than a separate object.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8)
 
 #name is at index 0 or index -4
 >>> student_name = student_info[0]
-Alyssa
+>>> student_name
+'Alyssa'
 
 >>> student_name = student_info[-4]
-Alyssa
+>>> student_name
+'Alyssa'
 
 #age is at index 3 or index -1
 >>> student_age_1 = student_info[3]
+>>> student_age_1
 8
 
 >>> student_age_2 = student_info[-1]
+>>> student_age_2
 8
 ```
 
@@ -162,35 +194,42 @@ Index is: 2, value is: female.
 Index is: 3, value is: 8.
 ```
 
+## Tuples as Records and Keys
 
-## Tuples as Homogeneous Information
-
-Tuples are often used as _records_ containing data that is _organizationally_ or _conceptually_ homogeneous and treated as a single unit of information -- even if individual elements are of  _heterogeneous_ data types.
+Tuples are often used as _records_: related values grouped into a single unit of information, even when those values have different types.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8)
 ```
 
-Tuples are also used when homogeneous immutable sequences of data are needed for [`hashability`][hashability], storage in a `set`, or creation of keys in a dictionary.
+A tuple's structure is fixed, but any mutable objects it contains can still be changed.
 
-Note that while `tuples` are in most cases _immutable_, because they can contain _any_ data structure or object they can _become mutable_ if any of their elements is a _mutable type_.
-Using a mutable data type within a `tuple` will make the enclosing `tuple` **un-hashable**.
+```python
+>>> supplies = ("paint", ["red", "blue"])
+>>> supplies[1].append("green")
+>>> supplies
+('paint', ['red', 'blue', 'green'])
+```
+
+To use a tuple as a dictionary key or a set member, **all its elements must be [hashable][hashability]**.
+A tuple containing a list or dictionary cannot be used in either role because those contained objects are unhashable.
+The enclosing tuple itself remains immutable.
 
 ```python
 >>> cmyk_color_map = {
-        (.69, .3, .48, .1) : ("Teal 700", (59, 178, 146), 0x3BB292),
-        (0, .5, 1, 0) : ("Pantone 151", (247, 127, 1), 0xF77F01),
-        (.37, .89, 0, .44) : ("Pantone 267", (89, 16, 142), 0x59108E),
-        (0, 1, .46, .45) : ("Pantone 228", (140, 0, 76), 0x8C004C)
-    }
+...         (.69, .3, .48, .1) : ("Teal 700", (59, 178, 146), 0x3BB292),
+...         (0, .5, 1, 0) : ("Pantone 151", (247, 127, 1), 0xF77F01),
+...         (.37, .89, 0, .44) : ("Pantone 267", (89, 16, 142), 0x59108E),
+...         (0, 1, .46, .45) : ("Pantone 228", (140, 0, 76), 0x8C004C)
+...     }
 
 >>> unique_rgb_colors = {
-        (59, 178, 146),
-        (247, 127, 1),
-        (89, 16, 142),
-        (140, 0, 76),
-        (76, 0, 140)
-     }
+...         (59, 178, 146),
+...         (247, 127, 1),
+...         (89, 16, 142),
+...         (140, 0, 76),
+...         (76, 0, 140)
+...      }
 
 >>> teal_700 = hash((59, 178, 146))
 
@@ -200,22 +239,22 @@ Traceback (most recent call last):
 TypeError: unhashable type: 'list'
 ```
 
-## Extended tuples and related data types
+## Extended Tuples and Related Data Types
 
 Tuples are often used as _records_, but the data inside them can only be accessed via _position_/_index_.
-The [`namedtuple()`][namedtuple] class in the [`collections`][collections] module extends basic tuple functionality to allow access of elements by _name_.
-Additionally, users can adapt a [`dataclass`][dataclass] to provide similar named attribute functionality, with a some [pros and cons][dataclass pros and cons].
-
+The [`namedtuple()`][namedtuple] factory in the [`collections`][collections] module creates tuple subclasses whose elements can also be accessed by _name_.
+Additionally, users can adapt a [`dataclass`][dataclass] to provide similar named attribute functionality, with some [pros and cons][dataclass pros and cons].
 
 [collections]: https://docs.python.org/3/library/collections.html#module-collections
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
-[dataclass pros and cons]: https://stackoverflow.com/questions/51671699/data-classes-vs-typing-namedtuple-primary-use-cases
 [dataclass]: https://docs.python.org/3/library/dataclasses.html
+[dataclass pros and cons]: https://stackoverflow.com/questions/51671699/data-classes-vs-typing-namedtuple-primary-use-cases
 [dict]: https://docs.python.org/3/library/stdtypes.html#mapping-types-dict
-[hashability]: https://docs.python.org/3/glossary.html#hashable
+[hashability]: https://docs.python.org/3/glossary.html#term-hashable
 [list]: https://docs.python.org/3/library/stdtypes.html#list
 [mutable sequence operations]: https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
 [namedtuple]: https://docs.python.org/3/library/collections.html#collections.namedtuple
+[pprint]: https://docs.python.org/3/library/pprint.html#pprint.pprint
 [sequence]: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
 [set]: https://docs.python.org/3/library/stdtypes.html#set
 [tuple]: https://docs.python.org/3/library/stdtypes.html#tuple

@@ -1,16 +1,21 @@
 # Introduction
 
 A `str` in Python is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-These may include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, various spaces, line breaks, and more.
+You have already used strings to store and access text.
+Python's [string methods][str methods] provide additional ways to search, clean, and transform that text.
 
-Strings implement all [common sequence operations][common sequence operations] and can be iterated through using `for item in <str>` or `for index, item in enumerate(<str>)` syntax.
-They can be concatenated using `<str> + <other str>` or `<str>.join(<iterable>)`, split with `<str>.split(<separator>)`, and offer multiple formatting and assembly options.
+Some of the more commonly used `str` methods include:
 
-To further work with strings, Python provides a rich set of [string methods][str-methods] that can assist with searching, cleaning, transforming, translating, and many other operations.
+- Checking for prefixes/suffixes with `<str>.startswith(<substr>)` and `<str>.endswith(<substr>)`
+- Altering string casing with methods like `<str>.title()`, `<str>.upper()`/`<str>.lower()`, and `<str>.swapcase()`
+- Removing leading or trailing characters from a string using `<str>.strip(<chars>)`, `<str>.lstrip(<chars>)`, or `<str>.rstrip(<chars>)`
+- Replacing substrings with the `<str>.replace(<old>, <new>)` method
 
-Being _immutable_, a `str` object's value in memory doesn't change; methods that appear to modify a string return a new copy or instance of that `str` object.
+Strings are _immutable_, so calling a method does not change the original string.
+Methods such as `title()`, `strip()`, and `replace()` return strings containing their results.
+Others return information about the string: for example, `endswith()` returns `True` or `False`.
+To use a method's result later, return it or assign it to a name.
 
-[common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
-[str-methods]: https://docs.python.org/3/library/stdtypes.html#string-methods
+[str methods]: https://docs.python.org/3/library/stdtypes.html#string-methods
 [text sequence]: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str
 [unicode code points]: https://stackoverflow.com/questions/27331819/whats-the-difference-between-a-character-a-code-point-a-glyph-and-a-grapheme
