@@ -1,14 +1,21 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/tree-building/canonical-data.json
+# File last updated on 2027-01-02
+
 import unittest
 
-from tree_building import Record, BuildTree
+from tree_building import (
+    Record,
+    BuildTree,
+)
 
 
 class TreeBuildingTest(unittest.TestCase):
     """
-        Record(record_id, parent_id): records given to be processed
-        Node(node_id): Node in tree
-        BuildTree(records): records as argument and returns tree
-        Invalid records should raise ValueError during creation or tree building
+    Record(record_id, parent_id): records given to be processed
+    Node(node_id): Node in tree
+    BuildTree(records): records as argument and returns tree
+    Invalid records should raise ValueError during creation or tree building
     """
 
     def test_empty_list_input(self):
@@ -18,7 +25,7 @@ class TreeBuildingTest(unittest.TestCase):
 
     def test_one_node(self):
         records = [
-            Record(0, 0)
+            Record(0, 0),
         ]
         root = BuildTree(records)
 
@@ -28,7 +35,7 @@ class TreeBuildingTest(unittest.TestCase):
         records = [
             Record(0, 0),
             Record(1, 0),
-            Record(2, 0)
+            Record(2, 0),
         ]
         root = BuildTree(records)
 
@@ -40,7 +47,7 @@ class TreeBuildingTest(unittest.TestCase):
         records = [
             Record(2, 0),
             Record(1, 0),
-            Record(0, 0)
+            Record(0, 0),
         ]
         root = BuildTree(records)
 
@@ -53,7 +60,7 @@ class TreeBuildingTest(unittest.TestCase):
             Record(0, 0),
             Record(1, 0),
             Record(2, 0),
-            Record(3, 0)
+            Record(3, 0),
         ]
         root = BuildTree(records)
 
@@ -70,7 +77,7 @@ class TreeBuildingTest(unittest.TestCase):
             Record(2, 0),
             Record(4, 1),
             Record(5, 2),
-            Record(1, 0)
+            Record(1, 0),
         ]
         root = BuildTree(records)
 
@@ -107,18 +114,21 @@ class TreeBuildingTest(unittest.TestCase):
         with self.assertRaises(ValueError) as err:
             records = [
                 Record(0, 1),
-                Record(1, 0)
+                Record(1, 0),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "Node parent_id should be smaller than its record_id.")
+        self.assertEqual(
+            err.exception.args[0],
+            "Node parent_id should be smaller than its record_id.",
+        )
 
     def test_no_root_node(self):
         # Record with record_id 0 (root) is missing
         with self.assertRaises(ValueError) as err:
             records = [
                 Record(1, 0),
-                Record(2, 0)
+                Record(2, 0),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
@@ -131,7 +141,7 @@ class TreeBuildingTest(unittest.TestCase):
                 Record(2, 0),
                 Record(4, 2),
                 Record(1, 0),
-                Record(0, 0)
+                Record(0, 0),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
@@ -147,11 +157,13 @@ class TreeBuildingTest(unittest.TestCase):
                 Record(4, 1),
                 Record(1, 0),
                 Record(0, 0),
-                Record(6, 3)
+                Record(6, 3),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "Only root should have equal record and parent id.")
+        self.assertEqual(
+            err.exception.args[0], "Only root should have equal record and parent id."
+        )
 
     def test_cycle_indirectly(self):
         # Cycle caused by Record 2 with parent_id(6) greater than record_id(2)
@@ -163,11 +175,14 @@ class TreeBuildingTest(unittest.TestCase):
                 Record(4, 1),
                 Record(1, 0),
                 Record(0, 0),
-                Record(6, 3)
+                Record(6, 3),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "Node parent_id should be smaller than its record_id.")
+        self.assertEqual(
+            err.exception.args[0],
+            "Node parent_id should be smaller than its record_id.",
+        )
 
     def test_higher_id_parent_of_lower_id(self):
         # Record 1 have parent_id(2) greater than record_id(1)
@@ -175,11 +190,14 @@ class TreeBuildingTest(unittest.TestCase):
             records = [
                 Record(0, 0),
                 Record(2, 0),
-                Record(1, 2)
+                Record(1, 2),
             ]
             BuildTree(records)
         self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "Node parent_id should be smaller than its record_id.")
+        self.assertEqual(
+            err.exception.args[0],
+            "Node parent_id should be smaller than its record_id.",
+        )
 
     def assert_node_is_branch(self, node, node_id, children_count):
         self.assertEqual(node.node_id, node_id)

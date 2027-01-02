@@ -26,12 +26,18 @@ description = "more than two children"
 
 [13dd9b3c-6137-415f-b6fe-5044c1dfbc50]
 description = "binary tree"
+include = false
+comment = "The historical Python binary tree uses different records and child arrangements; preserve it in additional-test-cases.json."
 
 [5cfd29dc-166b-47da-84ca-1c60b5ae5941]
 description = "unbalanced tree"
+include = false
+comment = "The historical Python unbalanced tree uses different records and child arrangements; preserve it in additional-test-cases.json."
 
 [a05ddb5d-2d11-4948-88d3-b5f18a44ddce]
 description = "one root node and has parent"
+include = false
+comment = "Not implemented in the existing Python test suite; adding coverage requires a separate compatibility review."
 
 [9ed09df2-8fd6-4e37-aa37-e7753c057a1a]
 description = "root node has parent"
@@ -41,9 +47,13 @@ description = "no root node"
 
 [c6ef8f9a-4045-4949-a1e1-e0ae804e4af4]
 description = "duplicate node"
+include = false
+comment = "Not implemented in the existing Python test suite; adding coverage requires a separate compatibility review."
 
 [7a7b77a6-3447-4905-b79c-d22bfe43f408]
 description = "duplicate root"
+include = false
+comment = "Not implemented in the existing Python test suite; adding coverage requires a separate compatibility review."
 
 [c6f51bd7-3608-4390-b446-dfd1bcbf3ddc]
 description = "non-continuous"
