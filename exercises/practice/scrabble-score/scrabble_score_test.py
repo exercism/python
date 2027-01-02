@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/scrabble-score/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-02
 
 import unittest
 
@@ -10,6 +10,7 @@ from scrabble_score import (
 
 
 class ScrabbleScoreTest(unittest.TestCase):
+
     def test_lowercase_letter(self):
         self.assertEqual(score("a"), 1)
 

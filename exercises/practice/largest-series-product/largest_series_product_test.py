@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/largest-series-product/canonical-data.json
-# File last updated on 2026-12-24
+# File last updated on 2027-01-02
 
 import unittest
 
@@ -10,6 +10,7 @@ from largest_series_product import (
 
 
 class LargestSeriesProductTest(unittest.TestCase):
+
     def test_finds_the_largest_product_if_span_equals_length(self):
         self.assertEqual(largest_product("29", 2), 18)
 
@@ -65,6 +66,7 @@ class LargestSeriesProductTest(unittest.TestCase):
         self.assertEqual(err.exception.args[0], "span must not be negative")
 
     # Additional tests for this track
+
     def test_euler_big_number(self):
         self.assertEqual(
             largest_product(

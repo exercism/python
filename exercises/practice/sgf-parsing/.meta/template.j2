@@ -1,53 +1,37 @@
 {%- import "generator_macros.j2" as macros with context -%}
 {{ macros.canonical_ref() }}
 
-{{ macros.header(["parse","SgfTree"])}}
+{{ macros.header(["parse", "SgfTree"]) }}
 
-{% macro escape_sequences(string) -%}
-    {{ string | replace("\\", "\\\\") | replace("\n", "\\n") | replace("\t", "\\t") }}
-{%- endmacro -%}
+{% macro test_call(case) -%}
+{{ case.property | to_snake }}(input_string)
+{%- endmacro %}
 
 {% macro test_case(case) -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        input_string = '{{ escape_sequences(case["input"]["encoded"]) }}'
-        {% if case["expected"]["error"] -%}
-        with self.assertRaises(ValueError) as err:
-            {{ case["property"] | to_snake }}(input_string)
-        self.assertEqual(type(err.exception), ValueError)
-        self.assertEqual(err.exception.args[0], "{{ case["expected"]["error"] }}")
-        {% else -%}
-        expected = {{ sgftree(case["expected"]) }}
-        self.assertEqual({{ case["property"] | to_snake }}(input_string), expected)
-        {% endif %}
-{%- endmacro -%}
+    def test_{{ case.description | to_snake }}(self):
+        input_string = {{ case.input.encoded | python_literal }}
+        {%- if case is error_case %}
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+        {%- else %}
+        expected = {{ sgftree(case.expected) }}
+        self.assertEqual({{ test_call(case) }}, expected)
+        {%- endif %}
+{%- endmacro %}
 
-{% macro sgftree(tree) -%}
-    {% set properties = tree["properties"] -%}
-    SgfTree(
-    {%- if properties -%}
-    properties={{ list_properties(properties) }}
-    {%- endif -%}
-    {%- if tree["children"] -%}
-    , children=[
-    {%- for child in tree["children"] -%}
-    SgfTree({{ child["properties"] }}){% if not loop.last %}, {% endif %}
-    {%- endfor %}]
-    {%- endif %}{# tree["children"] #})
-{%- endmacro -%}
-
-{% macro list_properties(properties) -%}
-    {
-    {%- for key, values in properties.items() -%}
-    '{{ key }}':[
-    {%- for value in values -%}
-    '{{ escape_sequences(value) }}'{% if not loop.last %}, {% endif -%}
-    {% endfor -%}]
-    {%- if not loop.last %}, {% endif -%}
-    {% endfor -%} }
-{%- endmacro -%}
-
+{% macro sgftree(tree, child=false) -%}
+SgfTree(
+{%- if tree.properties -%}
+{{ "" if child else "properties=" }}{{ tree.properties | python_literal }}
+{%- endif -%}
+{%- if tree.children -%}
+{{ ", " if tree.properties }}children=[
+{%- for child_tree in tree.children -%}
+{{ sgftree(child_tree, child=true) }}{{ ", " if not loop.last }}
+{%- endfor -%}
+]
+{%- endif -%}
+)
+{%- endmacro %}
 
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases %}
-    {{ test_case(case) }}
-    {%- endfor -%}
+{{ macros.test_cases(cases, test_case) }}

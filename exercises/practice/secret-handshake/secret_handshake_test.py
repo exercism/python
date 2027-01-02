@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/secret-handshake/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-02
 
 import unittest
 
@@ -10,6 +10,7 @@ from secret_handshake import (
 
 
 class SecretHandshakeTest(unittest.TestCase):
+
     def test_wink_for_1(self):
         self.assertEqual(commands("00001"), ["wink"])
 
