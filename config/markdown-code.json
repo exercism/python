@@ -1,0 +1,26 @@
+{
+  "files": [
+    "concepts/list-methods/about.md",
+    "concepts/list-methods/introduction.md",
+    "concepts/lists/about.md",
+    "concepts/lists/introduction.md",
+    "concepts/sequences/about.md",
+    "concepts/sequences/introduction.md",
+    "concepts/string-methods/about.md",
+    "concepts/string-methods/introduction.md",
+    "concepts/strings/about.md",
+    "concepts/strings/introduction.md",
+    "concepts/tuples/about.md",
+    "concepts/tuples/introduction.md",
+    "concepts/walrus-operator/about.md",
+    "concepts/walrus-operator/introduction.md",
+    "exercises/concept/awkward-ice-cream-stand/.docs/introduction.md",
+    "exercises/concept/card-games/.docs/introduction.md",
+    "exercises/concept/chaitanas-colossal-coaster/.docs/introduction.md",
+    "exercises/concept/little-sisters-essay/.docs/introduction.md",
+    "exercises/concept/little-sisters-vocab/.docs/introduction.md",
+    "exercises/concept/thallias-tram-troubles/.docs/introduction.md",
+    "exercises/concept/tisbury-treasure-hunt/.docs/introduction.md"
+  ],
+  "timeout_seconds": 10
+}

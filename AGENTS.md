@@ -59,7 +59,11 @@ For Markdown changes, run:
 pre-commit run --all-files
 ```
 
-This checks only the reviewed files listed in `.markdownlint-cli2.yaml`, not every Markdown document in the repository.
+Markdown formatting checks use the reviewed files in `.markdownlint-cli2.yaml`.
+Python-example checks use the separate file list in `config/markdown-code.json` and require Python 3.15.
+Run `python3 bin/check_markdown_code.py` for those checks alone.
+Most code blocks need no annotations; read the Markdown guide before marking plain setup for execution or skipping intentional fragments.
+Add reviewed documents to the appropriate scope lists when creating or updating exercises.
 Follow the Markdown guide for setup, exclusions, and Exercism admonition handling.
 Write one sentence per source line and keep reference definitions at the bottom, alphabetized by label, except where admonitions require local definitions.
 

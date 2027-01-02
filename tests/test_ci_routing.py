@@ -1,4 +1,17 @@
-"""Exercise CI routing with real, temporary Git repositories and no network access."""
+"""Regression tests for selecting documentation and exercise CI checks.
+
+These tests create temporary Git repositories, make local commits, and invoke
+.github/scripts/detect_checks.py with simulated GitHub event inputs. They check
+real diffs, including renames, deleted files, and shallow multi-commit pushes,
+without contacting GitHub or running the selected CI suites.
+
+Expected tuples are (exercise_checks, markdown_checks). Missing or invalid
+comparison information must never silently bypass required checks.
+
+Run manually from the repository root before changing the routing policy:
+    python -m unittest discover -s tests -p test_ci_routing.py -v
+Only Python and Git are required. These tests are not an automatic CI step.
+"""
 
 import os
 from pathlib import Path
@@ -80,6 +93,11 @@ class RoutingTests(unittest.TestCase):
             (".markdownlint-cli2.yaml", (False, True)),
             (".pre-commit-config.yaml", (False, True)),
             ("requirements-markdown.txt", (False, True)),
+            ("config/markdown-code.json", (False, True)),
+            ("bin/check_markdown_code.py", (False, True)),
+            ("tests/test_markdown_code.py", (False, True)),
+            ("tests/markdown-code-examples/example.md", (False, True)),
+            ("tests/markdown-code-examples/example.json", (False, True)),
             ("template.j2", (True, False)),
             ("data.json", (True, False)),
             ("odd\nname.py", (True, False)),

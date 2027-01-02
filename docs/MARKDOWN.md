@@ -2,6 +2,7 @@
 
 We use [`markdownlint-cli2`][markdownlint-cli2] to check documentation against the [Exercism Markdown specification][markdown-specification].
 The same pinned [`pre-commit hook`][hook-config] runs locally and in CI, using [one shared configuration][lint-config].
+A second hook checks Python examples in the separately reviewed [code-example scope][code-scope].
 Link checking is separate from these formatting checks.
 
 ## Current Scope
@@ -40,7 +41,8 @@ This applies to both pull requests and the push to `main` after merging.
 This avoids blocking documentation-only PRs on unrelated generated-test drift.
 The existing job names are preserved, so branch-protection checks can still complete.
 
-Any changed Python code, `Jinja` template, `JSON` data, dependency file, or workflow file triggers the full exercise checks, even when the change also contains Markdown edits.
+Changes to exercise code, `Jinja` templates, exercise data, shared dependencies, or workflow files trigger the full exercise checks, even when the change also contains Markdown edits.
+The explicitly identified documentation-tooling files use documentation checks instead, as described under Python Examples below.
 Renames consider both the old and new paths, so renaming a code file to a Markdown filename cannot bypass the exercise checks.
 Pushes are compared with their previous branch tip, covering the entire push rather than just its last commit.
 Missing event data defaults to full checks so that comparison errors fail the check instead of silently skipping it.
@@ -89,11 +91,16 @@ Run the same command used in CI:
 pre-commit run --all-files
 ```
 
-Although the command says `--all-files`, the Markdown hook only checks the files listed in `.markdownlint-cli2.yaml`.
-Other Markdown files are not added to the lint scope by this command.
+Although the command says `--all-files`, the formatting hook only checks the files listed in `.markdownlint-cli2.yaml`, and the Python-example hook only checks `config/markdown-code.json`.
+Other Markdown files are not added to either scope by this command.
 If a check fails, use the reported file, line number, and rule name to make the correction, then rerun the command.
 For a commit, stage the corrected files and commit again.
 Rule explanations are in the [markdownlint rule reference][rule-reference].
+
+If pre-commit reports "Your pre-commit configuration is unstaged", make sure `.pre-commit-config.yaml` is included in the files selected for the commit.
+Some editors create partial commits from a selection, temporarily leaving other files outside the commit even when Git previously showed them as staged.
+When splitting tooling changes into several commits, include the changed hook configuration with its supporting tooling first, then commit the remaining groups.
+Reinstalling the hook is unnecessary because the installed hook reads the repository configuration each time it runs.
 
 ### Reading a Failure
 
@@ -112,6 +119,97 @@ The standard command omits `--show-diff-on-failure` to keep this output focused 
 That optional flag prints the current `Git` diff, including pre-existing edits unrelated to the reported errors.
 Lines beginning with `+` or `-` in that diff are changes, not additional lint findings.
 **The Markdown hook does not rewrite files.**
+
+## Python Examples
+
+The [Python-example checker][code-checker] handles both REPL transcripts and plain Python fences using Python 3.15, matching CI.
+It uses the standard library and the Python environment you already selected, including a Conda environment, without installing another package or creating another hook environment.
+The `pre-commit run --all-files` command runs both formatting and Python-example checks.
+You can also run the example checker directly:
+
+```sh
+python3 bin/check_markdown_code.py
+python3 bin/check_markdown_code.py concepts/lists/about.md
+```
+
+The explicit [file list][code-scope] starts with the reviewed Lists, List Methods, Strings, String Methods, Tuples, Sequences, and Walrus documents and their exercise introductions.
+It is separate from the formatting `allowlist` because the two checks have different review scopes.
+The wider concept-document inventory is a review backlog, not permission to execute all examples immediately.
+Code-checker source, configuration, and fixture changes select documentation CI checks without triggering the exercise suite.
+
+### REPL Transcripts
+
+Use a `python` or `pycon` fence with normal `>>>` and `...` prompts and the expected output.
+The checker executes the examples with `doctest` and verifies their results, including displayed tracebacks for intentional exceptions.
+Examples in the same document share variables and definitions across blocks.
+Different documents run in separate processes, with a time limit to catch non-terminating examples.
+`Doctest` options such as `+ELLIPSIS` and `+SKIP` remain available, and skipped examples are counted in the summary.
+Keep transcript formatting exact so changed output is meaningful feedback.
+
+### Plain Python
+
+Ordinary `python`, `python3`, or `py` fences are compiled to check syntax without running their code.
+This accepts illustrative calls to functions supplied by surrounding prose, such as the Walrus sensor example, while still catching malformed Python.
+Syntax checking alone does not verify returned values or comments describing expected results.
+Prefer a `REPL` transcript when the displayed result is part of what students should learn.
+
+A plain setup block used by later REPL examples must be marked for execution.
+Place this hidden Markdown comment immediately before the fence, with an optional blank line:
+
+````markdown
+[comment]: # (python-check: run)
+
+```python
+def double(number):
+    return number * 2
+```
+
+```python
+>>> double(3)
+6
+```
+````
+
+Only mark reviewed code that can run with the documented local context.
+**Setup blocks share the document's namespace with REPL examples.**
+The three Sequences helper definitions use this marker because later REPL examples call them.
+Use `[comment]: # (python-check: syntax)` immediately before the fence to force syntax-only checking when a Python string contains literal REPL prompts.
+
+### Intentional Fragments
+
+An incomplete class skeleton or deliberately invalid syntax can be useful teaching material.
+Mark that block explicitly with a reason instead of weakening checks for the whole document:
+
+````markdown
+[comment]: # (python-check: skip: incomplete class skeleton used to explain structure)
+
+```python
+class Example:
+    # The body will be added in the next section.
+```
+````
+
+The checker will report the skipped block and its reason.
+Missing reasons, unknown markers, detached markers, malformed prompts, and unclosed fences will all fail the check.
+Keep plain source and `REPL` transcripts in separate fences so source code before a REPL prompt is not silently ignored by `doctest`.
+Python examples inside Exercism admonitions are also checked.
+Exercism admonitions must use tilde fences, such as `~~~~exercism/note`, even if a formatter prefers backticks.
+Ordinary Python fences can use either tildes or backticks, and closing fences must match the opening character and be at least as long.
+
+### Adding or Editing an Exercise
+
+1. Make sure to label all Python fences and choose whether to show a `REPL` result or a plain Python illustration.
+2. Use `python-check: run` for plain setup that later examples need, and `python-check: skip: <reason>` for intentional incomplete or invalid fragments.
+3. Add reviewed document paths to `config/markdown-code.json`, keeping the file list alphabetized.
+4. Run the example checker and `pre-commit run --all-files` using Python 3.15 before submitting the change.
+
+Most examples need no annotations beyond their fence language and normal `REPL` prompts.
+The checker validates existing documents without rewriting them or inserting annotations automatically.
+Future concept-exercise templates can emit known setup annotations alongside generated examples, with the same checks validating their output.
+
+A failure reports the Markdown filename and line, with expected and actual output for a result mismatch.
+The summary distinguishes REPL examples, syntax-checked Python blocks, executed setup blocks, and skips so syntax-only checks cannot be mistaken for execution.
+When changing the checker or its fixtures, run the focused regressions described in the [tooling test guide][generator-test-guide].
 
 ## Formatting Conventions
 
@@ -161,6 +259,8 @@ Keep any new rule exceptions narrow and explain their purpose in the configurati
 
 [agent-guidance]: ../AGENTS.md
 [card-games-introduction]: ../exercises/concept/card-games/.docs/introduction.md
+[code-checker]: ../bin/check_markdown_code.py
+[code-scope]: ../config/markdown-code.json
 [coaster-introduction]: ../exercises/concept/chaitanas-colossal-coaster/.docs/introduction.md
 [essay-introduction]: ../exercises/concept/little-sisters-essay/.docs/introduction.md
 [generator-guide]: GENERATOR.md

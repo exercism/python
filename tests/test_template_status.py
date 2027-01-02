@@ -1,4 +1,19 @@
-"""Check required input coverage through the CLI using local file fixtures."""
+"""Regression tests for the required template-input preflight.
+
+Each test builds a temporary project from tests/template-status-examples and
+invokes bin/template_status.py against local canonical or track-only data.
+The fixtures cover active/beta practice exercises and excluded deprecated,
+WIP, and concept entries. Missing templates, data, and canonical tests.toml
+selections must fail clearly rather than silently skipping an exercise.
+
+The preflight only checks required inputs. Tests confirm it leaves files
+untouched and needs no external executables. Separate generator integration
+checks show that present inputs can still fail rendering or data validation.
+
+Run from the repository root with requirements-generator.txt installed:
+    python -m pytest -q tests/test_template_status.py
+CI runs the preflight itself, while these regression tests are run manually.
+"""
 
 import os
 from pathlib import Path
