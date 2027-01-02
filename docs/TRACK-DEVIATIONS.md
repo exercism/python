@@ -32,6 +32,7 @@ For new exercises, follow the `canonical-data` error messages as described in th
 | Hamming | Error cases require the established message `Strands must be of equal length.`. |
 | Line Up | Canonical `format` calls use the Python function `line_up()`. |
 | Meetup | Missing fifth weekdays require `MeetupDayException`; successful results are `datetime.date` objects. |
+| Paasio | Uses Python file/socket wrappers, mock-based I/O scenarios, and read-only statistics. |
 | Pascal's Triangle | Python explicitly asks for recursion and tests recursion-limit overflow. |
 | Proverb | Canonical `recite` cases call `proverb(*items, qualifier=...)`. |
 | Pythagorean Triplet | Results are lists of lists, with outer ordering ignored. |
@@ -140,6 +141,18 @@ The [template][meetup-template] calls `assert_error` with `exception="MeetupDayE
 The [generated tests][meetup-tests] require that exact exception type and compare `err.exception.args[0]` with the exact message.
 Substituting the macro's default `ValueError` would change this contract.
 Successful calls return `datetime.date` objects; the template converts the expected date strings into `date(year, month, day)` for comparison.
+
+## Paasio
+
+Paasio has upstream instructions and metadata, but no canonical test data.
+The [track-only data][paasio-data] and [template][paasio-template] preserve the existing 25 tests and their method order.
+Exercise-local file and socket partials retain the Python-specific mock setup and assertion sequences.
+
+The [stub][paasio-stub] provides `MeteredFile` as an `io.BufferedRandom` subclass and `MeteredSocket` as a wrapper around a supplied socket.
+The [tests][paasio-tests] check byte and operation counts, read-only statistics, optional read sizes, socket flags, iteration, and context-manager exception behavior.
+The [mock fixtures][paasio-fixtures] provide the shared `ZEN` byte content and simulated partial reads/writes without real network access.
+Preserve the patched `super` setup for file tests, mock-call checks, exception patterns, and the distinction between requested and transferred bytes.
+Changing those expectations is a separate compatibility change.
 
 ## Pascal's Triangle
 
@@ -318,6 +331,11 @@ Update these notes alongside an intentional compatibility change so they continu
 [meetup-stub]: ../exercises/practice/meetup/meetup.py
 [meetup-template]: ../exercises/practice/meetup/.meta/template.j2
 [meetup-tests]: ../exercises/practice/meetup/meetup_test.py
+[paasio-data]: ../exercises/practice/paasio/.meta/track-only-test-data.json
+[paasio-fixtures]: ../exercises/practice/paasio/test_utils.py
+[paasio-stub]: ../exercises/practice/paasio/paasio.py
+[paasio-template]: ../exercises/practice/paasio/.meta/template.j2
+[paasio-tests]: ../exercises/practice/paasio/paasio_test.py
 [pascals-triangle-append]: ../exercises/practice/pascals-triangle/.docs/instructions.append.md
 [pascals-triangle-data]: ../exercises/practice/pascals-triangle/.meta/additional-test-cases.json
 [pascals-triangle-template]: ../exercises/practice/pascals-triangle/.meta/template.j2

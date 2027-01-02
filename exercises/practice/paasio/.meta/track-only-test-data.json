@@ -1,0 +1,374 @@
+{
+  "exercise": "paasio",
+  "comments": [
+    "Paasio has no canonical test data. These scenarios preserve the 25 existing Python tests and their order.",
+    "input.target selects the file or socket scenario partial; property selects the operation being tested.",
+    "ZEN and the mock implementations remain in test_utils.py; expected byte counts are independent of generated calculations.",
+    "Optional read sizes, exception patterns, context-manager behavior, readonly properties, flags, and mock-call assertions retain their existing Python-specific requirements.",
+    "Message fragments use ASCII strings rendered as bytes literals by the template."
+  ],
+  "cases": [
+    {
+      "uuid": "096cdd66-76b8-4c5e-9fe2-4e4546ed7316",
+      "description": "meteredsocket context manager",
+      "property": "contextManager",
+      "input": {
+        "target": "socket",
+        "bufferSize": 30
+      },
+      "expected": {
+        "mockCalls": 2
+      }
+    },
+    {
+      "uuid": "fcebe49c-10fa-4092-9512-3aeb771edfe1",
+      "description": "meteredsocket context manager exception raise",
+      "property": "contextManagerExceptionRaise",
+      "input": {
+        "target": "socket",
+        "message": "Should raise",
+        "bufferSize": 4096
+      },
+      "expected": {
+        "suppressed": false,
+        "error": "Should raise"
+      }
+    },
+    {
+      "uuid": "b2052ee6-fcf0-4582-9d69-3869251973da",
+      "description": "meteredsocket context manager exception suppress",
+      "property": "contextManagerExceptionSuppress",
+      "input": {
+        "target": "socket",
+        "message": "Should suppress",
+        "bufferSize": 4096
+      },
+      "expected": {
+        "suppressed": true
+      }
+    },
+    {
+      "uuid": "e320f802-aea5-4188-a9be-4c212cc07c8c",
+      "description": "meteredsocket recv once",
+      "property": "recvOnce",
+      "input": {
+        "target": "socket",
+        "bufferSize": 4096
+      },
+      "expected": {
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "d07db20e-e729-4fb8-a459-db8ce6db2b27",
+      "description": "meteredsocket recv multiple",
+      "property": "recvMultiple",
+      "input": {
+        "target": "socket",
+        "iterations": 5,
+        "bufferSize": 30
+      },
+      "expected": {
+        "bytes": 150,
+        "operations": 5
+      }
+    },
+    {
+      "uuid": "0e7864fd-f93e-4feb-97c3-6516ebbd4588",
+      "description": "meteredsocket recv multiple chunk",
+      "property": "recvMultipleChunk",
+      "input": {
+        "target": "socket",
+        "iterations": 5,
+        "finalSize": 10,
+        "chunk": 20,
+        "bufferSize": 4096
+      },
+      "expected": {
+        "bytes": 110,
+        "operations": 6
+      }
+    },
+    {
+      "uuid": "c5b840b3-5f54-4619-9d3e-553bbaa033f6",
+      "description": "meteredsocket recv under size",
+      "property": "recvUnderSize",
+      "input": {
+        "target": "socket",
+        "chunk": 257,
+        "bufferSize": 4096
+      },
+      "expected": {
+        "bytes": 257,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "30c5d8d7-b4a7-4ba4-96d6-442585c1d15e",
+      "description": "meteredsocket send once",
+      "property": "sendOnce",
+      "input": {
+        "target": "socket",
+        "chunk": 257
+      },
+      "expected": {
+        "bytes": 257,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "8b3017b4-c06b-48a2-a028-68b0d46e1a18",
+      "description": "meteredsocket send multiple",
+      "property": "sendMultiple",
+      "input": {
+        "target": "socket",
+        "fragments": [
+          "Tomorro",
+          "w's victo",
+          "ry is today",
+          "'s practice."
+        ]
+      },
+      "expected": {
+        "message": "Tomorrow's victory is today's practice.",
+        "bytes": 39,
+        "operations": 4
+      }
+    },
+    {
+      "uuid": "c0455cda-3fbf-4988-a200-2f571926cbe5",
+      "description": "meteredsocket send under size",
+      "property": "sendUnderSize",
+      "input": {
+        "target": "socket",
+        "chunk": 257
+      },
+      "expected": {
+        "bytes": 123,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "4f3dbe2f-4e9a-4847-bb86-d186d6e5f9da",
+      "description": "meteredsocket bufsize required",
+      "property": "bufsizeRequired",
+      "input": {
+        "target": "socket"
+      },
+      "expected": {
+        "missingArgument": "argument",
+        "noneSize": "^'NoneType'.+integer$"
+      }
+    },
+    {
+      "uuid": "fe8a2807-df7e-4184-a682-a1d32ee28586",
+      "description": "meteredsocket flags support",
+      "property": "flagsSupport",
+      "input": {
+        "target": "socket",
+        "sendFlag": 42,
+        "recvFlag": 24,
+        "initialReadSize": 4096,
+        "unflaggedReadSize": 50,
+        "flaggedReadSize": 30,
+        "secondSendFlag": 1024
+      },
+      "expected": {
+        "defaultFlag": 0,
+        "error": "integer is required"
+      }
+    },
+    {
+      "uuid": "863ee91b-adc4-4dc1-839b-4c787833d0e0",
+      "description": "meteredsocket stats read only",
+      "property": "statsReadOnly",
+      "input": {
+        "target": "socket",
+        "sendIterations": 277,
+        "recvIterations": 257
+      },
+      "expected": {
+        "sendOperations": 278,
+        "sendBytes": 282,
+        "recvOperations": 258,
+        "recvBytes": 259
+      }
+    },
+    {
+      "uuid": "2cd7dabd-0cfd-4c8b-a552-cb342b4b590c",
+      "description": "meteredfile context manager",
+      "property": "contextManager",
+      "input": {
+        "target": "file"
+      },
+      "expected": {
+        "mockCalls": 2
+      }
+    },
+    {
+      "uuid": "60b25849-89db-4d4d-8974-ba9e7c6d4dd4",
+      "description": "meteredfile context manager exception raise",
+      "property": "contextManagerExceptionRaise",
+      "input": {
+        "target": "file",
+        "message": "Should raise"
+      },
+      "expected": {
+        "suppressed": false,
+        "error": "Should raise"
+      }
+    },
+    {
+      "uuid": "2b3aeff4-200e-4f4d-8d07-87cff889f04c",
+      "description": "meteredfile context manager exception suppress",
+      "property": "contextManagerExceptionSuppress",
+      "input": {
+        "target": "file",
+        "message": "Should suppress"
+      },
+      "expected": {
+        "suppressed": true
+      }
+    },
+    {
+      "uuid": "a84d1dc1-09a1-4ec9-ab6c-d74353ed03b1",
+      "description": "meteredfile iteration",
+      "property": "iteration",
+      "input": {
+        "target": "file"
+      },
+      "expected": {
+        "minReadCalls": 0,
+        "maxReadCalls": 50
+      }
+    },
+    {
+      "uuid": "32a74c21-f11e-4d3b-9223-7239896f9849",
+      "description": "meteredfile read once",
+      "property": "readOnce",
+      "input": {
+        "target": "file",
+        "optionalSizes": [
+          null,
+          -1
+        ]
+      },
+      "expected": {
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "5a5cb1c1-fdbf-4505-ae58-3be2dde3db7c",
+      "description": "meteredfile read multiple",
+      "property": "readMultiple",
+      "input": {
+        "target": "file",
+        "iterations": 5,
+        "bufferSize": 30
+      },
+      "expected": {
+        "bytes": 150,
+        "operations": 5
+      }
+    },
+    {
+      "uuid": "d371f06d-35c6-4f45-9984-281611a70af9",
+      "description": "meteredfile read multiple chunk",
+      "property": "readMultipleChunk",
+      "input": {
+        "target": "file",
+        "iterations": 5,
+        "finalSize": 10,
+        "chunk": 20,
+        "optionalSizes": [
+          null,
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "bytes": 110,
+        "operations": 6,
+        "optionalBytes": 73,
+        "optionalOperations": 7
+      }
+    },
+    {
+      "uuid": "212cd079-bea4-4a55-b0b7-9bedf27c8204",
+      "description": "meteredfile read under size",
+      "property": "readUnderSize",
+      "input": {
+        "target": "file",
+        "chunk": 257
+      },
+      "expected": {
+        "bytes": 257,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "4d357f9c-759e-4bdf-a463-5a697933dca6",
+      "description": "meteredfile write once",
+      "property": "writeOnce",
+      "input": {
+        "target": "file",
+        "chunk": 257
+      },
+      "expected": {
+        "bytes": 257,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "1c58389c-b5cc-429e-bcd2-3854af8ea2ae",
+      "description": "meteredfile write multiple",
+      "property": "writeMultiple",
+      "input": {
+        "target": "file",
+        "fragments": [
+          "Tomorro",
+          "w's victo",
+          "ry is today",
+          "'s practice."
+        ]
+      },
+      "expected": {
+        "message": "Tomorrow's victory is today's practice.",
+        "bytes": 39,
+        "operations": 4
+      }
+    },
+    {
+      "uuid": "8c1a005b-3718-4a3d-b501-848fa4080a08",
+      "description": "meteredfile write under size",
+      "property": "writeUnderSize",
+      "input": {
+        "target": "file",
+        "chunk": 257
+      },
+      "expected": {
+        "bytes": 123,
+        "operations": 1
+      }
+    },
+    {
+      "uuid": "d2f302b5-8fb9-44f6-955e-73d32de6ca63",
+      "description": "meteredfile stats read only",
+      "property": "statsReadOnly",
+      "input": {
+        "target": "file",
+        "readIterations": 57,
+        "writeIterations": 77
+      },
+      "expected": {
+        "readOperations": 58,
+        "readBytes": 59,
+        "writeOperations": 78,
+        "writeBytes": 82
+      }
+    }
+  ]
+}

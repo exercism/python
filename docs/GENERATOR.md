@@ -371,6 +371,7 @@ A custom `test_case` should follow the examples' four-space method indentation a
 | --- | --- |
 | Black reports an indentation or syntax error. | Open the preserved raw render at the reported line; check whether a whole method was placed inside another method, or whitespace trimming joined lines. |
 | An input becomes `Undefined`. | Check the field name and whether that case has a different signature, such as a no-argument total case. |
+| Generation reports `required template ... not found`. | Restore the imported or included helper template, or correct its loader path; a missing dependency fails generation and leaves committed tests untouched. |
 | The generated call uses the canonical name instead of the Python API name. | Override the case property or render the call locally; changing imports alone is insufficient. |
 | A zero or empty value disappears. | Check field presence rather than truthiness. |
 | Expected types or error messages change. | Keep the exercise's conversion or compatibility override. |

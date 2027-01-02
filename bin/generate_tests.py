@@ -375,6 +375,7 @@ def generate_exercise(
     plugins_module = None
     plugins_name = "plugins"
     plugins_source = meta_dir / f"{plugins_name}.py"
+    template_path = None
     try:
         if plugins_source.is_file():
             plugins_spec = importlib.util.spec_from_file_location(
@@ -447,6 +448,9 @@ def generate_exercise(
         return False
     except TemplateNotFound as e:
         logger.debug(str(e))
+        if e.name != str(template_path):
+            logger.error(f"{slug}: required template {e.name} not found")
+            return False
         logger.info(f"{slug}: no template found; skipping")
     except FileNotFoundError as e:
         logger.debug(str(e))
