@@ -1,0 +1,220 @@
+{# Python-specific socket scenarios. Preserve the existing mocks and assertion sequence. #}
+{% macro test_case(case) -%}
+{%- if case.property == "contextManager" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock()
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        mock.__exit__.side_effect = wrapped.__exit__
+        with MeteredSocket(mock) as socket:
+            self.assertFalse(mock.__enter__.called)
+            socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertFalse(mock.__enter__.called)
+        mock.__exit__.assert_called_once_with(None, None, None)
+        self.assertEqual({{ case.expected.mockCalls | python_literal }}, len(mock.mock_calls))
+        with self.assertRaisesRegex(OSError, os.strerror(errno.EBADF)):
+            socket.recv({{ case.input.bufferSize | python_literal }})
+        with self.assertRaisesRegex(OSError, os.strerror(errno.EBADF)):
+            socket.send(b"")
+
+{%- elif case.property == "contextManagerExceptionRaise" %}
+    def test_{{ case.description | to_snake }}(self):
+        exception = MockException({{ case.input.message | python_literal }})
+        wrapped = MockSock(exception=exception)
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        mock.__exit__.side_effect = wrapped.__exit__
+        with self.assertRaisesRegex(MockException, {{ case.expected.error | python_literal }}) as err:
+            with MeteredSocket(mock) as socket:
+                self.assertFalse(mock.__enter__.called)
+                socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertFalse(mock.__enter__.called)
+        mock.__exit__.assert_called_once_with(
+            MockException,
+            err.exception,
+            ANY,
+        )
+        self.assertEqual(exception, err.exception)
+
+{%- elif case.property == "contextManagerExceptionSuppress" %}
+    def test_{{ case.description | to_snake }}(self):
+        exception = MockException({{ case.input.message | python_literal }})
+        wrapped = MockSock(exception=exception)
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        mock.__exit__.side_effect = wrapped.__exit__
+        with MeteredSocket(mock) as socket:
+            self.assertFalse(mock.__enter__.called)
+            socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertFalse(mock.__enter__.called)
+        mock.__exit__.assert_called_once_with(
+            MockException,
+            exception,
+            ANY,
+        )
+
+{%- elif case.property == "recvOnce" %}
+    def test_{{ case.description | to_snake }}(self):
+        mock = NonCallableMagicMock(wraps=MockSock(), autospec=True)
+        with MeteredSocket(mock) as socket:
+            actual_recv = socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertEqual(ZEN, actual_recv)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.recv_ops)
+        self.assertEqual(len(ZEN), socket.recv_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.recv.call_count)
+
+{%- elif case.property == "recvMultiple" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock()
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        actual_recv = b""
+        with MeteredSocket(mock) as socket:
+            for _ in range({{ case.input.iterations | python_literal }}):
+                actual_recv += socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertEqual(ZEN[:{{ case.expected.bytes | python_literal }}], actual_recv)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.recv_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.recv_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.recv.call_count)
+
+{%- elif case.property == "recvMultipleChunk" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock(chunk={{ case.input.chunk | python_literal }})
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        actual_recv = b""
+        with MeteredSocket(mock) as socket:
+            for _ in range({{ case.input.iterations | python_literal }}):
+                actual_recv += socket.recv({{ case.input.bufferSize | python_literal }})
+            actual_recv += socket.recv({{ case.input.finalSize | python_literal }})
+        self.assertEqual(ZEN[:{{ case.expected.bytes | python_literal }}], actual_recv)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.recv_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.recv_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.recv.call_count)
+
+{%- elif case.property == "recvUnderSize" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock(chunk={{ case.input.chunk | python_literal }})  # largish odd number
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        with MeteredSocket(mock) as socket:
+            actual_recv = socket.recv({{ case.input.bufferSize | python_literal }})
+        self.assertEqual(ZEN[:{{ case.expected.bytes | python_literal }}], actual_recv)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.recv_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.recv_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.recv.call_count)
+
+{%- elif case.property == "sendOnce" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock(chunk={{ case.input.chunk | python_literal }})  # largish odd number
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        with MeteredSocket(mock) as socket:
+            send_len = socket.send(ZEN)
+            self.assertEqual(ZEN[:{{ case.expected.bytes | python_literal }}], wrapped._sender.getbuffer())
+        self.assertEqual({{ case.expected.bytes | python_literal }}, send_len)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.send_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.send_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.send.call_count)
+
+{%- elif case.property == "sendMultiple" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock()
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        send_len = 0
+        expected = b{{ case.expected.message | python_literal }}
+        with MeteredSocket(mock) as socket:
+            send_len += socket.send(b{{ case.input.fragments[0] | python_literal }})
+            send_len += socket.send(b{{ case.input.fragments[1] | python_literal }})
+            send_len += socket.send(b{{ case.input.fragments[2] | python_literal }})
+            send_len += socket.send(b{{ case.input.fragments[3] | python_literal }})
+            self.assertEqual(expected, wrapped._sender.getbuffer())
+        self.assertEqual({{ case.expected.bytes | python_literal }}, send_len)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.send_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.send_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.send.call_count)
+
+{%- elif case.property == "sendUnderSize" %}
+    def test_{{ case.description | to_snake }}(self):
+        wrapped = MockSock(chunk={{ case.input.chunk | python_literal }})  # largish odd number
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        with MeteredSocket(mock) as socket:
+            send_len = socket.send(ZEN[:{{ case.expected.bytes | python_literal }}])
+            self.assertEqual(ZEN[:{{ case.expected.bytes | python_literal }}], wrapped._sender.getbuffer())
+        self.assertEqual({{ case.expected.bytes | python_literal }}, send_len)
+        self.assertEqual({{ case.expected.operations | python_literal }}, socket.send_ops)
+        self.assertEqual({{ case.expected.bytes | python_literal }}, socket.send_bytes)
+        self.assertEqual({{ case.expected.operations | python_literal }}, mock.send.call_count)
+
+{%- elif case.property == "bufsizeRequired" %}
+    def test_{{ case.description | to_snake }}(self):
+        mock = NonCallableMagicMock(wraps=MockSock(), autospec=True)
+        with self.assertRaisesRegex(TypeError, {{ case.expected.missingArgument | python_literal }}):
+            with MeteredSocket(mock) as socket:
+                socket.recv()
+        self.assertFalse(mock.recv.called)
+
+        mock = NonCallableMagicMock(wraps=MockSock(), autospec=True)
+        with self.assertRaisesRegex(TypeError, {{ case.expected.noneSize | python_literal }}):
+            with MeteredSocket(mock) as socket:
+                socket.recv(None)
+        self.assertTrue(
+            call(None) in mock.recv.mock_calls
+            or call(None, ANY) in mock.recv.mock_calls
+        )
+
+{%- elif case.property == "flagsSupport" %}
+    def test_{{ case.description | to_snake }}(self):
+        mock = NonCallableMagicMock(wraps=MockSock(), autospec=True)
+        with MeteredSocket(mock) as socket:
+            self.assertEqual(len(ZEN), socket.send(ZEN, {{ case.input.sendFlag | python_literal }}))
+            self.assertEqual(ZEN, socket.recv({{ case.input.initialReadSize | python_literal }}, {{ case.input.recvFlag | python_literal }}))
+        mock.send.assert_called_once_with(ZEN, {{ case.input.sendFlag | python_literal }})
+        mock.recv.assert_called_once_with({{ case.input.initialReadSize | python_literal }}, {{ case.input.recvFlag | python_literal }})
+
+        wrapped = MockSock()
+        mock = NonCallableMagicMock(wraps=wrapped, autospec=True)
+        with MeteredSocket(mock) as socket:
+            socket.recv({{ case.input.unflaggedReadSize | python_literal }})
+            self.assertEqual({{ case.expected.defaultFlag | python_literal }}, wrapped.flags)
+            socket.send(b"no flags")
+            self.assertEqual({{ case.expected.defaultFlag | python_literal }}, wrapped.flags)
+            socket.recv({{ case.input.flaggedReadSize | python_literal }}, {{ case.input.flaggedReadSize | python_literal }})
+            self.assertEqual({{ case.input.flaggedReadSize | python_literal }}, wrapped.flags)
+            socket.send(b"flags", {{ case.input.secondSendFlag | python_literal }})
+            self.assertEqual({{ case.input.secondSendFlag | python_literal }}, wrapped.flags)
+            with self.assertRaisesRegex(TypeError, {{ case.expected.error | python_literal }}):
+                socket.send(b"data", None)
+            with self.assertRaisesRegex(TypeError, {{ case.expected.error | python_literal }}):
+                socket.send(b"data", b"flags")
+            with self.assertRaisesRegex(TypeError, {{ case.expected.error | python_literal }}):
+                socket.recv(b"data", None)
+            with self.assertRaisesRegex(TypeError, {{ case.expected.error | python_literal }}):
+                socket.recv(b"data", b"flags")
+
+{%- elif case.property == "statsReadOnly" %}
+    def test_{{ case.description | to_snake }}(self):
+        mock = NonCallableMagicMock(wraps=MockSock(), autospec=True)
+        with MeteredSocket(mock) as socket:
+            self.assertEqual(0, socket.send_ops)
+            self.assertEqual(0, socket.send_bytes)
+            self.assertEqual(0, socket.recv_ops)
+            self.assertEqual(0, socket.recv_bytes)
+            for _ in range({{ case.input.sendIterations | python_literal }}):
+                socket.send(b"b")
+            socket.send(b"bytes")
+            for _ in range({{ case.input.recvIterations | python_literal }}):
+                socket.recv(1)
+            socket.recv(2)
+            self.assertEqual({{ case.expected.sendOperations | python_literal }}, socket.send_ops)
+            self.assertEqual({{ case.expected.sendBytes | python_literal }}, socket.send_bytes)
+            self.assertEqual({{ case.expected.recvOperations | python_literal }}, socket.recv_ops)
+            self.assertEqual({{ case.expected.recvBytes | python_literal }}, socket.recv_bytes)
+            with self.assertRaises(AttributeError, msg="property 'send_ops' of 'MeteredSocket' object has no setter"):
+                socket.send_ops = 0
+            with self.assertRaises(AttributeError, msg="property 'send_bytes' of 'MeteredSocket' object has no setter"):
+                socket.send_bytes = 0
+            with self.assertRaises(AttributeError, msg="property 'recv_ops' of 'MeteredSocket' object has no setter"):
+                socket.recv_ops = 0
+            with self.assertRaises(AttributeError, msg="property 'recv_bytes' of 'MeteredSocket' object has no setter"):
+                socket.recv_bytes = 0
+            self.assertEqual({{ case.expected.sendOperations | python_literal }}, socket.send_ops)
+            self.assertEqual({{ case.expected.sendBytes | python_literal }}, socket.send_bytes)
+            self.assertEqual({{ case.expected.recvOperations | python_literal }}, socket.recv_ops)
+            self.assertEqual({{ case.expected.recvBytes | python_literal }}, socket.recv_bytes)
+
+{%- endif %}
+{%- endmacro %}

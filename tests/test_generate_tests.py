@@ -161,3 +161,30 @@ def test_non_directory_entries_are_ignored(project, pattern):
     assert "Traceback (most recent call last)" not in result.stderr
     for path in files:
         assert path.read_bytes() == b"leave this file alone"
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["generate", "check"])
+def test_missing_required_partial_fails_and_preserves_tests(project, check):
+    tests = add_exercise(project, "working", "missing-partial.j2")
+    original = tests.read_bytes()
+
+    result = generate(project, "working", *(["--check"] if check else []))
+
+    assert result.returncode == 1
+    assert "working: required template required_helpers.j2 not found" in result.stderr
+    assert "Traceback (most recent call last)" not in result.stderr
+    assert tests.read_bytes() == original
+    assert not list((project / "renders").iterdir())
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["generate", "check"])
+def test_missing_exercise_template_keeps_existing_skip_behavior(project, check):
+    tests = add_exercise(project, "working", "valid.j2")
+    original = tests.read_bytes()
+    (tests.parent / ".meta" / "template.j2").unlink()
+
+    result = generate(project, "working", "--verbose", *(["--check"] if check else []))
+
+    assert result.returncode == 0, result.stderr
+    assert "working: no template found; skipping" in result.stderr
+    assert tests.read_bytes() == original

@@ -23,6 +23,8 @@ The checks cover generation and `--check`, default and `--keep-rendered` behavio
 The valid fixture includes Unicode and deliberately unformatted spacing so the retained raw copy can be distinguished from Black's output.
 Debug files and Black's cache are redirected into each temporary project.
 No actual exercise templates, examples, or tests are rewritten by these checks.
+Missing imported template dependencies fail generation and `--check` while preserving committed tests.
+A separate regression retains the current skip behavior for exercises with no main template, pending the active-exercise completeness policy.
 
 ## CI Routing
 

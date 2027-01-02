@@ -1,0 +1,26 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{%- import "practice/paasio/.meta/socket_cases.j2" as socket_cases with context -%}
+{%- import "practice/paasio/.meta/file_cases.j2" as file_cases with context -%}
+{{ macros.canonical_ref() }}
+
+import errno
+import os
+import unittest
+from unittest.mock import ANY, call, NonCallableMagicMock, patch
+
+from test_utils import MockSock, MockFile, MockException, ZEN, SuperMock
+
+from paasio import MeteredFile, MeteredSocket
+
+{# Keep the file/socket scenarios readable in separate exercise-local partials.
+   The mock implementations in test_utils.py are shared fixtures, not generated. #}
+{% macro test_case(case) -%}
+{%- if case.input.target == "socket" -%}
+{{ socket_cases.test_case(case) | trim }}
+{%- else -%}
+{{ file_cases.test_case(case) | trim }}
+{%- endif -%}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case) }}
