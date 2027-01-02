@@ -10,13 +10,20 @@ DOCUMENTATION_TOOLING = {
     ".markdownlint-cli2.yaml",
     ".pre-commit-config.yaml",
     "requirements-markdown.txt",
+    "config/markdown-code.json",
+    "bin/check_markdown_code.py",
+    "tests/test_markdown_code.py",
 }
 
 
 def classify(paths):
     exercise_checks = markdown_checks = False
     for path in paths:
-        if path.endswith(".md") or path in DOCUMENTATION_TOOLING:
+        if (
+            path.endswith(".md")
+            or path in DOCUMENTATION_TOOLING
+            or path.startswith("tests/markdown-code-examples/")
+        ):
             markdown_checks = True
         # CI and track configuration can change what either suite checks.
         elif path.startswith(".github/") or path == "config.json":

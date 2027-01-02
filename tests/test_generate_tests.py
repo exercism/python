@@ -1,4 +1,19 @@
-"""Exercise formatter diagnostics and raw renders through the generator CLI."""
+"""Regression tests for test-generation diagnostics and retained raw Python.
+
+These checks invoke bin/generate_tests.py in temporary projects using the real
+Jinja renderer and Black. Physical fixtures in tests/generator-examples include
+valid templates, deliberately malformed templates, local data, and an existing
+test file that must survive a failed generation unchanged.
+
+The tests cover generation and --check, formatter failures, --keep-rendered,
+missing template dependencies, exercise selection, and batch failure handling.
+They do not test exercise solutions or rewrite real exercise files, and they
+use local specifications without network access.
+
+Run from the repository root with requirements-generator.txt installed:
+    python -m pytest -q tests/test_generate_tests.py
+These focused regressions are manual checks for tooling changes, not a CI step.
+"""
 
 from pathlib import Path
 import os

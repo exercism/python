@@ -46,6 +46,28 @@ Integration checks prove that the separate generator still rejects malformed tem
 These regressions are an explicit local check, not another automatically installed test suite in CI.
 CI runs the preflight itself before the existing required generation and exercise checks.
 
+## Markdown Python Examples
+
+Run the physical-fixture CLI checks before changing `bin/check_markdown_code.py`, its configuration, or its hook routing:
+
+```sh
+python3 -m pytest -q tests/test_markdown_code.py
+python3 -m unittest discover -s tests -p test_ci_routing.py -v
+```
+
+The documents in `markdown-code-examples` include passing transcripts, incorrect output, malformed prompts, intentional exceptions, invalid syntax, and explicit setup or skip markers.
+Each test runs the real checker against a temporary `allowlist` and copied Markdown files.
+The syntax-only fixture would create a sentinel file and call an unavailable service if it were accidentally executed; the regression confirms that it does neither.
+Other checks verify shared state within a document, globals used by earlier setup functions, isolation between documents, Unicode output, nested fences, source-line diagnostics, and timeout handling.
+Fence fixtures also reject formatter-converted backtick admonitions and mismatched closing fences while accepting ordinary Python blocks with either tilde or backtick fences.
+Closing fences longer than their openers are accepted; shorter closings, including an incomplete two-backtick closing, leave the fence unclosed and fail.
+Explicit file selection cannot expand the reviewed scope.
+The check fails if any selected Markdown file listed in the configuration is missing.
+
+These fixtures deliberately include invalid documents and are not part of the live documentation `allowlist`.
+The focused regressions run locally when the tooling changes; CI uses the same contributor hook to check the reviewed real documents.
+See the [Markdown guide][markdown-guide] for the author-facing rules and copyable annotations.
+
 ## CI Routing
 
 Run these checks before changing `.github/scripts/detect_checks.py` or the CI routing policy:
@@ -70,3 +92,5 @@ Local composite actions under `.github/actions` group the existing commands behi
 Every eligible exercise runs on each version, except for that exact version's exclusions in `.github/workflows/skip-versions-check-config.json`.
 The required template-input preflight precedes generation and exercise execution in housekeeping.
 The former advisory report no longer repeats generation and test execution.
+
+[markdown-guide]: ../docs/MARKDOWN.md

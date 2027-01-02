@@ -42,6 +42,8 @@ The shared behavior must have a useful meaning for the task, but the function do
 Suppose we want the intermediate stops on a tram route, leaving out its starting station and destination.
 We can use a slice to select them:
 
+[comment]: # (python-check: run)
+
 ```python
 def middle_items(sequence):
     return sequence[1:-1]
@@ -362,6 +364,8 @@ The built-in `enumerate()` pairs each element with a number as we iterate.
 By default, numbering starts at `0`, matching the sequence's indexes.
 For display labels, we can choose `start=1` instead:
 
+[comment]: # (python-check: run)
+
 ```python
 def stop_labels(route):
     labels = []
@@ -407,6 +411,8 @@ Later, generators and other iterator-based tools will let us use that approach w
 ## Bringing It Together
 
 We can handle our tram detour across several sequence types by choosing a consistent contract: return a replacement sequence without changing the input.
+
+[comment]: # (python-check: run)
 
 ```python
 def replace_section(sequence, start, stop, replacement):

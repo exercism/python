@@ -9,3 +9,13 @@ repos:
         # Scope lives in .markdownlint-cli2.yaml, shared with CI.
         # A Markdown change checks the entire small batch, without fixing files.
         pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: markdown-python-examples
+        name: Markdown Python examples
+        entry: python3 bin/check_markdown_code.py
+        language: system
+        # Reuse the contributor's Python 3.15 environment; no extra packages.
+        pass_filenames: false
+        files: '(\.md$|^config/markdown-code\.json$|^bin/check_markdown_code\.py$|^tests/(test_markdown_code\.py|markdown-code-examples/))'
