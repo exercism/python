@@ -1,0 +1,58 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header(["Record", "BuildTree"]) }}
+
+{# Preserve the Python BuildTree API, published test names, and assertion order.
+   plugins.adapt_cases merges selected canonical cases with the two local trees.
+   Error messages and exclusions are intentional compatibility decisions.
+   Record construction stays inside assertRaises to allow early validation. #}
+
+{% macro test_call(case, assign_root=false) -%}
+records = [
+    {% for record in case.input.records -%}
+    Record({{ record.recordId | python_literal }}, {{ record.parentId | python_literal }}),
+    {% endfor -%}
+]
+{{ "root = " if assign_root }}BuildTree(records)
+{%- endmacro %}
+
+{% macro test_case(case) -%}
+    def test_{{ case.test_name }}(self):
+        {%- if case is error_case %}
+        # {{ case.error_comment }}
+        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
+        {%- else %}
+        {{ test_call(case, assign_root=true) | indent(8) }}
+        {% if not case.expected -%}
+        self.assertIsNone(root)
+        {%- else %}
+        {%- for path, node_id, children_count in plugins.tree_assertions(case.expected.node) %}
+        {%- if children_count %}
+        self.assert_node_is_branch({{ path }}, {{ "node_id=" if case.keyword_assertions }}{{ node_id }}, {{ "children_count=" if case.keyword_assertions }}{{ children_count }})
+        {%- else %}
+        self.assert_node_is_leaf({{ path }}, {{ "node_id=" if case.keyword_assertions }}{{ node_id }})
+        {%- endif %}
+        {%- endfor %}
+        {%- endif %}
+        {%- endif %}
+{%- endmacro %}
+
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+    """
+        Record(record_id, parent_id): records given to be processed
+        Node(node_id): Node in tree
+        BuildTree(records): records as argument and returns tree
+        Invalid records should raise ValueError during creation or tree building
+    """
+
+{{ macros.test_cases(plugins.adapt_cases(cases, additional_cases), test_case) }}
+
+    def assert_node_is_branch(self, node, node_id, children_count):
+        self.assertEqual(node.node_id, node_id)
+        self.assertNotEqual(len(node.children), 0)
+        self.assertEqual(len(node.children), children_count)
+
+    def assert_node_is_leaf(self, node, node_id):
+        self.assertEqual(node.node_id, node_id)
+        self.assertEqual(len(node.children), 0)

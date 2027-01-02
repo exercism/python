@@ -1,0 +1,145 @@
+{
+  "comments": [
+    "Preserves the historical Python binary and unbalanced trees, whose record arrangements differ from canonical data.",
+    "The corresponding canonical cases are explicitly excluded in tests.toml.",
+    "position and test_name retain the published Python method order and names when merged with canonical cases."
+  ],
+  "cases": [
+    {
+      "uuid": "a44ad979-c053-402f-815d-6afc90129464",
+      "description": "binary tree",
+      "test_name": "binary_tree",
+      "position": 5,
+      "property": "buildTree",
+      "input": {
+        "records": [
+          {
+            "recordId": 6,
+            "parentId": 2
+          },
+          {
+            "recordId": 0,
+            "parentId": 0
+          },
+          {
+            "recordId": 3,
+            "parentId": 1
+          },
+          {
+            "recordId": 2,
+            "parentId": 0
+          },
+          {
+            "recordId": 4,
+            "parentId": 1
+          },
+          {
+            "recordId": 5,
+            "parentId": 2
+          },
+          {
+            "recordId": 1,
+            "parentId": 0
+          }
+        ]
+      },
+      "expected": {
+        "node": {
+          "id": 0,
+          "children": [
+            {
+              "recordId": 1,
+              "children": [
+                {
+                  "recordId": 3
+                },
+                {
+                  "recordId": 4
+                }
+              ]
+            },
+            {
+              "recordId": 2,
+              "children": [
+                {
+                  "recordId": 5
+                },
+                {
+                  "recordId": 6
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "022af429-7453-445b-a384-4857cd282fb6",
+      "description": "unbalanced tree",
+      "test_name": "unbalanced_tree",
+      "position": 6,
+      "property": "buildTree",
+      "input": {
+        "records": [
+          {
+            "recordId": 0,
+            "parentId": 0
+          },
+          {
+            "recordId": 1,
+            "parentId": 0
+          },
+          {
+            "recordId": 2,
+            "parentId": 0
+          },
+          {
+            "recordId": 3,
+            "parentId": 1
+          },
+          {
+            "recordId": 4,
+            "parentId": 1
+          },
+          {
+            "recordId": 5,
+            "parentId": 1
+          },
+          {
+            "recordId": 6,
+            "parentId": 2
+          }
+        ]
+      },
+      "expected": {
+        "node": {
+          "id": 0,
+          "children": [
+            {
+              "recordId": 1,
+              "children": [
+                {
+                  "recordId": 3
+                },
+                {
+                  "recordId": 4
+                },
+                {
+                  "recordId": 5
+                }
+              ]
+            },
+            {
+              "recordId": 2,
+              "children": [
+                {
+                  "recordId": 6
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

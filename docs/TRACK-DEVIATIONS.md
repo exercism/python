@@ -39,6 +39,7 @@ For new exercises, follow the `canonical-data` error messages as described in th
 | Secret Handshake | Canonical integer inputs are converted to binary strings. |
 | Simple Linked List | Keeps the canonical singly linked list goal, with Python node/protocol interfaces and `EmptyListException`. |
 | Sum of Multiples | Canonical `sum` cases call `sum_of_multiples(limit, multiples)`. |
+| Tree Building | Preserves the `Record`/`BuildTree` API, historical tree arrangements, and exact Python errors. |
 | Two Bucket | Error checks accept `ValueError` subclasses and a message matching `r".+"`; successful results are tuples. |
 
 ## Bowling
@@ -211,6 +212,20 @@ The Python API is `sum_of_multiples(limit, multiples)`, with the `limit` passed 
 The [instruction append][sum-of-multiples-append] also states the input assumptions: non-negative integers and a supplied list of unique `factors` sorted in ascending order.
 Preserve the function name and argument order in the [template][sum-of-multiples-template] and [generated tests][sum-of-multiples-tests].
 
+## Tree Building
+
+The Python exercise uses `Record(record_id, parent_id)` objects and `BuildTree(records)` to construct nodes with `node_id` and `children` attributes.
+The [template][tree-building-template] combines 11 selected canonical cases with two [local tree cases][tree-building-data], preserving the existing 13 test methods.
+The local binary and unbalanced trees have different record arrangements from their canonical counterparts.
+
+The [case selection][tree-building-selection] records those substitutions and excludes three canonical cases that were not implemented in the handwritten suite: a lone root with a parent, a duplicate node, and a duplicate root.
+Adding those cases is a separate coverage change requiring compatibility review.
+The [exercise adapter][tree-building-adapter] preserves published test names, execution order, and the established Python error messages.
+It walks expected tree data breadth-first to retain the existing assertion order.
+
+Preserve the exact `ValueError` checks and messages in the [generated tests][tree-building-tests].
+Record construction stays inside `assertRaises` so individual invalid records can be rejected during construction, while tree-wide validation can remain in `BuildTree`.
+
 ## Two Bucket
 
 The established error check is `self.assertRaisesRegex(ValueError, r".+")`.
@@ -340,6 +355,11 @@ Update these notes alongside an intentional compatibility change so they continu
 [sum-of-multiples-template]: ../exercises/practice/sum-of-multiples/.meta/template.j2
 [sum-of-multiples-tests]: ../exercises/practice/sum-of-multiples/sum_of_multiples_test.py
 [track-build-status]: https://exercism.org/tracks/python/build
+[tree-building-adapter]: ../exercises/practice/tree-building/.meta/plugins.py
+[tree-building-data]: ../exercises/practice/tree-building/.meta/additional-test-cases.json
+[tree-building-selection]: ../exercises/practice/tree-building/.meta/tests.toml
+[tree-building-template]: ../exercises/practice/tree-building/.meta/template.j2
+[tree-building-tests]: ../exercises/practice/tree-building/tree_building_test.py
 [triangle-stub]: ../exercises/practice/triangle/triangle.py
 [triangle-tests]: ../exercises/practice/triangle/triangle_test.py
 [two-bucket-template]: ../exercises/practice/two-bucket/.meta/template.j2
