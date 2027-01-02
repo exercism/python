@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/series/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-02
 
 import unittest
 
@@ -10,6 +10,7 @@ from series import (
 
 
 class SeriesTest(unittest.TestCase):
+
     def test_slices_of_one_from_one(self):
         self.assertEqual(slices("1", 1), ["1"])
 

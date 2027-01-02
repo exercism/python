@@ -4,25 +4,17 @@
 {{ macros.header()}}
 
 {%- macro test_call(case) -%}
-  {{ case.property | to_snake }}("{{ case.input.digits }}", {{ case.input.span }})
+  {{ case.property | to_snake }}({{ case.input.digits | python_literal}}, {{ case.input.span }})
 {%- endmacro %}
 
-class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
+{%- macro test_case(case) %}
     def test_{{ case.description | to_snake }}(self):
         {%- if case is error_case %}
         {{ macros.assert_error(case, test_call(case)) | indent(8) }}
         {%- else %}
         self.assertEqual({{ test_call(case) }}, {{ case.expected }})
         {%- endif %}
-    {% endfor %}
+{% endmacro %}
 
-    # Additional tests for this track
-    {% for case in additional_cases -%}
-    def test_{{ case.description | to_snake }}(self):
-        {%- if case is error_case %}
-        {{ macros.assert_error(case, test_call(case)) | indent(8) }}
-        {%- else %}
-        self.assertEqual({{ test_call(case) }}, {{ case.expected }})
-        {%- endif %}
-    {% endfor %}
+class {{ exercise | camel_case }}Test(unittest.TestCase):
+{{ macros.test_cases(cases, test_case, additional_cases) }}

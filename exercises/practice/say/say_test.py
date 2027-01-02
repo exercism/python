@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/say/canonical-data.json
-# File last updated on 2023-07-19
+# File last updated on 2027-01-02
 
 import unittest
 
@@ -10,6 +10,7 @@ from say import (
 
 
 class SayTest(unittest.TestCase):
+
     def test_zero(self):
         self.assertEqual(say(0), "zero")
 
@@ -69,17 +70,16 @@ class SayTest(unittest.TestCase):
     def test_numbers_below_zero_are_out_of_range(self):
         with self.assertRaises(ValueError) as err:
             say(-1)
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "input out of range")
 
     def test_numbers_above_999_999_999_999_are_out_of_range(self):
         with self.assertRaises(ValueError) as err:
             say(1000000000000)
-
         self.assertEqual(type(err.exception), ValueError)
         self.assertEqual(err.exception.args[0], "input out of range")
 
     # Additional tests for this track
+
     def test_one_hundred_seventy(self):
         self.assertEqual(say(170), "one hundred seventy")

@@ -3,8 +3,10 @@
 
 {{ macros.header()}}
 
+{%- macro test_case(case) %}
+    def test_{{ case.description | to_snake }}(self):
+        self.assertEqual({{ case.property }}({{ plugins.to_binary(case.input.number) | python_literal }}), {{ case.expected }})
+{% endmacro %}
+
 class {{ exercise | camel_case }}Test(unittest.TestCase):
-    {% for case in cases -%}
-    def test_{{ case["description"] | to_snake }}(self):
-        self.assertEqual({{ case["property"] }}("{{ plugins.to_binary(case["input"]["number"]) }}"), {{ case["expected"] }})
-    {% endfor %}
+{{ macros.test_cases(cases, test_case) }}
