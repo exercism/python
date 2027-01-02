@@ -24,7 +24,27 @@ The valid fixture includes Unicode and deliberately unformatted spacing so the r
 Debug files and Black's cache are redirected into each temporary project.
 No actual exercise templates, examples, or tests are rewritten by these checks.
 Missing imported template dependencies fail generation and `--check` while preserving committed tests.
-A separate regression retains the current skip behavior for exercises with no main template, pending the active-exercise completeness policy.
+A separate regression retains the generator's legacy skip behavior for exercises with no main template.
+The required preflight prevents that behavior from hiding missing inputs for active or beta practice exercises in CI.
+
+## Template Input Preflight
+
+Run these checks before changing `bin/template_status.py` or its required-input policy:
+
+```sh
+python -m pytest -q tests/test_template_status.py
+```
+
+The physical fixtures in `template-status-examples` define a canonical exercise, a track-only beta exercise, and excluded deprecated, WIP, and concept entries.
+The tests create temporary projects and invoke the actual command-line script.
+They cover missing templates, missing data, missing canonical selections, deleted exercise directories, unmatched patterns, and stop-on-failure reporting.
+When canonical data exists, `.meta/tests.toml` is required even if `.meta/track-only-test-data.json` is also present.
+When the generator uses track-only data, `.meta/tests.toml` can be omitted.
+
+A successful run also works with an empty executable search path and leaves all fixture files untouched, guarding against reintroducing generation, test execution, downloads, or file rewriting.
+Integration checks prove that the separate generator still rejects malformed templates and data after the presence check passes.
+These regressions are an explicit local check, not another automatically installed test suite in CI.
+CI runs the preflight itself before the existing required generation and exercise checks.
 
 ## CI Routing
 
@@ -48,4 +68,5 @@ If a pre-commit hook begins checking code, update the routing policy accordingly
 Required exercise checks run in housekeeping before the Python-version matrix starts.
 Local composite actions under `.github/actions` group the existing commands behind one condition per suite.
 Every eligible exercise runs on each version, except for that exact version's exclusions in `.github/workflows/skip-versions-check-config.json`.
-The advisory template-status report remains part of housekeeping.
+The required template-input preflight precedes generation and exercise execution in housekeeping.
+The former advisory report no longer repeats generation and test execution.
