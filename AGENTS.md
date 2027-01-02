@@ -45,10 +45,10 @@ The exercise test script runs against the example or exemplar in a temporary dir
 Review the generated diff as well as the test results: Black checks formatting and parsing, and passing an example does not prove that existing assertions were preserved.
 Use `--keep-rendered` when you need to inspect Python before Black formats it.
 
-For changes to the generator, supporting modules, shared macros, or generator fixtures, also run:
+For changes to the generator, template-input preflight, supporting modules, shared macros, or their fixtures, also run:
 
 ```sh
-python -m pytest -q tests/test_generate_tests.py
+python -m pytest -q tests/test_generate_tests.py tests/test_template_status.py
 ```
 
 These focused generator checks are manual and do not run automatically in CI.

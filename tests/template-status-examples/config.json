@@ -1,0 +1,52 @@
+{
+  "language": "Python",
+  "slug": "python",
+  "active": true,
+  "status": {},
+  "blurb": "Template preflight fixtures",
+  "version": 3,
+  "online_editor": {},
+  "exercises": {
+    "practice": [
+      {
+        "slug": "canonical",
+        "name": "Canonical",
+        "uuid": "canonical",
+        "prerequisites": [],
+        "status": "active"
+      },
+      {
+        "slug": "local",
+        "name": "Local",
+        "uuid": "local",
+        "prerequisites": [],
+        "status": "beta"
+      },
+      {
+        "slug": "retired",
+        "name": "Retired",
+        "uuid": "retired",
+        "prerequisites": [],
+        "status": "deprecated"
+      },
+      {
+        "slug": "unfinished",
+        "name": "Unfinished",
+        "uuid": "unfinished",
+        "prerequisites": [],
+        "status": "wip"
+      }
+    ],
+    "concept": [
+      {
+        "slug": "intro",
+        "name": "Intro",
+        "uuid": "intro",
+        "prerequisites": [],
+        "status": "active",
+        "concepts": []
+      }
+    ]
+  },
+  "concepts": []
+}

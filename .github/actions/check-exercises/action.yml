@@ -1,5 +1,5 @@
 # Commands run from the repository root after the workflow checks out the repository.
-# Template status remains advisory and runs after the required checks.
+# Required input coverage precedes rendering; matching committed tests are then executed once.
 name: Check generated tests, Python lint, and exercises using the production runner
 description: Check generated tests, Python lint, and exercises using the production runner
 runs:
@@ -15,6 +15,12 @@ runs:
       pip install -r requirements-generator.txt
       git clone https://github.com/exercism/problem-specifications .problem-specifications
     shell: bash
+  # Missing templates/data must not become successful generator skips.
+  - name: Check template inputs
+    run: python bin/template_status.py --verbose --spec-path .problem-specifications
+    shell: bash
+  # Once this matches, the runner and matrix execute the generated code already
+  # committed to the repo. A second regeneration/test pass adds no protection.
   - name: Generate tests
     run: |
       bin/generate_tests.py --verbose -p .problem-specifications --check
@@ -47,9 +53,4 @@ runs:
         --entrypoint python3  \
         exercism/python-test-runner:latest \
         /python/bin/test_exercises.py --runner test-runner
-    shell: bash
-  - name: Test template status
-    continue-on-error: true
-    run: |
-      ./bin/template_status.py -v -p .problem-specifications
     shell: bash

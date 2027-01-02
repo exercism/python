@@ -45,12 +45,39 @@ python bin/generate_tests.py binary-search --spec-path ../problem-specifications
 Use `python bin/generate_tests.py --help` for all available options.
 The exercise argument also accepts a quoted glob, such as `'[a-z]*'` for all practice exercise directories.
 
+### Required CI Checks
+
+CI validates templates and tests in three stages:
+
+1. `bin/template_status.py` checks that every active or beta practice exercise registered in `config.json` has its main template and required data.
+2. `bin/generate_tests.py --check` renders and formats the tests, then compares them with the committed files.
+3. The production runner and Python-version matrix execute the matching committed tests against the example or exemplar solutions.
+
+Once generation matches, executing the committed tests also verifies the generated code.
+A second regeneration and test run is unnecessary.
+The old advisory template-status report has therefore become a required, read-only input preflight.
+
+Run that preflight locally with an existing specifications checkout:
+
+```sh
+python bin/template_status.py --spec-path ../problem-specifications --verbose
+```
+
+An optional exercise-name glob limits the check, for example `binary-search` or `'b*'`.
+The preflight excludes concept, WIP, and deprecated exercises, and fails if no active or beta practice exercises match.
+It uses track configuration rather than existing directories so deleting an exercise directory cannot hide missing inputs.
+Canonical exercises require `.meta/tests.toml`; when canonical data is absent, `.meta/track-only-test-data.json` is required instead.
+Track-only exercises can omit `.meta/tests.toml`.
+Without that file, the generator includes every case in `.meta/track-only-test-data.json`.
+The preflight reports missing inputs without fetching specifications, rendering templates, modifying files, or executing tests.
+Malformed data, template errors, missing dependencies, and stale generated files remain failures in the required generation check.
+
 ### Checking Generator Changes
 
 Before submitting any change to the generator, its supporting modules, shared macros, or generator test fixtures, run:
 
 ```sh
-python -m pytest -q tests/test_generate_tests.py
+python -m pytest -q tests/test_generate_tests.py tests/test_template_status.py
 ```
 
 These focused regression checks are run explicitly rather than automatically in CI.
